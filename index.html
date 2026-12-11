@@ -533,6 +533,7 @@
         const MIN_ORDER_PRICE = 100;
         const MIN_ORDER_GB = 250;
         const ADMIN_ACCESS_KEY = 'doly2026';
+        const DEFAULT_WHATSAPP_NUMBER = '201022082681';
 
         // اربط هنا اسم اللعبة (بحروف صغيرة lowercase) بمسار ملف الأيقونة (.ico) داخل فولدر icons
         const GAME_ICONS = {
@@ -1491,7 +1492,7 @@
             selectedStoreDriveId: null,
             currentCategory: 'الكل',
             currentSizeFilter: 'all',
-            whatsappNumber: '201022082681',
+            whatsappNumber: DEFAULT_WHATSAPP_NUMBER,
             storeName: 'دولي ستور',
             isAdminUnlocked: false
         };
@@ -1575,7 +1576,7 @@
                 const savedOwnPreset = localStorage.getItem('gs_own_preset_v12');
                 const savedOwnCustom = localStorage.getItem('gs_own_custom_v12');
                 const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v12');
-                const savedWa = localStorage.getItem('gs_whatsapp_number_v12');
+                const savedWa = localStorage.getItem('gs_whatsapp_number_v13');
                 const savedStoreName = localStorage.getItem('gs_store_name_v12');
 
                 state.games = savedGames ? JSON.parse(savedGames) : [...DEFAULT_GAMES];
@@ -1607,7 +1608,7 @@
                     state.selectedStoreDriveId = state.storeDrives[0].id;
                 }
 
-                if (savedWa) state.whatsappNumber = savedWa;
+                state.whatsappNumber = savedWa ? savedWa : DEFAULT_WHATSAPP_NUMBER;
                 if (savedStoreName) state.storeName = savedStoreName;
 
                 document.getElementById('admin-whatsapp-input').value = state.whatsappNumber;
@@ -1617,6 +1618,7 @@
                 console.error("Error loading state:", e);
                 state.games = [...DEFAULT_GAMES];
                 state.storeDrives = [...DEFAULT_STORE_DRIVES];
+                state.whatsappNumber = DEFAULT_WHATSAPP_NUMBER;
             }
         }
 
@@ -1636,7 +1638,7 @@
                 if (state.selectedStoreDriveId) {
                     localStorage.setItem('gs_selected_store_drive_v12', state.selectedStoreDriveId);
                 }
-                localStorage.setItem('gs_whatsapp_number_v12', state.whatsappNumber);
+                localStorage.setItem('gs_whatsapp_number_v13', state.whatsappNumber);
                 localStorage.setItem('gs_store_name_v12', state.storeName);
             } catch (e) {
                 console.error("Error saving state:", e);
@@ -2466,15 +2468,24 @@
             return true;
         }
 
+        function normalizeWhatsAppPhone(phone) {
+            let digits = String(phone || '').replace(/[^0-9]/g, '');
+            if (digits.startsWith('00')) digits = digits.slice(2);
+            if (digits.startsWith('01') && digits.length === 11) {
+                digits = '2' + digits;
+            }
+            return digits;
+        }
+
         function buildWhatsAppPrefillUrl(phone, message) {
-            const cleanPhone = String(phone || '').replace(/[^0-9]/g, '');
+            const cleanPhone = normalizeWhatsAppPhone(phone);
             const encodedText = encodeURIComponent(message).replace(/%20/g, '%20');
             return `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodedText}`;
         }
 
         function sendWhatsAppOrder() {
             if (!validateBeforeSend()) return;
-            const phone = state.whatsappNumber.replace(/[^0-9]/g, '');
+            const phone = normalizeWhatsAppPhone(state.whatsappNumber);
             if (!phone) {
                 showToast('يرجى ضبط رقم الواتساب أولاً من إعدادات المتجر', 'warning');
                 return;
@@ -2528,13 +2539,14 @@
         }
 
         function saveStoreSettings() {
-            const waVal = document.getElementById('admin-whatsapp-input').value.trim();
+            const waVal = normalizeWhatsAppPhone(document.getElementById('admin-whatsapp-input').value.trim());
             const nameVal = document.getElementById('admin-storename-input').value.trim();
             if (!waVal) {
                 showToast('يرجى إدخال رقم واتساب صحيح', 'warning');
                 return;
             }
             state.whatsappNumber = waVal;
+            document.getElementById('admin-whatsapp-input').value = waVal;
             if (nameVal) {
                 state.storeName = nameVal;
                 updateStoreTitleDisplay();
