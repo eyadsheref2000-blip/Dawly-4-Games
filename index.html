@@ -2158,21 +2158,25 @@ function resolveGameIcon(gameName, explicitImage = '') {
                 <article class="group game-card-hover bg-slate-900 rounded-2xl border ${isSelected ? 'border-emerald-500 ring-1 ring-emerald-500/40' : 'border-slate-800'} overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="relative h-32 w-full overflow-hidden bg-slate-950">
-                            ${hasIcon ? `
-                                <img src="${iconSrc}" alt="${game.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500">
-                                <div class="hidden w-full h-full bg-gradient-to-br ${theme.gradient} flex-col items-center justify-center p-4 text-center relative overflow-hidden">
-                                    <i class="fa-solid ${theme.icon} text-3xl ${theme.accent} drop-shadow-lg mb-1.5"></i>
-                                    <span class="text-[11px] font-bold text-white/75 px-2 line-clamp-1">${gameCategory}</span>
-                                </div>
-                            ` : `
-                                <div class="w-full h-full bg-gradient-to-br ${theme.gradient} flex flex-col items-center justify-center p-4 text-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-                                    <div class="absolute -right-6 -bottom-6 text-8xl opacity-10 text-white pointer-events-none">
-                                        <i class="fa-solid ${theme.icon}"></i>
-                                    </div>
-                                    <i class="fa-solid ${theme.icon} text-3xl ${theme.accent} drop-shadow-lg mb-1.5"></i>
-                                    <span class="text-[11px] font-bold text-white/75 px-2 line-clamp-1">${gameCategory}</span>
-                                </div>
-                            `}
+                        <div class="relative h-32 w-full overflow-hidden bg-slate-950 flex items-center justify-center">
+    ${hasIcon ? `
+        <div class="w-full h-full bg-gradient-to-br ${theme.gradient} flex items-center justify-center p-3 relative overflow-hidden">
+            <div class="w-24 h-24 rounded-full bg-slate-950/75 border-2 border-emerald-500/40 shadow-xl flex items-center justify-center overflow-hidden p-2 group-hover:scale-105 transition-transform duration-300">
+                <img src="${iconSrc}" alt="${game.name}" loading="lazy" onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';" class="w-full h-full object-contain">
+            </div>
+            <div class="hidden w-24 h-24 rounded-full bg-slate-950/75 border-2 border-slate-700 flex-col items-center justify-center text-center p-2">
+                <i class="fa-solid ${theme.icon} text-2xl ${theme.accent} mb-1"></i>
+                <span class="text-[10px] font-bold text-white/75 line-clamp-1">${gameCategory}</span>
+            </div>
+        </div>
+    ` : `
+        <div class="w-full h-full bg-gradient-to-br ${theme.gradient} flex items-center justify-center p-3 relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+            <div class="w-24 h-24 rounded-full bg-slate-950/60 border border-white/15 flex flex-col items-center justify-center text-center p-2 shadow-lg">
+                <i class="fa-solid ${theme.icon} text-2xl ${theme.accent} mb-1"></i>
+                <span class="text-[10px] font-bold text-white/80 line-clamp-1">${gameCategory}</span>
+            </div>
+        </div>
+    `}
                             
                             <div class="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-slate-700/80 px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-xs font-extrabold text-white shadow-lg">
                                 <i class="fa-solid fa-hard-drive text-cyan-400 text-[11px]"></i>
