@@ -60,21 +60,25 @@
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
-        .game-round-card {
-            width: 172px;
-            height: 172px;
+        .game-icon-circle {
+            width: 160px;
+            height: 160px;
             border-radius: 9999px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
             transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
         }
-        @media (min-width: 640px) {
-            .game-round-card {
-                width: 184px;
-                height: 184px;
-            }
-        }
-        .game-round-card:hover {
-            transform: translateY(-4px) scale(1.02);
+        .game-icon-circle:hover {
+            transform: translateY(-3px) scale(1.02);
             box-shadow: 0 14px 30px -8px rgba(16, 185, 129, 0.25);
+        }
+        .game-icon-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
         }
         input[type=number]::-webkit-inner-spin-button, 
         input[type=number]::-webkit-outer-spin-button { 
@@ -285,7 +289,7 @@
         </section>
 
         <!-- شبكة كروت الألعاب الدائرية -->
-        <section id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 justify-items-center"></section>
+        <section id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center"></section>
 
         <div id="empty-state" class="hidden text-center py-16 bg-slate-900/50 rounded-3xl border border-slate-800/80 my-6">
             <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-500 flex items-center justify-center text-3xl mx-auto mb-4">
@@ -2165,21 +2169,25 @@
                 const hasIcon = Boolean(iconSrc);
                 const escapedName = game.name.replace(/"/g, '&quot;');
 
-                const borderClass = isSelected
-                    ? 'border-2 border-emerald-400 ring-2 ring-emerald-500/35'
+                const circleBorder = isSelected
+                    ? 'border-[3px] border-emerald-400 ring-2 ring-emerald-500/35'
                     : cantFit
-                        ? 'border-2 border-slate-800/90 opacity-75'
-                        : 'border-2 border-slate-700/80 hover:border-emerald-500/70';
+                        ? 'border-[3px] border-slate-800 opacity-75'
+                        : 'border-[3px] border-slate-700/80 hover:border-emerald-500/70';
+
+                const priceLabel = isSelected
+                    ? '✓ مضافة للهارد'
+                    : isPurchasedDrive
+                        ? '+ إضافة للهارد • مجاني'
+                        : `+ إضافة للهارد • ${gamePrice} ج.م`;
 
                 return `
-                <div class="flex flex-col items-center gap-2.5 text-center max-w-[200px]">
-                    <article onclick="${cantFit ? '' : `toggleGameSelection(${game.id})`}"
-                        class="game-round-card relative overflow-hidden bg-gradient-to-br ${theme.gradient} ${borderClass} shadow-xl flex items-center justify-center ${cantFit ? 'cursor-not-allowed' : 'cursor-pointer'}">
-                        
+                <div class="flex flex-col items-center gap-2.5 text-center w-full max-w-[230px] py-2">
+                    <div onclick="${cantFit ? '' : `toggleGameSelection(${game.id})`}"
+                        class="game-icon-circle bg-gradient-to-br ${theme.gradient} ${circleBorder} shadow-xl flex items-center justify-center ${cantFit ? 'cursor-not-allowed' : 'cursor-pointer'}">
                         ${hasIcon ? `
                             <img src="${iconSrc}" alt="${escapedName}" loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                class="w-full h-full object-cover rounded-full">
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <div class="hidden w-full h-full flex-col items-center justify-center p-4">
                                 <i class="fa-solid ${theme.icon} text-3xl ${theme.accent} mb-1.5"></i>
                                 <span class="text-[11px] font-extrabold text-white/85 line-clamp-1">${gameCategory}</span>
@@ -2191,31 +2199,31 @@
                             </div>
                         `}
 
-                        <!-- شارة المساحة في الأعلى -->
+                        <!-- شارة المساحة فقط على الأيقونة -->
                         <span class="absolute top-2.5 inset-x-0 mx-auto w-fit bg-slate-950/90 border border-slate-700/80 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-cyan-300 shadow" dir="ltr">
                             ${game.size} GB
                         </span>
+                    </div>
 
-                        <!-- شارة السعر أو الحالة في الأسفل -->
-                        <span class="absolute bottom-2.5 inset-x-0 mx-auto w-fit px-2.5 py-0.5 rounded-full text-[10px] font-black shadow ${
-                            isSelected
-                                ? 'bg-emerald-500 text-slate-950'
-                                : isPurchasedDrive
-                                    ? 'bg-cyan-400 text-slate-950'
-                                    : cantFit
-                                        ? 'bg-slate-800 text-slate-400'
-                                        : 'bg-slate-950/90 text-emerald-400 border border-emerald-500/40'
-                        }">
-                            ${isSelected ? '✓ مضافة' : (isPurchasedDrive ? 'مجاني' : `${gamePrice} ج.م`)}
-                        </span>
-                    </article>
-
-                    <div class="w-full px-1">
-                        <h3 class="font-extrabold text-xs text-white leading-snug line-clamp-2" title="${escapedName}">
+                    <div class="w-full space-y-1 px-1">
+                        <h3 class="font-extrabold text-xs sm:text-sm text-white leading-snug line-clamp-2" title="${escapedName}">
                             ${game.name}
                         </h3>
-                        ${game.note ? `<span class="inline-block mt-1 text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-700/40 px-2 py-0.5 rounded-full line-clamp-1">${game.note}</span>` : ''}
+                        <div class="text-[11px] font-bold text-slate-400">${gameCategory}</div>
+                        ${game.note ? `<span class="inline-block text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-700/40 px-2 py-0.5 rounded-full line-clamp-1">${game.note}</span>` : ''}
                     </div>
+
+                    <button onclick="toggleGameSelection(${game.id})"
+                        ${cantFit ? 'disabled' : ''}
+                        class="w-full py-2 px-3 rounded-full text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
+                            isSelected
+                                ? 'bg-emerald-500/20 hover:bg-rose-500/20 text-emerald-300 hover:text-rose-300 border border-emerald-500/50 hover:border-rose-500/40'
+                                : cantFit
+                                    ? 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed'
+                                    : 'bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40'
+                        }">
+                        <span>${cantFit ? 'المساحة لا تكفي' : priceLabel}</span>
+                    </button>
                 </div>
                 `;
             }).join('');
