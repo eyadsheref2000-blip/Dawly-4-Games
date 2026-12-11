@@ -2159,7 +2159,7 @@ function resolveGameIcon(gameName, explicitImage = '') {
                     <div>
                         <div class="relative h-32 w-full overflow-hidden bg-slate-950">
                             ${hasIcon ? `
-                                <img src="${iconSrc}" alt="${game.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500">
+                                <img src="${iconSrc}" alt="${game.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="hidden w-full h-full bg-gradient-to-br ${theme.gradient} flex-col items-center justify-center p-4 text-center relative overflow-hidden">
                                     <i class="fa-solid ${theme.icon} text-3xl ${theme.accent} drop-shadow-lg mb-1.5"></i>
                                     <span class="text-[11px] font-bold text-white/75 px-2 line-clamp-1">${gameCategory}</span>
