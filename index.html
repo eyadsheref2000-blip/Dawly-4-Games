@@ -724,13 +724,20 @@ const GAME_ICONS = {
     "wuchang fallen feathers": "./icons/Wuchang Fallen Feathers.ico",
     "zombie army 4 dead war": "./icons/Zombie Army 4 Dead War.ico",
 };
-        function resolveGameIcon(gameName, explicitImage = '') {
-            if (explicitImage && explicitImage.trim()) return explicitImage.trim();
-            const key = String(gameName || '').toLowerCase().trim();
-            if (GAME_ICONS[key]) return GAME_ICONS[key];
-            return '';
-        }
+function resolveGameIcon(gameName, explicitImage = '') {
+    if (explicitImage && explicitImage.trim()) return explicitImage.trim();
+    const raw = String(gameName || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    if (GAME_ICONS[raw]) return GAME_ICONS[raw];
 
+    const clean = raw
+        .replace(/[’']/g, "'")
+        .replace(/[-–—_]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    if (GAME_ICONS[clean]) return GAME_ICONS[clean];
+
+    return '';
+}
         function calcPresetNetDriveGB(nominalGB) {
             const gb = Number(nominalGB) || 0;
             if (gb === 250) return 233;
