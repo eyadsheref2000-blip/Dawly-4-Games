@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جيم ستيشن ستور | تعبئة ألعاب الكمبيوتر على الهارد</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيص شريط التمرير وإضافة لمسات جمالية للألعاب */
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .game-card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .game-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.2);
+        }
+        /* إخفاء أسهم حقول الأرقام */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+    <!-- إشعار منبثق (Toast Notification) بديل لـ alert() -->
+    <div id="toast-container" class="fixed top-28 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
+
+    <!-- الشريط العلوي الثابت (Header & Hard Drive Capacity Bar) -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <!-- الصف العلوي: الشعار + زر إدارة البيانات + السلة -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/20">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div>
+                        <h1 id="store-title-display" class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-l from-white to-slate-300 bg-clip-text text-transparent">
+                            جيم ستيشن <span class="text-emerald-400">ستور</span>
+                        </h1>
+                        <p class="text-xs text-slate-400 hidden sm:block">اختر هاردك وألعابك المفضلة واحسب المساحة والسعر فوراً</p>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم السريعة -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openAdminModal()" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 transition flex items-center gap-2" title="إدارة قائمة الألعاب والهاردات">
+                        <i class="fa-solid fa-database text-cyan-400"></i>
+                        <span class="hidden sm:inline">إدارة المتجر والداتا</span>
+                        <span class="sm:hidden">الإدارة</span>
+                    </button>
+
+                    <button onclick="toggleCartDrawer(true)" class="relative px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
+                        <i class="fa-solid fa-hard-drive"></i>
+                        <span>السلة والفاتورة</span>
+                        <span id="header-badge-count" class="bg-slate-950 text-emerald-400 px-2 py-0.5 rounded-full text-xs font-extrabold">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- لوحة التحكم بمساحة الهارد ديسك (هاردي الخاص / شراء هارد من المتجر) -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-4">
+                <!-- شريط التبديل بين الوضعين + الإحصائيات -->
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 mb-3">
+                    
+                    <!-- أزرار التبديل بين (هاردي الخاص) و (شراء هارد من المتجر) -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800">
+                            <button id="mode-own-btn" onclick="switchDriveMode('own')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-user-check"></i>
+                                <span>عندي هاردي الخاص</span>
+                            </button>
+                            <button id="mode-buy-btn" onclick="switchDriveMode('buy')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus text-cyan-400"></i>
+                                <span>شراء هارد من المتجر</span>
+                            </button>
+                        </div>
+
+                        <!-- وضع 1: اختيار مساحة هارد الزبون -->
+                        <div id="own-drive-controls" class="flex flex-wrap items-center gap-1.5">
+                            <div class="flex flex-wrap items-center gap-1" id="capacity-presets">
+                                <button onclick="setCapacity(250)" data-cap="250" class="cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">250 GB</button>
+                                <button onclick="setCapacity(500)" data-cap="500" class="cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 transition">500 GB</button>
+                                <button onclick="setCapacity(1000)" data-cap="1000" class="cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">1 TB</button>
+                                <button onclick="setCapacity(2000)" data-cap="2000" class="cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">2 TB</button>
+                            </div>
+                            <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg px-2 py-1">
+                                <input type="number" id="custom-capacity-input" value="500" min="10" max="20000" onchange="handleCustomCapacity(this.value)" onkeyup="handleCustomCapacity(this.value)" class="w-16 bg-transparent text-xs sm:text-sm font-bold text-white focus:outline-none text-center" aria-label="مساحة مخصصة بالجيجابايت">
+                                <span class="text-xs text-slate-400 font-bold">GB</span>
+                            </div>
+                        </div>
+
+                        <!-- وضع 2: اختيار هارد للشراء من المتجر -->
+                        <div id="buy-drive-controls" class="hidden flex-wrap items-center gap-2 flex-1 sm:flex-initial">
+                            <select id="store-drive-select" onchange="selectStoreDrive(this.value)" class="bg-slate-950 border border-cyan-500/50 text-white text-xs sm:text-sm font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyan-400 min-w-[230px]">
+                                <!-- يتم ملؤه من قائمة الهاردات -->
+                            </select>
+                            <span id="selected-drive-badge" class="text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 rounded-lg">
+                                المساحة الصافية: 930 GB
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- ملخص الأرقام المباشر (المساحة + السعر التفصيلي) -->
+                    <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-4 text-xs border-t xl:border-t-0 border-slate-800 pt-2.5 xl:pt-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-slate-400">المستخدم:</span>
+                            <span id="stat-used-gb" class="font-extrabold text-white">0 GB</span>
+                            <span class="text-slate-500">/</span>
+                            <span id="stat-total-gb" class="font-bold text-slate-300">500 GB</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-slate-400">المتبقي:</span>
+                            <span id="stat-remaining-gb" class="font-extrabold text-emerald-400">500 GB</span>
+                        </div>
+                        <div id="stat-drive-cost-box" class="hidden items-center gap-1 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded-lg">
+                            <span class="text-cyan-300">الهارد:</span>
+                            <span id="stat-drive-price" class="font-extrabold text-white">0</span>
+                            <span class="text-[10px] text-cyan-400">ج.م</span>
+                        </div>
+                        <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg">
+                            <span class="text-slate-400">الألعاب:</span>
+                            <span id="stat-games-price" class="font-extrabold text-emerald-400">0</span>
+                            <span class="text-[10px] text-slate-400">ج.م</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-gradient-to-l from-emerald-950 to-slate-950 px-3 py-1 rounded-xl border border-emerald-500/30">
+                            <span class="text-slate-300 font-bold">الإجمالي:</span>
+                            <span id="stat-total-price" class="font-black text-sm sm:text-base text-cyan-400">0</span>
+                            <span class="text-xs font-bold text-cyan-500">ج.م</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط التقدم المرئي (Progress Bar) -->
+                <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800 p-0.5">
+                    <div id="capacity-progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300 ease-out" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 pt-5">
+        
+        <!-- قسم تصنيفات الألعاب (Game Categories Bar) -->
+        <section class="mb-4">
+            <div class="flex items-center gap-2 mb-2">
+                <i class="fa-solid fa-layer-group text-emerald-400 text-xs"></i>
+                <span class="text-xs font-bold text-slate-400">تصنيفات الألعاب:</span>
+            </div>
+            <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-2">
+                <!-- يتم توليد أزرار التصنيفات ديناميكياً -->
+            </div>
+        </section>
+
+        <!-- شريط البحث والفلترة والترتيب -->
+        <section class="mb-6 space-y-3">
+            <div class="flex flex-col md:flex-row gap-3">
+                <!-- البحث -->
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="search-input" oninput="filterAndRenderGames()" placeholder="ابحث باسم اللعبة أو التصنيف (مثال: GTA, FIFA, عالم مفتوح, رعب)..." class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-2xl py-3 pr-11 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none transition">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- الترتيب -->
+                <div class="flex items-center gap-2">
+                    <label for="sort-select" class="text-xs text-slate-400 whitespace-nowrap font-bold">ترتيب حسب:</label>
+                    <select id="sort-select" onchange="filterAndRenderGames()" class="w-full md:w-48 bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-2xl py-3 px-3 text-sm text-slate-200 focus:outline-none">
+                        <option value="default">الأحدث / الافتراضي</option>
+                        <option value="size-asc">المساحة: من الأصغر للأكبر</option>
+                        <option value="size-desc">المساحة: من الأكبر للأصغر</option>
+                        <option value="price-asc">السعر: من الأقل للأعلى</option>
+                        <option value="name-asc">الاسم (A - Z)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- أزرار الفلترة السريعة بالمساحة -->
+            <div class="flex items-center justify-between flex-wrap gap-3">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 w-full sm:w-auto" id="filter-buttons">
+                    <button onclick="setSizeFilter('all')" data-filter="all" class="size-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white border border-emerald-500/60 transition whitespace-nowrap">
+                        كل المساحات
+                    </button>
+                    <button onclick="setSizeFilter('fits')" data-filter="fits" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-cyan-400 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                        <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> تكفي المساحة المتبقية
+                    </button>
+                    <button onclick="setSizeFilter('small')" data-filter="small" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                        أقل من 30 GB
+                    </button>
+                    <button onclick="setSizeFilter('medium')" data-filter="medium" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                        30 - 80 GB
+                    </button>
+                    <button onclick="setSizeFilter('large')" data-filter="large" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                        أكبر من 80 GB
+                    </button>
+                    <button onclick="setSizeFilter('selected')" data-filter="selected" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-emerald-400 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                        المختارة فقط (<span id="count-selected-tab">0</span>)
+                    </button>
+                </div>
+
+                <div class="text-xs text-slate-400">
+                    عرض <span id="visible-games-count" class="font-bold text-white">0</span> من <span id="count-all" class="font-bold text-slate-300">0</span> لعبة
+                </div>
+            </div>
+        </section>
+
+        <!-- شبكة عرض الألعاب (Game Catalog Grid) -->
+        <section id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            <!-- يتم توليد البطاقات بواسطة JavaScript -->
+        </section>
+
+        <!-- رسالة في حالة عدم وجود نتائج -->
+        <div id="empty-state" class="hidden text-center py-16 bg-slate-900/50 rounded-3xl border border-slate-800/80 my-6">
+            <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-500 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-ghost"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">مفيش ألعاب مطابقة لبحثك</h3>
+            <p class="text-sm text-slate-400 mb-4">جرب تبحث باسم تاني أو تلغي الفلتر الحالي</p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition">
+                عرض كل الألعاب
+            </button>
+        </div>
+
+    </main>
+
+    <!-- شريط عائم سفلي للموبايل والوصول السريع للسلة -->
+    <div id="floating-checkout-bar" class="fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-slate-800 p-3 transform translate-y-full transition-transform duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="toggleCartDrawer(true)">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-black">
+                    <span id="float-count">0</span>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-400">إجمالي المساحة: <span id="float-size" class="text-white font-bold">0 GB</span></div>
+                    <div class="text-sm font-extrabold text-cyan-400">الإجمالي: <span id="float-price">0</span> ج.م</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleCartDrawer(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold transition">
+                    مراجعة القائمة
+                </button>
+                <button onclick="sendWhatsAppOrder()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>اطلب واتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- القائمة الجانبية للسلة (Cart / Selected Games Drawer) -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-slate-900 border-r border-slate-800 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- رأس السلة -->
+        <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-hard-drive text-emerald-400 text-lg"></i>
+                <h2 class="text-lg font-extrabold text-white">تفاصيل الطلب والهارد</h2>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- ملخص الهارد والمساحة داخل السلة -->
+        <div class="p-4 bg-slate-850 border-b border-slate-800 space-y-2.5">
+            <div id="drawer-drive-info-card" class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-hard-drive text-cyan-400"></i>
+                    <span id="drawer-drive-label" class="font-bold text-slate-200">هاردك الشخصي (500 GB)</span>
+                </div>
+                <span id="drawer-drive-cost-badge" class="font-extrabold text-emerald-400">مجاناً</span>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                    <span class="text-slate-400">المساحة الممتلئة: <span id="drawer-used" class="text-white">0 GB</span> / <span id="drawer-cap">500 GB</span></span>
+                    <span id="drawer-rem" class="text-emerald-400">متبقي 500 GB</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden">
+                    <div id="drawer-progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الألعاب المختارة -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-2.5">
+            <!-- يتم ملؤها بالجافاسكريبت -->
+        </div>
+
+        <!-- تذييل السلة وأزرار الإرسال -->
+        <div class="p-4 border-t border-slate-800 bg-slate-950 space-y-3">
+            <div class="space-y-1 text-xs border-b border-slate-800/80 pb-2.5">
+                <div class="flex justify-between text-slate-400">
+                    <span>عدد الألعاب المختارة (<strong id="drawer-count" class="text-white">0</strong>):</span>
+                    <span id="drawer-games-subtotal" class="font-bold text-slate-200">0 ج.م</span>
+                </div>
+                <div id="drawer-drive-subtotal-row" class="hidden justify-between text-cyan-400">
+                    <span>سعر الهارد المختار:</span>
+                    <span id="drawer-drive-subtotal" class="font-bold">0 ج.م</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-extrabold text-white">الإجمالي النهائي المطلوب</span>
+                <span id="drawer-total-price" class="text-xl font-black text-cyan-400">0 ج.م</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2">
+                <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>إرسال الطلب عبر واتساب</span>
+                </button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="copyOrderToClipboard()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>نسخ قائمة الطلب</span>
+                    </button>
+                    <button onclick="clearCart()" class="py-2.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>تفريغ الألعاب</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- نافذة إدارة البيانات (Admin / Store Manager Modal) مع تبويبات: الإعدادات، الهاردات، الـ 500 لعبة -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- رأس النافذة -->
+            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">لوحة إدارة المتجر والبيانات</h3>
+                        <p class="text-xs text-slate-400">إدارة الهاردات المعروضة للبيع، التصنيفات، واستيراد الـ 500 لعبة</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- شريط التبويبات -->
+            <div class="flex border-b border-slate-800 bg-slate-950/60 px-4 pt-2 gap-2 overflow-x-auto">
+                <button onclick="switchAdminTab('games')" data-admintab="games" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-slate-900 text-emerald-400 border-t border-x border-slate-800 whitespace-nowrap">
+                    <i class="fa-solid fa-gamepad ml-1"></i> الألعاب والتصنيفات (500+)
+                </button>
+                <button onclick="switchAdminTab('drives')" data-admintab="drives" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap">
+                    <i class="fa-solid fa-hard-drive ml-1"></i> الهاردات المعروضة للبيع
+                </button>
+                <button onclick="switchAdminTab('settings')" data-admintab="settings" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap">
+                    <i class="fa-brands fa-whatsapp ml-1"></i> إعدادات المتجر والواتساب
+                </button>
+            </div>
+
+            <!-- محتوى التبويبات -->
+            <div class="p-5 overflow-y-auto flex-1 text-sm">
+                
+                <!-- تبويب 1: استيراد وإدارة الألعاب والتصنيفات -->
+                <div id="admin-tab-games" class="admin-tab-content space-y-4">
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-bold text-slate-300">
+                                <i class="fa-solid fa-file-import text-cyan-400 ml-1"></i>
+                                استيراد قائمة الألعاب بالتصنيفات (لصق من Excel / CSV أو JSON):
+                            </label>
+                            <button onclick="downloadSampleCSV()" class="text-xs text-cyan-400 hover:underline font-bold">
+                                <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> وضع نموذج CSV للتجربة
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            رتب الأعمدة في الإكسيل بالترتيب التالي ثم انسخها والصقها هنا:
+                            <br>
+                            <code class="text-emerald-400 bg-slate-900 px-2 py-0.5 rounded font-mono text-[11px]" dir="ltr">الاسم, المساحة_بالجيجا, السعر, التصنيف, رابط_الصورة(اختياري)</code>
+                        </p>
+                        <textarea id="import-data-textarea" rows="6" dir="ltr" placeholder="Name,Size,Price,Category,Image&#10;GTA V,115,40,عالم مفتوح,&#10;FIFA 26,55,45,رياضة وسباقات,&#10;Resident Evil 4,62,35,رعب وبقاء," class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs font-mono text-slate-200 focus:border-cyan-500 focus:outline-none"></textarea>
+                        
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="importGamesData(false)" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition">
+                                    استبدال القائمة الحالية
+                                </button>
+                                <button onclick="importGamesData(true)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition">
+                                    إضافة للقائمة الحالية
+                                </button>
+                            </div>
+                            <button onclick="exportCurrentJSON()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold text-xs transition">
+                                <i class="fa-solid fa-file-export ml-1"></i> تصدير الحالي JSON
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                        <span class="text-xs text-slate-400">إجمالي الألعاب المسجلة حالياً: <strong id="admin-total-games" class="text-white">0</strong> لعبة</span>
+                        <button onclick="resetToDefaultGames()" class="text-xs text-rose-400 hover:text-rose-300 font-bold underline">
+                            استعادة الـ 16 لعبة الافتراضية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- تبويب 2: إدارة الهاردات المعروضة للبيع -->
+                <div id="admin-tab-drives" class="admin-tab-content hidden space-y-4">
+                    <!-- نموذج إضافة هارد جديد للبيع -->
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <h4 class="text-xs font-extrabold text-cyan-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus-circle"></i> إضافة هارد جديد لقائمة البيع
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">اسم الهارد / الموديل (مثال: هارد 1 تيرا WD Blue)</label>
+                                <input type="text" id="new-drive-name" placeholder="هارد 1 تيرا Seagate Barracuda" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">الحالة / ملاحظات (مثال: استيراد هيلث 100%)</label>
+                                <input type="text" id="new-drive-condition" placeholder="استيراد فرز أول - هيلث 100%" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">المساحة الصافية المتاحة للألعاب (بالجيجا GB)</label>
+                                <input type="number" id="new-drive-usable" placeholder="930" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" dir="ltr">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">سعر الهارد فارغ (بالجنيه EGP)</label>
+                                <input type="number" id="new-drive-price" placeholder="1350" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" dir="ltr">
+                            </div>
+                        </div>
+                        <button onclick="addNewStoreDrive()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> إضافة الهارد للمتجر
+                        </button>
+                    </div>
+
+                    <!-- قائمة الهاردات المسجلة حالياً -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold text-slate-300">الهاردات المتاحة حالياً للزبائن:</h4>
+                            <button onclick="resetDefaultDrives()" class="text-[11px] text-slate-400 hover:text-white underline">استعادة الهاردات الافتراضية</button>
+                        </div>
+                        <div id="admin-drives-list" class="space-y-2">
+                            <!-- يتم ملؤه بالجافاسكريبت -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويب 3: إعدادات المتجر والواتساب -->
+                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-4">
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المتجر (يظهر في الهيدر ورسالة الطلب):</label>
+                            <input type="text" id="admin-storename-input" placeholder="جيم ستيشن ستور" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:border-emerald-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 ml-1"></i>
+                                رقم الواتساب لاستقبال الطلبات (بالكود الدولي بدون +، مثال: 201012345678):
+                            </label>
+                            <input type="text" id="admin-whatsapp-input" placeholder="201000000000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-left font-mono text-xs focus:border-emerald-500 focus:outline-none" dir="ltr">
+                        </div>
+                        <button onclick="saveStoreSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                            حفظ الإعدادات
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * القائمة الافتراضية للهاردات المعروضة للبيع في المتجر
+         * usableGB: المساحة الصافية الفعلية التي تظهر في الويندوز وتُستخدم لملء الألعاب
+         */
+        const DEFAULT_STORE_DRIVES = [
+            {
+                id: 'hdd-500',
+                name: 'هارد 500 جيجا WD / Seagate',
+                condition: 'استيراد فرز أول - هيلث 100%',
+                usableGB: 465,
+                price: 650
+            },
+            {
+                id: 'hdd-1000',
+                name: 'هارد 1 تيرا (1000GB) Seagate Barracuda',
+                condition: 'استيراد كسر زيرو - هيلث 100%',
+                usableGB: 930,
+                price: 1350
+            },
+            {
+                id: 'hdd-2000',
+                name: 'هارد 2 تيرا (2000GB) WD Blue',
+                condition: 'استيراد فرز أول - ضمان 6 شهور',
+                usableGB: 1860,
+                price: 2250
+            },
+            {
+                id: 'hdd-ext-1000',
+                name: 'هارد خارجي USB 3.0 سعة 1 تيرا',
+                condition: 'بالراكة والوصلة - جاهز للتشغيل',
+                usableGB: 930,
+                price: 1650
+            }
+        ];
+
+        /**
+         * البيانات الافتراضية لـ 16 لعبة موزعة على التصنيفات المختلفة
+         */
+        const DEFAULT_GAMES = [
+            {
+                id: 1,
+                name: "Grand Theft Auto V (GTA V)",
+                size: 115,
+                price: 40,
+                category: "عالم مفتوح",
+                gradient: "from-emerald-900 via-teal-900 to-slate-900",
+                accent: "text-emerald-400",
+                icon: "fa-car-burst",
+                image: ""
+            },
+            {
+                id: 2,
+                name: "Red Dead Redemption 2",
+                size: 120,
+                price: 50,
+                category: "عالم مفتوح",
+                gradient: "from-red-950 via-rose-900 to-slate-900",
+                accent: "text-rose-400",
+                icon: "fa-hat-cowboy",
+                image: ""
+            },
+            {
+                id: 3,
+                name: "EA SPORTS FC 26",
+                size: 55,
+                price: 45,
+                category: "رياضة وسباقات",
+                gradient: "from-green-900 via-emerald-950 to-slate-900",
+                accent: "text-green-400",
+                icon: "fa-futbol",
+                image: ""
+            },
+            {
+                id: 4,
+                name: "Alan Wake 2",
+                size: 92,
+                price: 45,
+                category: "رعب وبقاء",
+                gradient: "from-slate-800 via-zinc-900 to-black",
+                accent: "text-amber-400",
+                icon: "fa-flashlight",
+                image: ""
+            },
+            {
+                id: 5,
+                name: "Cyberpunk 2077 + Phantom Liberty",
+                size: 85,
+                price: 45,
+                category: "عالم مفتوح",
+                gradient: "from-yellow-900/80 via-amber-950 to-slate-900",
+                accent: "text-yellow-400",
+                icon: "fa-microchip",
+                image: ""
+            },
+            {
+                id: 6,
+                name: "God of War Ragnarök",
+                size: 175,
+                price: 60,
+                category: "أكشن ومغامرات",
+                gradient: "from-sky-950 via-blue-900 to-slate-900",
+                accent: "text-sky-400",
+                icon: "fa-shield-halved",
+                image: ""
+            },
+            {
+                id: 7,
+                name: "Resident Evil 4 Remake",
+                size: 62,
+                price: 35,
+                category: "رعب وبقاء",
+                gradient: "from-rose-950 via-neutral-900 to-slate-950",
+                accent: "text-red-400",
+                icon: "fa-biohazard",
+                image: ""
+            },
+            {
+                id: 8,
+                name: "Tekken 8",
+                size: 82,
+                price: 40,
+                category: "قتال ومصارعة",
+                gradient: "from-purple-950 via-indigo-950 to-slate-900",
+                accent: "text-purple-400",
+                icon: "fa-hand-fist",
+                image: ""
+            },
+            {
+                id: 9,
+                name: "Elden Ring: Shadow of the Erdtree",
+                size: 68,
+                price: 40,
+                category: "أكشن ومغامرات",
+                gradient: "from-amber-950 via-yellow-950 to-slate-950",
+                accent: "text-amber-300",
+                icon: "fa-ring",
+                image: ""
+            },
+            {
+                id: 10,
+                name: "Marvel's Spider-Man 2",
+                size: 98,
+                price: 50,
+                category: "عالم مفتوح",
+                gradient: "from-red-900 via-blue-950 to-slate-900",
+                accent: "text-red-400",
+                icon: "fa-spider",
+                image: ""
+            },
+            {
+                id: 11,
+                name: "WWE 2K24",
+                size: 88,
+                price: 40,
+                category: "قتال ومصارعة",
+                gradient: "from-orange-950 via-red-950 to-slate-950",
+                accent: "text-orange-400",
+                icon: "fa-trophy",
+                image: ""
+            },
+            {
+                id: 12,
+                name: "Forza Horizon 5",
+                size: 135,
+                price: 45,
+                category: "رياضة وسباقات",
+                gradient: "from-pink-950 via-fuchsia-950 to-slate-900",
+                accent: "text-pink-400",
+                icon: "fa-flag-checkered",
+                image: ""
+            },
+            {
+                id: 13,
+                name: "Call of Duty: Modern Warfare II",
+                size: 95,
+                price: 45,
+                category: "شوتر وحروب",
+                gradient: "from-emerald-950 via-slate-900 to-black",
+                accent: "text-emerald-400",
+                icon: "fa-crosshairs",
+                image: ""
+            },
+            {
+                id: 14,
+                name: "Battlefield V",
+                size: 52,
+                price: 30,
+                category: "شوتر وحروب",
+                gradient: "from-amber-950 via-stone-900 to-slate-950",
+                accent: "text-amber-400",
+                icon: "fa-jet-fighter",
+                image: ""
+            },
+            {
+                id: 15,
+                name: "PES 2021 Season Update",
+                size: 38,
+                price: 25,
+                category: "ألعاب خفيفة",
+                gradient: "from-blue-950 via-indigo-900 to-slate-950",
+                accent: "text-blue-400",
+                icon: "fa-futbol",
+                image: ""
+            },
+            {
+                id: 16,
+                name: "Little Nightmares II",
+                size: 10,
+                price: 15,
+                category: "ألعاب خفيفة",
+                gradient: "from-cyan-950 via-slate-900 to-slate-950",
+                accent: "text-cyan-400",
+                icon: "fa-ghost",
+                image: ""
+            }
+        ];
+
+        // ألوان متدرجة تلقائية للألعاب المستوردة بدون صور
+        const AUTO_GRADIENTS = [
+            { gradient: "from-emerald-950 via-teal-900 to-slate-950", accent: "text-emerald-400", icon: "fa-gamepad" },
+            { gradient: "from-cyan-950 via-blue-900 to-slate-950", accent: "text-cyan-400", icon: "fa-headset" },
+            { gradient: "from-indigo-950 via-purple-900 to-slate-950", accent: "text-indigo-400", icon: "fa-trophy" },
+            { gradient: "from-rose-950 via-red-900 to-slate-950", accent: "text-rose-400", icon: "fa-fire" },
+            { gradient: "from-amber-950 via-orange-900 to-slate-950", accent: "text-amber-400", icon: "fa-bolt" }
+        ];
+
+        // حالة التطبيق (Application State)
+        let state = {
+            games: [],
+            storeDrives: [],
+            selectedIds: new Set(),
+            driveMode: 'own', // 'own' (هارد الزبون) | 'buy' (شراء هارد من المتجر)
+            ownCapacity: 500, // مساحة هارد الزبون بالجيجابايت
+            selectedStoreDriveId: null,
+            currentCategory: 'الكل',
+            currentSizeFilter: 'all',
+            whatsappNumber: '201000000000',
+            storeName: 'جيم ستيشن ستور'
+        };
+
+        // تهيئة التطبيق عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            renderStoreDrivesDropdown();
+            applyDriveModeUI();
+            updateCapacityUI();
+            renderCategoryPills();
+            filterAndRenderGames();
+            updateCartUI();
+        });
+
+        /**
+         * تحميل البيانات المحفوظة من LocalStorage
+         */
+        function loadSavedState() {
+            try {
+                const savedGames = localStorage.getItem('gs_games_catalog_v2');
+                const savedDrives = localStorage.getItem('gs_store_drives_v2');
+                const savedSelected = localStorage.getItem('gs_selected_ids_v2');
+                const savedMode = localStorage.getItem('gs_drive_mode_v2');
+                const savedOwnCap = localStorage.getItem('gs_own_capacity_v2');
+                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v2');
+                const savedWa = localStorage.getItem('gs_whatsapp_number');
+                const savedStoreName = localStorage.getItem('gs_store_name');
+
+                state.games = savedGames ? JSON.parse(savedGames) : [...DEFAULT_GAMES];
+                state.storeDrives = savedDrives ? JSON.parse(savedDrives) : [...DEFAULT_STORE_DRIVES];
+                
+                if (savedSelected) {
+                    state.selectedIds = new Set(JSON.parse(savedSelected));
+                }
+                if (savedMode === 'buy' || savedMode === 'own') {
+                    state.driveMode = savedMode;
+                }
+                if (savedOwnCap) {
+                    state.ownCapacity = Number(savedOwnCap) || 500;
+                    document.getElementById('custom-capacity-input').value = state.ownCapacity;
+                }
+                if (savedStoreDriveId && state.storeDrives.some(d => d.id === savedStoreDriveId)) {
+                    state.selectedStoreDriveId = savedStoreDriveId;
+                } else if (state.storeDrives.length > 0) {
+                    state.selectedStoreDriveId = state.storeDrives[0].id;
+                }
+
+                if (savedWa) state.whatsappNumber = savedWa;
+                if (savedStoreName) state.storeName = savedStoreName;
+
+                document.getElementById('admin-whatsapp-input').value = state.whatsappNumber;
+                document.getElementById('admin-storename-input').value = state.storeName;
+                updateStoreTitleDisplay();
+            } catch (e) {
+                console.error("Error loading state:", e);
+                state.games = [...DEFAULT_GAMES];
+                state.storeDrives = [...DEFAULT_STORE_DRIVES];
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('gs_games_catalog_v2', JSON.stringify(state.games));
+                localStorage.setItem('gs_store_drives_v2', JSON.stringify(state.storeDrives));
+                localStorage.setItem('gs_selected_ids_v2', JSON.stringify([...state.selectedIds]));
+                localStorage.setItem('gs_drive_mode_v2', state.driveMode);
+                localStorage.setItem('gs_own_capacity_v2', state.ownCapacity.toString());
+                if (state.selectedStoreDriveId) {
+                    localStorage.setItem('gs_selected_store_drive_v2', state.selectedStoreDriveId);
+                }
+                localStorage.setItem('gs_whatsapp_number', state.whatsappNumber);
+                localStorage.setItem('gs_store_name', state.storeName);
+            } catch (e) {
+                console.error("Error saving state:", e);
+            }
+        }
+
+        function updateStoreTitleDisplay() {
+            const titleEl = document.getElementById('store-title-display');
+            if (titleEl) {
+                titleEl.innerHTML = `${state.storeName} <span class="text-emerald-400 text-xs font-bold mr-1">PC</span>`;
+            }
+        }
+
+        /**
+         * عرض إشعار للمستخدم (Toast)
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const styles = {
+                error: 'bg-rose-950/95 border-rose-500 text-rose-100',
+                success: 'bg-emerald-950/95 border-emerald-500 text-emerald-100',
+                warning: 'bg-amber-950/95 border-amber-500 text-amber-100',
+                info: 'bg-slate-900/95 border-cyan-500 text-slate-100'
+            };
+
+            const icons = {
+                error: 'fa-circle-exclamation text-rose-400',
+                success: 'fa-circle-check text-emerald-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                info: 'fa-circle-info text-cyan-400'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-bold transform transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.info} text-lg"></i>
+                <span class="flex-1">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('-translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        /**
+         * الحصول على بيانات الهارد النشط حالياً (سواء هارد الزبون أو هارد مشترى من المتجر)
+         */
+        function getActiveDriveInfo() {
+            if (state.driveMode === 'buy' && state.storeDrives.length > 0) {
+                const drive = state.storeDrives.find(d => d.id === state.selectedStoreDriveId) || state.storeDrives[0];
+                return {
+                    isPurchased: true,
+                    driveObj: drive,
+                    name: drive.name,
+                    condition: drive.condition,
+                    capacityGB: Number(drive.usableGB) || 465,
+                    drivePrice: Number(drive.price) || 0
+                };
+            }
+            return {
+                isPurchased: false,
+                driveObj: null,
+                name: `هاردك الشخصي (${state.ownCapacity} GB)`,
+                condition: '',
+                capacityGB: Number(state.ownCapacity) || 500,
+                drivePrice: 0
+            };
+        }
+
+        /**
+         * التبديل بين وضع (عندي هاردي الخاص) ووضع (شراء هارد من المتجر)
+         */
+        function switchDriveMode(mode) {
+            if (mode === 'buy' && state.storeDrives.length === 0) {
+                showToast('لا توجد هاردات معروضة للبيع حالياً في المتجر', 'warning');
+                return;
+            }
+            state.driveMode = mode;
+            applyDriveModeUI();
+            updateCapacityUI();
+            updateCartUI();
+            if (state.currentSizeFilter === 'fits') {
+                filterAndRenderGames();
+            }
+            saveState();
+
+            const driveInfo = getActiveDriveInfo();
+            if (mode === 'buy') {
+                showToast(`تم اختيار: ${driveInfo.name} (المساحة الصافية ${driveInfo.capacityGB} GB)`, 'info');
+            } else {
+                showToast(`تم التحويل إلى وضع تعبئة هاردك الشخصي (${driveInfo.capacityGB} GB)`, 'info');
+            }
+        }
+
+        function applyDriveModeUI() {
+            const ownBtn = document.getElementById('mode-own-btn');
+            const buyBtn = document.getElementById('mode-buy-btn');
+            const ownControls = document.getElementById('own-drive-controls');
+            const buyControls = document.getElementById('buy-drive-controls');
+
+            if (state.driveMode === 'buy') {
+                buyBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-500 text-slate-950 transition flex items-center gap-1.5';
+                ownBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition flex items-center gap-1.5';
+                ownControls.classList.add('hidden');
+                buyControls.classList.remove('hidden');
+                buyControls.classList.add('flex');
+            } else {
+                ownBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 transition flex items-center gap-1.5';
+                buyBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition flex items-center gap-1.5';
+                buyControls.classList.add('hidden');
+                buyControls.classList.remove('flex');
+                ownControls.classList.remove('hidden');
+            }
+        }
+
+        function renderStoreDrivesDropdown() {
+            const select = document.getElementById('store-drive-select');
+            if (!select) return;
+
+            if (state.storeDrives.length === 0) {
+                select.innerHTML = `<option value="">لا توجد هاردات متاحة</option>`;
+                return;
+            }
+
+            select.innerHTML = state.storeDrives.map(drive => `
+                <option value="${drive.id}" ${drive.id === state.selectedStoreDriveId ? 'selected' : ''}>
+                    ${drive.name} — (${drive.price} ج.م)
+                </option>
+            `).join('');
+        }
+
+        function selectStoreDrive(driveId) {
+            state.selectedStoreDriveId = driveId;
+            updateCapacityUI();
+            updateCartUI();
+            if (state.currentSizeFilter === 'fits') {
+                filterAndRenderGames();
+            }
+            saveState();
+        }
+
+        /**
+         * حساب الإحصائيات الحالية (المساحة المستخدمة، المتبقية، سعر الألعاب، سعر الهارد، والإجمالي)
+         */
+        function getTotals() {
+            let usedGB = 0;
+            let gamesPrice = 0;
+            const selectedGamesList = [];
+
+            state.games.forEach(game => {
+                if (state.selectedIds.has(game.id)) {
+                    usedGB += Number(game.size);
+                    gamesPrice += Number(game.price);
+                    selectedGamesList.push(game);
+                }
+            });
+
+            const driveInfo = getActiveDriveInfo();
+            usedGB = Math.round(usedGB * 10) / 10;
+            const remainingGB = Math.round((driveInfo.capacityGB - usedGB) * 10) / 10;
+            const grandTotal = gamesPrice + driveInfo.drivePrice;
+
+            return {
+                usedGB,
+                remainingGB,
+                gamesPrice,
+                drivePrice: driveInfo.drivePrice,
+                grandTotal,
+                driveInfo,
+                count: selectedGamesList.length,
+                selectedGamesList
+            };
+        }
+
+        /**
+         * تحديث مساحة هارد الزبون من الأزرار الجاهزة أو الحقل المخصص
+         */
+        function setCapacity(gb) {
+            state.ownCapacity = gb;
+            document.getElementById('custom-capacity-input').value = gb;
+            updateCapacityUI();
+            updateCartUI();
+            saveState();
+            if (state.currentSizeFilter === 'fits') {
+                filterAndRenderGames();
+            }
+        }
+
+        function handleCustomCapacity(val) {
+            const num = parseFloat(val);
+            if (!isNaN(num) && num > 0) {
+                state.ownCapacity = num;
+                updateCapacityUI();
+                updateCartUI();
+                saveState();
+                if (state.currentSizeFilter === 'fits') {
+                    filterAndRenderGames();
+                }
+            }
+        }
+
+        /**
+         * تحديث واجهة شريط الهارد والأرقام المباشرة
+         */
+        function updateCapacityUI() {
+            const { usedGB, remainingGB, gamesPrice, drivePrice, grandTotal, driveInfo, count } = getTotals();
+            const cap = driveInfo.capacityGB;
+            const percentage = cap > 0 ? Math.min(100, Math.round((usedGB / cap) * 100)) : 100;
+
+            // تحديث أزرار الاختيار السريع لهارد الزبون
+            document.querySelectorAll('.cap-btn').forEach(btn => {
+                const btnCap = Number(btn.dataset.cap);
+                if (btnCap === state.ownCapacity) {
+                    btn.className = 'cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 transition';
+                } else {
+                    btn.className = 'cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition';
+                }
+            });
+
+            // تحديث شارة المساحة الصافية في وضع شراء الهارد
+            const driveBadge = document.getElementById('selected-drive-badge');
+            if (driveBadge && driveInfo.isPurchased) {
+                driveBadge.textContent = `الصافي: ${cap} GB • ${driveInfo.condition || 'جاهز للتعبئة'}`;
+            }
+
+            // تحديث النصوص
+            document.getElementById('stat-used-gb').textContent = `${usedGB} GB`;
+            document.getElementById('stat-total-gb').textContent = `${cap} GB`;
+            
+            const remEl = document.getElementById('stat-remaining-gb');
+            if (remainingGB < 0) {
+                remEl.textContent = `تجاوزت بـ ${Math.abs(remainingGB)} GB!`;
+                remEl.className = 'font-extrabold text-rose-400';
+            } else {
+                remEl.textContent = `${remainingGB} GB`;
+                remEl.className = 'font-extrabold text-emerald-400';
+            }
+
+            // إظهار أو إخفاء تكلفة الهارد في الشريط العلوي
+            const driveCostBox = document.getElementById('stat-drive-cost-box');
+            if (driveInfo.isPurchased) {
+                driveCostBox.classList.remove('hidden');
+                driveCostBox.classList.add('flex');
+                document.getElementById('stat-drive-price').textContent = drivePrice;
+            } else {
+                driveCostBox.classList.add('hidden');
+                driveCostBox.classList.remove('flex');
+            }
+
+            document.getElementById('stat-games-price').textContent = gamesPrice;
+            document.getElementById('stat-total-price').textContent = grandTotal;
+            document.getElementById('header-badge-count').textContent = count + (driveInfo.isPurchased ? 1 : 0);
+            document.getElementById('count-selected-tab').textContent = count;
+
+            // تحديث شريط التقدم (أخضر -> أصفر -> أحمر)
+            const bar = document.getElementById('capacity-progress-bar');
+            bar.style.width = `${percentage}%`;
+            if (usedGB > cap || percentage >= 92) {
+                bar.className = 'h-full rounded-full bg-rose-500 transition-all duration-300 ease-out';
+            } else if (percentage >= 75) {
+                bar.className = 'h-full rounded-full bg-amber-400 transition-all duration-300 ease-out';
+            } else {
+                bar.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300 ease-out';
+            }
+        }
+
+        /**
+         * إضافة أو إزالة لعبة من الهارد مع التحقق الذكي من المساحة
+         */
+        function toggleGameSelection(gameId) {
+            const game = state.games.find(g => g.id === gameId);
+            if (!game) return;
+
+            if (state.selectedIds.has(gameId)) {
+                state.selectedIds.delete(gameId);
+                showToast(`تمت إزالة "${game.name}" من الهارد`, 'info');
+            } else {
+                const { remainingGB } = getTotals();
+                if (game.size > remainingGB) {
+                    showToast(`المساحة المتبقية (${remainingGB} GB) لا تكفي للعبة "${game.name}" (${game.size} GB)!`, 'error');
+                    return;
+                }
+                state.selectedIds.add(gameId);
+                showToast(`تمت إضافة "${game.name}" (${game.size} GB)`, 'success');
+            }
+
+            saveState();
+            updateCapacityUI();
+            updateCartUI();
+            filterAndRenderGames();
+        }
+
+        /**
+         * توليد أزرار التصنيفات (عالم مفتوح، أكشن، رعب، إلخ) تلقائياً من الألعاب المتوفرة
+         */
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills-container');
+            if (!container) return;
+
+            // جمع التصنيفات الفريدة وحساب عدد الألعاب في كل تصنيف
+            const counts = { 'الكل': state.games.length };
+            state.games.forEach(g => {
+                const cat = (g.category || g.genre || 'عام').trim();
+                counts[cat] = (counts[cat] || 0) + 1;
+            });
+
+            const categories = Object.keys(counts);
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = state.currentCategory === cat;
+                return `
+                    <button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" 
+                        class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition whitespace-nowrap flex items-center gap-1.5 ${
+                            isActive 
+                            ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20' 
+                            : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'
+                        }">
+                        <span>${cat}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] ${isActive ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-400'}">${counts[cat]}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(categoryName) {
+            state.currentCategory = categoryName;
+            renderCategoryPills();
+            filterAndRenderGames();
+        }
+
+        /**
+         * الفلترة والترتيب وعرض شبكة الألعاب
+         */
+        function setSizeFilter(filterName) {
+            state.currentSizeFilter = filterName;
+            document.querySelectorAll('.size-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterName) {
+                    btn.className = 'size-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white border border-emerald-500/60 transition whitespace-nowrap';
+                } else {
+                    btn.className = 'size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap';
+                }
+            });
+            filterAndRenderGames();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            filterAndRenderGames();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('sort-select').value = 'default';
+            state.currentCategory = 'الكل';
+            renderCategoryPills();
+            setSizeFilter('all');
+        }
+
+        function filterAndRenderGames() {
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            const sortBy = document.getElementById('sort-select').value;
+            const clearBtn = document.getElementById('clear-search-btn');
+            
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            document.getElementById('count-all').textContent = state.games.length;
+            const { remainingGB } = getTotals();
+
+            // 1. الفلترة بالتصنيف + البحث + المساحة
+            let filtered = state.games.filter(game => {
+                const gameCat = (game.category || game.genre || 'عام').trim();
+                
+                if (state.currentCategory !== 'الكل' && gameCat !== state.currentCategory) {
+                    return false;
+                }
+
+                const matchesSearch = game.name.toLowerCase().includes(searchQuery) || 
+                                      gameCat.toLowerCase().includes(searchQuery);
+                if (!matchesSearch) return false;
+
+                if (state.currentSizeFilter === 'small') return game.size < 30;
+                if (state.currentSizeFilter === 'medium') return game.size >= 30 && game.size <= 80;
+                if (state.currentSizeFilter === 'large') return game.size > 80;
+                if (state.currentSizeFilter === 'selected') return state.selectedIds.has(game.id);
+                if (state.currentSizeFilter === 'fits') return state.selectedIds.has(game.id) || game.size <= remainingGB;
+                return true;
+            });
+
+            // 2. الترتيب
+            if (sortBy === 'size-asc') {
+                filtered.sort((a, b) => a.size - b.size);
+            } else if (sortBy === 'size-desc') {
+                filtered.sort((a, b) => b.size - a.size);
+            } else if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'name-asc') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            document.getElementById('visible-games-count').textContent = filtered.length;
+            renderGamesGrid(filtered, remainingGB);
+        }
+
+        /**
+         * بناء بطاقات الألعاب في الشبكة
+         */
+        function renderGamesGrid(gamesList, remainingGB) {
+            const grid = document.getElementById('games-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            if (gamesList.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            
+            grid.innerHTML = gamesList.map((game, idx) => {
+                const isSelected = state.selectedIds.has(game.id);
+                const cantFit = !isSelected && game.size > remainingGB;
+                const theme = AUTO_GRADIENTS[idx % AUTO_GRADIENTS.length];
+                const gradient = game.gradient || theme.gradient;
+                const accent = game.accent || theme.accent;
+                const icon = game.icon || theme.icon;
+                const gameCategory = game.category || game.genre || 'ألعاب كمبيوتر';
+
+                const coverVisual = game.image 
+                    ? `<img src="${game.image}" alt="${game.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                       <div class="hidden w-full h-full bg-gradient-to-br ${gradient} flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+                           <i class="fa-solid ${icon} text-5xl ${accent} opacity-80 mb-2"></i>
+                       </div>`
+                    : `<div class="w-full h-full bg-gradient-to-br ${gradient} flex flex-col items-center justify-center p-4 text-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+                           <div class="absolute -right-6 -bottom-6 text-8xl opacity-10 text-white pointer-events-none">
+                               <i class="fa-solid ${icon}"></i>
+                           </div>
+                           <i class="fa-solid ${icon} text-4xl ${accent} drop-shadow-lg mb-2"></i>
+                           <span class="text-[11px] font-bold tracking-wider uppercase text-white/70 px-2 line-clamp-1">${gameCategory}</span>
+                       </div>`;
+
+                return `
+                <article class="group game-card-hover bg-slate-900 rounded-2xl border ${isSelected ? 'border-emerald-500 ring-1 ring-emerald-500/40' : 'border-slate-800'} overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <!-- صورة / غلاف اللعبة -->
+                        <div class="relative h-40 w-full overflow-hidden bg-slate-950">
+                            ${coverVisual}
+                            
+                            <!-- شارة المساحة -->
+                            <div class="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-slate-700/80 px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-xs font-extrabold text-white shadow-lg">
+                                <i class="fa-solid fa-hard-drive text-cyan-400 text-[11px]"></i>
+                                <span dir="ltr">${game.size} GB</span>
+                            </div>
+
+                            <!-- شارة السعر -->
+                            <div class="absolute top-3 left-3 bg-emerald-500 text-slate-950 px-2.5 py-1 rounded-xl text-xs font-black shadow-lg">
+                                ${game.price} ج.م
+                            </div>
+
+                            ${isSelected ? `
+                            <div class="absolute inset-0 bg-emerald-950/40 backdrop-blur-[1px] flex items-center justify-center">
+                                <span class="bg-emerald-500 text-slate-950 font-black text-xs px-3 py-1.5 rounded-full shadow-xl flex items-center gap-1.5">
+                                    <i class="fa-solid fa-check"></i> في الهارد
+                                </span>
+                            </div>` : ''}
+                        </div>
+
+                        <!-- تفاصيل اللعبة والتصنيف -->
+                        <div class="p-4 pb-2">
+                            <div class="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-400 bg-cyan-950/50 border border-cyan-800/40 px-2 py-0.5 rounded-md mb-1.5">
+                                <i class="fa-solid fa-tag text-[9px]"></i>
+                                <span>${gameCategory}</span>
+                            </div>
+                            <h3 class="font-extrabold text-base text-white leading-snug line-clamp-2 min-h-[2.75rem]" title="${game.name}">
+                                ${game.name}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- زر الإضافة / الإزالة -->
+                    <div class="p-4 pt-2">
+                        <button onclick="toggleGameSelection(${game.id})" 
+                            class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition ${
+                                isSelected 
+                                ? 'bg-emerald-500/15 hover:bg-rose-500/20 text-emerald-400 hover:text-rose-400 border border-emerald-500/40 hover:border-rose-500/40' 
+                                : cantFit 
+                                    ? 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed' 
+                                    : 'bg-slate-800 hover:bg-emerald-600 text-white border border-slate-700 hover:border-emerald-500'
+                            }">
+                            ${isSelected 
+                                ? '<i class="fa-solid fa-check"></i> <span>تمت الإضافة (إلغاء)</span>' 
+                                : cantFit 
+                                    ? '<i class="fa-solid fa-ban"></i> <span>المساحة لا تكفي</span>'
+                                    : '<i class="fa-solid fa-plus"></i> <span>إضافة للهارد</span>'
+                            }
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * تحديث واجهة السلة الجانبية والشريط العائم السفلي
+         */
+        function updateCartUI() {
+            const { usedGB, remainingGB, gamesPrice, drivePrice, grandTotal, driveInfo, count, selectedGamesList } = getTotals();
+            const cap = driveInfo.capacityGB;
+            const percentage = cap > 0 ? Math.min(100, Math.round((usedGB / cap) * 100)) : 100;
+
+            // إظهار الشريط العائم إذا كان هناك ألعاب مختارة أو هارد مشترى
+            const floatBar = document.getElementById('floating-checkout-bar');
+            if (count > 0 || driveInfo.isPurchased) {
+                floatBar.classList.remove('translate-y-full');
+            } else {
+                floatBar.classList.add('translate-y-full');
+            }
+            document.getElementById('float-count').textContent = count;
+            document.getElementById('float-size').textContent = `${usedGB} / ${cap} GB`;
+            document.getElementById('float-price').textContent = grandTotal;
+
+            // تحديث بطاقة الهارد داخل القائمة الجانبية
+            document.getElementById('drawer-drive-label').textContent = driveInfo.isPurchased 
+                ? `شراء: ${driveInfo.name}` 
+                : `هاردك الشخصي (${cap} GB)`;
+            
+            const driveCostBadge = document.getElementById('drawer-drive-cost-badge');
+            if (driveInfo.isPurchased) {
+                driveCostBadge.textContent = `${drivePrice} ج.م`;
+                driveCostBadge.className = 'font-extrabold text-cyan-400';
+            } else {
+                driveCostBadge.textContent = 'هارد العميل';
+                driveCostBadge.className = 'font-bold text-slate-400';
+            }
+
+            // بيانات المساحة والأسعار داخل القائمة الجانبية
+            document.getElementById('drawer-used').textContent = `${usedGB} GB`;
+            document.getElementById('drawer-cap').textContent = `${cap} GB`;
+            document.getElementById('drawer-rem').textContent = remainingGB >= 0 ? `متبقي ${remainingGB} GB` : `زيادة ${Math.abs(remainingGB)} GB`;
+            document.getElementById('drawer-progress').style.width = `${percentage}%`;
+            
+            document.getElementById('drawer-count').textContent = count;
+            document.getElementById('drawer-games-subtotal').textContent = `${gamesPrice} ج.م`;
+
+            const driveSubRow = document.getElementById('drawer-drive-subtotal-row');
+            if (driveInfo.isPurchased) {
+                driveSubRow.classList.remove('hidden');
+                driveSubRow.classList.add('flex');
+                document.getElementById('drawer-drive-subtotal').textContent = `${drivePrice} ج.م`;
+            } else {
+                driveSubRow.classList.add('hidden');
+                driveSubRow.classList.remove('flex');
+            }
+
+            document.getElementById('drawer-total-price').textContent = `${grandTotal} ج.م`;
+
+            const container = document.getElementById('cart-items-container');
+            if (selectedGamesList.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-slate-500">
+                        <i class="fa-solid fa-hard-drive text-4xl mb-3 opacity-40"></i>
+                        <p class="font-bold text-sm text-slate-400">لم تقم بإضافة ألعاب بعد!</p>
+                        <p class="text-xs mt-1">اختر الألعاب من القائمة لتعبئة الهارد</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = selectedGamesList.map((game, index) => `
+                <div class="flex items-center justify-between gap-3 bg-slate-950/90 border border-slate-800 p-3 rounded-xl">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 text-xs font-bold flex items-center justify-center shrink-0">${index + 1}</span>
+                        <div class="min-w-0">
+                            <h4 class="text-xs sm:text-sm font-bold text-white truncate">${game.name}</h4>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
+                                <span class="text-cyan-400 font-bold" dir="ltr">${game.size} GB</span>
+                                <span>•</span>
+                                <span class="text-emerald-400 font-bold">${game.price} ج.م</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="toggleGameSelection(${game.id})" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 transition" title="حذف من الهارد">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function toggleCartDrawer(open) {
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('-translate-x-full');
+                });
+            } else {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        function clearCart() {
+            if (state.selectedIds.size === 0) return;
+            state.selectedIds.clear();
+            saveState();
+            updateCapacityUI();
+            updateCartUI();
+            filterAndRenderGames();
+            showToast('تم تفريغ قائمة الألعاب المختارة', 'info');
+        }
+
+        /**
+         * تنسيق رسالة الطلب وإرسالها عبر واتساب أو نسخها
+         */
+        function formatOrderMessage() {
+            const { usedGB, gamesPrice, drivePrice, grandTotal, driveInfo, count, selectedGamesList } = getTotals();
+            let msg = `🎮 *طلب جديد — ${state.storeName}*\n`;
+            msg += `━━━━━━━━━━━━━━━━━━\n`;
+            
+            if (driveInfo.isPurchased) {
+                msg += `💽 *نوع الطلب:* شراء هارد + تعبئة ألعاب\n`;
+                msg += `🛒 *الهارد المطلوب:* ${driveInfo.name}\n`;
+                msg += `💵 *سعر الهارد:* ${drivePrice} ج.م (مساحة صافية ${driveInfo.capacityGB} GB)\n`;
+            } else {
+                msg += `💽 *نوع الطلب:* تعبئة ألعاب على هارد العميل\n`;
+                msg += `💾 *مساحة هارد العميل:* ${driveInfo.capacityGB} GB\n`;
+            }
+            
+            msg += `━━━━━━━━━━━━━━━━━━\n`;
+            msg += `📦 *الألعاب المختارة (${count} لعبة):*\n`;
+            selectedGamesList.forEach((g, idx) => {
+                msg += `${idx + 1}. ${g.name} (${g.size} GB) - ${g.price} ج.م\n`;
+            });
+            msg += `━━━━━━━━━━━━━━━━━━\n`;
+            msg += `📊 *إجمالي المساحة:* ${usedGB} GB من ${driveInfo.capacityGB} GB\n`;
+            if (driveInfo.isPurchased) {
+                msg += `🕹️ *تكلفة الألعاب:* ${gamesPrice} ج.م\n`;
+                msg += `💽 *تكلفة الهارد:* ${drivePrice} ج.م\n`;
+            }
+            msg += `💰 *الإجمالي النهائي:* ${grandTotal} ج.م\n`;
+            return msg;
+        }
+
+        function sendWhatsAppOrder() {
+            const { count, driveInfo } = getTotals();
+            if (count === 0 && !driveInfo.isPurchased) {
+                showToast('اختر لعبة واحدة على الأقل أو هارد للشراء قبل إرسال الطلب!', 'warning');
+                return;
+            }
+            const text = encodeURIComponent(formatOrderMessage());
+            const phone = state.whatsappNumber.replace(/[^0-9]/g, '');
+            const url = `https://wa.me/${phone}?text=${text}`;
+            window.open(url, '_blank');
+        }
+
+        function copyOrderToClipboard() {
+            const { count, driveInfo } = getTotals();
+            if (count === 0 && !driveInfo.isPurchased) {
+                showToast('لا توجد عناصر مختارة لنسخها!', 'warning');
+                return;
+            }
+            const text = formatOrderMessage();
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ تفاصيل الطلب! يمكنك لصقه في أي محادثة', 'success');
+            } catch (err) {
+                showToast('تعذر النسخ التلقائي', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        /**
+         * وظائف لوحة إدارة البيانات (Admin Modal)
+         */
+        function openAdminModal() {
+            document.getElementById('admin-total-games').textContent = state.games.length;
+            renderAdminDrivesList();
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.admintab === tabName) {
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-slate-900 text-emerald-400 border-t border-x border-slate-800 whitespace-nowrap';
+                } else {
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap';
+                }
+            });
+        }
+
+        function saveStoreSettings() {
+            const waVal = document.getElementById('admin-whatsapp-input').value.trim();
+            const nameVal = document.getElementById('admin-storename-input').value.trim();
+            if (!waVal) {
+                showToast('يرجى إدخال رقم واتساب صحيح', 'warning');
+                return;
+            }
+            state.whatsappNumber = waVal;
+            if (nameVal) {
+                state.storeName = nameVal;
+                updateStoreTitleDisplay();
+            }
+            saveState();
+            showToast('تم حفظ إعدادات المتجر بنجاح!', 'success');
+        }
+
+        /**
+         * إدارة الهاردات المعروضة للبيع في لوحة التحكم
+         */
+        function renderAdminDrivesList() {
+            const listEl = document.getElementById('admin-drives-list');
+            if (!listEl) return;
+
+            if (state.storeDrives.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">لا توجد هاردات مضافة حالياً</p>`;
+                return;
+            }
+
+            listEl.innerHTML = state.storeDrives.map(drive => `
+                <div class="flex items-center justify-between gap-3 bg-slate-950 border border-slate-800 p-3 rounded-xl">
+                    <div>
+                        <div class="text-xs font-extrabold text-white">${drive.name}</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">
+                            المساحة الصافية: <span class="text-cyan-400 font-bold">${drive.usableGB} GB</span> • 
+                            السعر: <span class="text-emerald-400 font-bold">${drive.price} ج.م</span>
+                            ${drive.condition ? `• (${drive.condition})` : ''}
+                        </div>
+                    </div>
+                    <button onclick="deleteStoreDrive('${drive.id}')" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 transition" title="حذف الهارد">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addNewStoreDrive() {
+            const name = document.getElementById('new-drive-name').value.trim();
+            const condition = document.getElementById('new-drive-condition').value.trim();
+            const usableGB = parseFloat(document.getElementById('new-drive-usable').value);
+            const price = parseFloat(document.getElementById('new-drive-price').value);
+
+            if (!name || isNaN(usableGB) || usableGB <= 0 || isNaN(price) || price < 0) {
+                showToast('يرجى إدخال اسم الهارد والمساحة الصافية والسعر بشكل صحيح', 'warning');
+                return;
+            }
+
+            const newDrive = {
+                id: 'hdd-' + Date.now(),
+                name,
+                condition: condition || 'جاهز للتعبئة',
+                usableGB,
+                price
+            };
+
+            state.storeDrives.push(newDrive);
+            if (!state.selectedStoreDriveId) {
+                state.selectedStoreDriveId = newDrive.id;
+            }
+
+            document.getElementById('new-drive-name').value = '';
+            document.getElementById('new-drive-condition').value = '';
+            document.getElementById('new-drive-usable').value = '';
+            document.getElementById('new-drive-price').value = '';
+
+            saveState();
+            renderStoreDrivesDropdown();
+            renderAdminDrivesList();
+            updateCapacityUI();
+            showToast('تمت إضافة الهارد لقائمة البيع بنجاح!', 'success');
+        }
+
+        function deleteStoreDrive(driveId) {
+            state.storeDrives = state.storeDrives.filter(d => d.id !== driveId);
+            if (state.selectedStoreDriveId === driveId) {
+                state.selectedStoreDriveId = state.storeDrives.length > 0 ? state.storeDrives[0].id : null;
+                if (state.storeDrives.length === 0 && state.driveMode === 'buy') {
+                    switchDriveMode('own');
+                }
+            }
+            saveState();
+            renderStoreDrivesDropdown();
+            renderAdminDrivesList();
+            updateCapacityUI();
+            updateCartUI();
+            showToast('تم حذف الهارد من القائمة', 'info');
+        }
+
+        function resetDefaultDrives() {
+            state.storeDrives = [...DEFAULT_STORE_DRIVES];
+            state.selectedStoreDriveId = state.storeDrives[0].id;
+            saveState();
+            renderStoreDrivesDropdown();
+            renderAdminDrivesList();
+            updateCapacityUI();
+            updateCartUI();
+            showToast('تمت استعادة قائمة الهاردات الافتراضية', 'info');
+        }
+
+        /**
+         * استيراد وتصدير الألعاب بالتصنيفات
+         */
+        function importGamesData(append = false) {
+            const raw = document.getElementById('import-data-textarea').value.trim();
+            if (!raw) {
+                showToast('يرجى لصق بيانات الألعاب أولاً (CSV أو JSON)', 'warning');
+                return;
+            }
+
+            let parsedGames = [];
+            try {
+                if (raw.startsWith('[')) {
+                    const json = JSON.parse(raw);
+                    parsedGames = json.map((item, i) => ({
+                        id: Date.now() + i,
+                        name: String(item.name || item.Name || item.title || `Game ${i + 1}`),
+                        size: parseFloat(item.size || item.Size || 10) || 10,
+                        price: parseFloat(item.price || item.Price || 20) || 20,
+                        category: String(item.category || item.Category || item.genre || item.Genre || 'أكشن ومغامرات'),
+                        image: String(item.image || item.Image || '')
+                    }));
+                } else {
+                    const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
+                    lines.forEach((line, i) => {
+                        const delimiter = line.includes(';') ? ';' : ',';
+                        const parts = line.split(delimiter).map(p => p.trim());
+                        if (i === 0 && isNaN(parseFloat(parts[1]))) return;
+                        if (parts.length >= 2) {
+                            parsedGames.push({
+                                id: Date.now() + i,
+                                name: parts[0],
+                                size: parseFloat(parts[1]) || 10,
+                                price: parseFloat(parts[2]) || 25,
+                                category: parts[3] || 'أكشن ومغامرات',
+                                image: parts[4] || ''
+                            });
+                        }
+                    });
+                }
+
+                if (parsedGames.length === 0) {
+                    showToast('لم يتم التعرف على أي ألعاب صالحة في النص المدخل', 'error');
+                    return;
+                }
+
+                if (append) {
+                    state.games = [...state.games, ...parsedGames];
+                } else {
+                    state.games = parsedGames;
+                    state.selectedIds.clear();
+                    state.currentCategory = 'الكل';
+                }
+
+                saveState();
+                renderCategoryPills();
+                updateCapacityUI();
+                updateCartUI();
+                filterAndRenderGames();
+                document.getElementById('admin-total-games').textContent = state.games.length;
+                document.getElementById('import-data-textarea').value = '';
+                showToast(`تم استيراد ${parsedGames.length} لعبة بنجاح!`, 'success');
+            } catch (err) {
+                showToast('خطأ في صيغة البيانات المدخلة، تأكد من التنسيق', 'error');
+            }
+        }
+
+        function exportCurrentJSON() {
+            const dataStr = JSON.stringify(state.games, null, 2);
+            document.getElementById('import-data-textarea').value = dataStr;
+            showToast('تم عرض بيانات الألعاب الحالية بصيغة JSON في المربع', 'info');
+        }
+
+        function downloadSampleCSV() {
+            const sample = "Name,Size,Price,Category,Image\nAssassin's Creed Valhalla,145,50,عالم مفتوح,\nOutlast Trials,40,35,رعب وبقاء,\nNeed for Speed Heat,32,30,رياضة وسباقات,\nMortal Kombat 1,110,45,قتال ومصارعة,";
+            document.getElementById('import-data-textarea').value = sample;
+            showToast('تم وضع نموذج CSV بالتصنيفات للتجربة', 'info');
+        }
+
+        function resetToDefaultGames() {
+            state.games = [...DEFAULT_GAMES];
+            state.selectedIds.clear();
+            state.currentCategory = 'الكل';
+            saveState();
+            renderCategoryPills();
+            updateCapacityUI();
+            updateCartUI();
+            filterAndRenderGames();
+            document.getElementById('admin-total-games').textContent = state.games.length;
+            showToast('تمت استعادة القائمة الافتراضية بنجاح', 'info');
+        }
+    </script>
+</body>
+</html>
