@@ -60,12 +60,21 @@
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
-        .game-card-hover {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        .game-round-card {
+            width: 172px;
+            height: 172px;
+            border-radius: 9999px;
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
         }
-        .game-card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.2);
+        @media (min-width: 640px) {
+            .game-round-card {
+                width: 184px;
+                height: 184px;
+            }
+        }
+        .game-round-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 14px 30px -8px rgba(16, 185, 129, 0.25);
         }
         input[type=number]::-webkit-inner-spin-button, 
         input[type=number]::-webkit-outer-spin-button { 
@@ -275,7 +284,8 @@
             </div>
         </section>
 
-        <section id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></section>
+        <!-- شبكة كروت الألعاب الدائرية -->
+        <section id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 justify-items-center"></section>
 
         <div id="empty-state" class="hidden text-center py-16 bg-slate-900/50 rounded-3xl border border-slate-800/80 my-6">
             <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-500 flex items-center justify-center text-3xl mx-auto mb-4">
@@ -521,223 +531,223 @@
         const ADMIN_ACCESS_KEY = 'doly2026';
 
         // اربط هنا اسم اللعبة (بحروف صغيرة lowercase) بمسار ملف الأيقونة (.ico) داخل فولدر icons
-        // مثال: "gta vi": "./icons/gta6.ico",
-            // ضف ألعابك هنا: "اسم اللعبة": "./icons/icon-name.ico"
-const GAME_ICONS = {
-    "a plague tale resonance legacy": "./icons/A Plague Tale Resonance Legacy.ico",
-    "a quiet place the road ahead": "./icons/A Quiet Place The Road Ahead.ico",
-    "aew fight forever": "./icons/AEW Fight Forever.ico",
-    "age of empires definitive edition": "./icons/Age of Empires Definitive Edition.ico",
-    "age of empires iv": "./icons/Age of Empires IV.ico",
-    "age of mythology retold": "./icons/Age of Mythology Retold.ico",
-    "alien rogue incursion ee": "./icons/Alien Rogue Incursion EE.ico",
-    "aliens dark descent": "./icons/Aliens Dark Descent.ico",
-    "assassin creed black flag resynced": "./icons/Assassin Creed Black Flag Resynced.ico",
-    "assassin’s creed mirage master assassin edition": "./icons/Assassin’s Creed Mirage Master Assassin Edition.ico",
-    "assassin’s creed odyssey ultimate edition": "./icons/Assassin’s Creed Odyssey Ultimate Edition.ico",
-    "assassin's creed": "./icons/Assassin's Creed.ico",
-    "atomic heart": "./icons/Atomic Heart.ico",
-    "attack on titan 2": "./icons/Attack on Titan 2.ico",
-    "attack on titan wings of freedom": "./icons/Attack on Titan Wings of Freedom.ico",
-    "avatar frontiers of pandora": "./icons/Avatar Frontiers of Pandora.ico",
-    "backrooms realm of shadows": "./icons/Backrooms Realm of Shadows.ico",
-    "baldur's gate 3": "./icons/Baldur's Gate 3.ico",
-    "batman arkham city": "./icons/Batman Arkham City.ico",
-    "battlefield 1": "./icons/Battlefield 1.ico",
-    "battlefield 6": "./icons/Battlefield 6.ico",
-    "beyond two souls": "./icons/Beyond Two Souls.ico",
-    "bioshock infinite": "./icons/BioShock Infinite.ico",
-    "black myth wukong": "./icons/Black Myth Wukong.ico",
-    "blackwood": "./icons/BLACKWOOD.ico",
-    "borderlands 2 remastered": "./icons/Borderlands 2 Remastered.ico",
-    "borderlands 3": "./icons/Borderlands 3.ico",
-    "brothers a tale of two sons remake": "./icons/Brothers A Tale of Two Sons Remake.ico",
-    "bully": "./icons/Bully.ico",
-    "call of duty world at war": "./icons/Call of Duty World at War.ico",
-    "chivalry 2": "./icons/Chivalry 2.ico",
-    "company of heroes 2 master collection": "./icons/Company of Heroes 2 Master Collection.ico",
-    "company of heroes 3": "./icons/Company of Heroes 3.ico",
-    "control chronos": "./icons/Control Chronos.ico",
-    "control resonant": "./icons/Control Resonant.ico",
-    "crime boss rockay city": "./icons/Crime Boss Rockay City.ico",
-    "crimson desert": "./icons/Crimson Desert.ico",
-    "cronos the new dawn": "./icons/Cronos The New Dawn.ico",
-    "crossfire": "./icons/CrossFire.ico",
-    "crusader kings iii": "./icons/Crusader Kings III.ico",
-    "crysis 2": "./icons/Crysis 2.ico",
-    "crysis 3 remastered": "./icons/Crysis 3 Remastered.ico",
-    "crysis remastered": "./icons/Crysis Remastered.ico",
-    "darksiders 2 deathinitive edition": "./icons/Darksiders 2 Deathinitive Edition.ico",
-    "darksiders genesis": "./icons/Darksiders Genesis.ico",
-    "darksiders iii the crucible": "./icons/Darksiders III The Crucible.ico",
-    "darksiders": "./icons/Darksiders.ico",
-    "days gone": "./icons/Days Gone.ico",
-    "dead rising 3 apocalypse edition": "./icons/Dead Rising 3 Apocalypse Edition.ico",
-    "dead rising 4": "./icons/Dead Rising 4.ico",
-    "death stranding 2": "./icons/DEATH STRANDING 2.ico",
-    "devil may cry 4 special edition": "./icons/Devil May Cry 4 Special Edition.ico",
-    "diablo ii resurrected": "./icons/Diablo II Resurrected.ico",
-    "directive 8020": "./icons/Directive 8020.ico",
-    "dirt rally 2015 setup": "./icons/Dirt Rally 2015 SETUP.ico",
-    "dragon ball sparking! zero": "./icons/DRAGON BALL Sparking! ZERO.ico",
-    "dragon ball z kakarot": "./icons/Dragon Ball Z Kakarot.ico",
-    "dying light 2 stay human": "./icons/Dying Light 2 Stay Human.ico",
-    "dying light the beast": "./icons/Dying Light The Beast.ico",
-    "easy red 2": "./icons/Easy Red 2.ico",
-    "echoes of the end": "./icons/Echoes of the End.ico",
-    "elden ring nightreign": "./icons/ELDEN RING NIGHTREIGN.ico",
-    "evil west": "./icons/Evil West.ico",
-    "expedition 33": "./icons/Expedition 33.ico",
-    "fallout 4": "./icons/Fallout 4.ico",
-    "fallout london": "./icons/Fallout London.ico",
-    "fallout new vegas": "./icons/Fallout New Vegas.ico",
-    "far cry 2": "./icons/Far Cry 2.ico",
-    "far cry 5 gold edition": "./icons/Far Cry 5 Gold Edition.ico",
-    "far cry 6 ultimate edition": "./icons/Far Cry 6 Ultimate Edition.ico",
-    "farming simulator 25": "./icons/Farming Simulator 25.ico",
-    "ferocious": "./icons/FEROCIOUS.ico",
-    "fifa 16": "./icons/FIFA 16.ico",
-    "fifa 20": "./icons/FIFA 20.ico",
-    "fifa 21": "./icons/FIFA 21.ico",
-    "fifa 22": "./icons/FIFA 22.ico",
-    "gears 5": "./icons/Gears 5.ico",
-    "gears of war reloaded": "./icons/Gears of War Reloaded.ico",
-    "ghostwire tokyo": "./icons/Ghostwire Tokyo.ico",
-    "goat simulator 3": "./icons/Goat Simulator 3.ico",
-    "god of war 2018": "./icons/God of War 2018.ico",
-    "god of war ragnarok": "./icons/God of War Ragnarok.ico",
-    "grand theft auto san andreas": "./icons/Grand Theft Auto San Andreas.ico",
-    "grand theft auto v enhanced": "./icons/Grand Theft Auto V Enhanced.ico",
-    "gta the trilogy de": "./icons/GTA The Trilogy DE.ico",
-    "heavy rain": "./icons/Heavy Rain.ico",
-    "hell is us": "./icons/Hell is Us.ico",
-    "hellblade ii": "./icons/Hellblade II.ico",
-    "hellblade senua's sacrifice": "./icons/Hellblade Senua's Sacrifice.ico",
-    "hogwarts legacy": "./icons/Hogwarts Legacy.ico",
-    "hollow knight silksong": "./icons/Hollow Knight Silksong.ico",
-    "hollow knight": "./icons/Hollow Knight.ico",
-    "homefront the revolution": "./icons/Homefront The Revolution.ico",
-    "immortals fenyx rising": "./icons/Immortals Fenyx Rising.ico",
-    "invincible vs": "./icons/Invincible VS.ico",
-    "it takes two": "./icons/It Takes Two.ico",
-    "just cause 3": "./icons/Just Cause 3.ico",
-    "just cause 4": "./icons/Just Cause 4.ico",
-    "killing floor 3": "./icons/Killing Floor 3.ico",
-    "kingdom come deliverance ii": "./icons/Kingdom Come Deliverance II.ico",
-    "left 4 dead 2": "./icons/Left 4 Dead 2.ico",
-    "lego 2k drive": "./icons/LEGO 2K Drive.ico",
-    "lego batman legacy of the dark knight": "./icons/LEGO Batman Legacy of the Dark Knight.ico",
-    "life is strange remastered": "./icons/Life is Strange Remastered.ico",
-    "life is strange true colors": "./icons/Life is Strange True Colors.ico",
-    "liminal exit": "./icons/Liminal Exit.ico",
-    "little nightmares ii enhanced edition": "./icons/Little Nightmares II Enhanced Edition.ico",
-    "little nightmares iii": "./icons/Little Nightmares III.ico",
-    "lost records bloom & rage": "./icons/Lost Records Bloom & Rage.ico",
-    "lost soul aside": "./icons/Lost Soul Aside.ico",
-    "mafia 3 definitive edition": "./icons/Mafia 3 Definitive Edition.ico",
-    "mafia ii definitive edition": "./icons/Mafia II Definitive Edition.ico",
-    "mafia ii": "./icons/Mafia II.ico",
-    "mafia the old country": "./icons/Mafia The Old Country.ico",
-    "manor lords": "./icons/Manor Lords.ico",
-    "marvels avengers the definitive edition": "./icons/Marvels Avengers The Definitive Edition.ico",
-    "mass effect 3": "./icons/Mass Effect 3.ico",
-    "mass effect andromeda": "./icons/Mass Effect Andromeda.ico",
-    "max payne duology": "./icons/Max Payne duology.ico",
-    "medal of honor 2010": "./icons/Medal of Honor 2010.ico",
-    "medal of honor warfighter": "./icons/Medal of Honor Warfighter.ico",
-    "metal gear rising revengeance": "./icons/Metal Gear Rising Revengeance.ico",
-    "metal gear solid delta": "./icons/METAL GEAR SOLID DELTA.ico",
-    "metal gear solid v the phantom pain": "./icons/Metal Gear Solid V The Phantom Pain.ico",
-    "middle earth shadow of mordor": "./icons/Middle Earth Shadow of Mordor.ico",
-    "middle earth shadow of war definitive edition": "./icons/Middle Earth Shadow of War Definitive Edition.ico",
-    "mortal kombat 1": "./icons/Mortal Kombat 1.ico",
-    "motogp 24": "./icons/MotoGP 24.ico",
-    "mount.blade.warband.v1.174.inclu.all.dlc": "./icons/Mount.Blade.Warband.v1.174.Inclu.ALL.DLC.ico",
-    "need for speed hot pursuit remastered": "./icons/Need for Speed Hot Pursuit Remastered.ico",
-    "ninja gaiden 4": "./icons/NINJA GAIDEN 4.ico",
-    "nobody wants to die": "./icons/Nobody Wants to Die.ico",
-    "one piece pirate warriors 4": "./icons/One Piece Pirate Warriors 4.ico",
-    "one piece world seeker": "./icons/ONE PIECE World Seeker.ico",
-    "overcooked! 2": "./icons/Overcooked! 2.ico",
-    "pacific drive": "./icons/Pacific Drive.ico",
-    "planet zoo": "./icons/Planet Zoo.ico",
-    "police simulator patrol officers": "./icons/Police Simulator Patrol Officers.ico",
-    "poppy.playtime.chapter.5.": "./icons/Poppy.Playtime.Chapter.5..ico",
-    "pragmata": "./icons/Pragmata.ico",
-    "prince of persia the forgotten sands": "./icons/Prince of Persia The Forgotten Sands.ico",
-    "pro evolution soccer 2021": "./icons/Pro Evolution Soccer 2021.ico",
-    "ratchet & clank rift apart": "./icons/Ratchet & Clank Rift Apart.ico",
-    "ready or not": "./icons/Ready or Not.ico",
-    "reanimal": "./icons/REANIMAL.ico",
-    "red alert 2": "./icons/Red Alert 2.ico",
-    "resident evil 4 remake gold edition": "./icons/Resident Evil 4 Remake Gold Edition.ico",
-    "resident evil 8 village": "./icons/Resident Evil 8 Village.ico",
-    "resident evil 9 requiem": "./icons/RESIDENT EVIL 9 Requiem.ico",
-    "resident evil operation raccoon city": "./icons/Resident Evil Operation Raccoon City.ico",
-    "resident evil revelations 2": "./icons/Resident Evil Revelations 2.ico",
-    "resident evil revelations": "./icons/Resident Evil Revelations.ico",
-    "ride 5": "./icons/RIDE 5.ico",
-    "rise of the ronin": "./icons/Rise of the Ronin.ico",
-    "robocop rogue city unfinished business": "./icons/RoboCop Rogue City Unfinished Business.ico",
-    "rocket league": "./icons/Rocket League.ico",
-    "samson": "./icons/Samson.ico",
-    "sid meier's civilization 6": "./icons/Sid Meier's Civilization 6.ico",
-    "silent hill f": "./icons/SILENT HILL f.ico",
-    "silent hill homecoming new edition": "./icons/Silent Hill Homecoming New Edition.ico",
-    "sim microsoft flight 2020": "./icons/Sim Microsoft Flight 2020.ico",
-    "sleeping dogs": "./icons/Sleeping Dogs.ico",
-    "small games": "./icons/Small Games.ico",
-    "sniper elite 4": "./icons/Sniper Elite 4.ico",
-    "sniper elite v2 remastered 2019": "./icons/Sniper Elite V2 Remastered 2019.ico",
-    "sniper ghost warrior 3": "./icons/Sniper Ghost Warrior 3.ico",
-    "sniper ghost warrior contracts 2019": "./icons/Sniper Ghost Warrior Contracts 2019.ico",
-    "splinter cell blacklist": "./icons/Splinter Cell Blacklist.ico",
-    "stalker anomaly": "./icons/Stalker Anomaly.ico",
-    "stalker call of pripyat": "./icons/Stalker Call of Pripyat.ico",
-    "stalker clear sky": "./icons/Stalker Clear Sky.ico",
-    "stalker legends of the zone trilogy enhanced edition": "./icons/STALKER Legends of the Zone Trilogy Enhanced Edition.ico",
-    "stalker shadow of chernoby": "./icons/Stalker Shadow of Chernoby.ico",
-    "stronghold crusader definitive edition": "./icons/Stronghold Crusader Definitive Edition.ico",
-    "stronghold warlords": "./icons/Stronghold Warlords.ico",
-    "taxi life a city driving simulator": "./icons/Taxi Life A City Driving Simulator.ico",
-    "the amazing spider man 2": "./icons/The Amazing Spider Man 2.ico",
-    "the callisto protocol": "./icons/The Callisto Protocol.ico",
-    "the crew 2": "./icons/The Crew 2.ico",
-    "the crew": "./icons/The Crew.ico",
-    "the elder scrolls iv oblivion remastered": "./icons/The Elder Scrolls IV Oblivion Remastered.ico",
-    "the evil within": "./icons/The Evil Within.ico",
-    "the house of the dead 2 remake": "./icons/THE HOUSE OF THE DEAD 2 Remake.ico",
-    "the legend of zelda breath of the wild": "./icons/The Legend of Zelda Breath of the Wild.ico",
-    "the precinct": "./icons/The Precinct.ico",
-    "the walking dead definitive series": "./icons/The Walking Dead Definitive Series.ico",
-    "the witcher 3 wild hunt remastered": "./icons/The Witcher 3 Wild Hunt Remastered.ico",
-    "tmnt out of the shadows": "./icons/TMNT Out of the Shadows.ico",
-    "total overdose": "./icons/Total Overdose.ico",
-    "total war rome 2": "./icons/Total War Rome 2.ico",
-    "total war three kingdoms": "./icons/Total War Three Kingdoms.ico",
-    "tropico 6": "./icons/Tropico 6.ico",
-    "until dawn": "./icons/Until Dawn.ico",
-    "vampire the masquerade bloodlines 2": "./icons/Vampire The Masquerade Bloodlines 2.ico",
-    "vampyr": "./icons/Vampyr.ico",
-    "wolfenstein ii": "./icons/Wolfenstein II.ico",
-    "wolfenstein the old blood": "./icons/Wolfenstein The Old Blood.ico",
-    "wuchang fallen feathers": "./icons/Wuchang Fallen Feathers.ico",
-    "zombie army 4 dead war": "./icons/Zombie Army 4 Dead War.ico",
-};
-function resolveGameIcon(gameName, explicitImage = '') {
-    if (explicitImage && explicitImage.trim()) return explicitImage.trim();
-    const raw = String(gameName || '').toLowerCase().replace(/\s+/g, ' ').trim();
-    if (GAME_ICONS[raw]) return GAME_ICONS[raw];
+        const GAME_ICONS = {
+            "a plague tale resonance legacy": "./icons/A Plague Tale Resonance Legacy.ico",
+            "a quiet place the road ahead": "./icons/A Quiet Place The Road Ahead.ico",
+            "aew fight forever": "./icons/AEW Fight Forever.ico",
+            "age of empires definitive edition": "./icons/Age of Empires Definitive Edition.ico",
+            "age of empires iv": "./icons/Age of Empires IV.ico",
+            "age of mythology retold": "./icons/Age of Mythology Retold.ico",
+            "alien rogue incursion ee": "./icons/Alien Rogue Incursion EE.ico",
+            "aliens dark descent": "./icons/Aliens Dark Descent.ico",
+            "assassin creed black flag resynced": "./icons/Assassin Creed Black Flag Resynced.ico",
+            "assassin’s creed mirage master assassin edition": "./icons/Assassin’s Creed Mirage Master Assassin Edition.ico",
+            "assassin’s creed odyssey ultimate edition": "./icons/Assassin’s Creed Odyssey Ultimate Edition.ico",
+            "assassin's creed": "./icons/Assassin's Creed.ico",
+            "atomic heart": "./icons/Atomic Heart.ico",
+            "attack on titan 2": "./icons/Attack on Titan 2.ico",
+            "attack on titan wings of freedom": "./icons/Attack on Titan Wings of Freedom.ico",
+            "avatar frontiers of pandora": "./icons/Avatar Frontiers of Pandora.ico",
+            "backrooms realm of shadows": "./icons/Backrooms Realm of Shadows.ico",
+            "baldur's gate 3": "./icons/Baldur's Gate 3.ico",
+            "batman arkham city": "./icons/Batman Arkham City.ico",
+            "battlefield 1": "./icons/Battlefield 1.ico",
+            "battlefield 6": "./icons/Battlefield 6.ico",
+            "beyond two souls": "./icons/Beyond Two Souls.ico",
+            "bioshock infinite": "./icons/BioShock Infinite.ico",
+            "black myth wukong": "./icons/Black Myth Wukong.ico",
+            "blackwood": "./icons/BLACKWOOD.ico",
+            "borderlands 2 remastered": "./icons/Borderlands 2 Remastered.ico",
+            "borderlands 3": "./icons/Borderlands 3.ico",
+            "brothers a tale of two sons remake": "./icons/Brothers A Tale of Two Sons Remake.ico",
+            "bully": "./icons/Bully.ico",
+            "call of duty world at war": "./icons/Call of Duty World at War.ico",
+            "chivalry 2": "./icons/Chivalry 2.ico",
+            "company of heroes 2 master collection": "./icons/Company of Heroes 2 Master Collection.ico",
+            "company of heroes 3": "./icons/Company of Heroes 3.ico",
+            "control chronos": "./icons/Control Chronos.ico",
+            "control resonant": "./icons/Control Resonant.ico",
+            "crime boss rockay city": "./icons/Crime Boss Rockay City.ico",
+            "crimson desert": "./icons/Crimson Desert.ico",
+            "cronos the new dawn": "./icons/Cronos The New Dawn.ico",
+            "crossfire": "./icons/CrossFire.ico",
+            "crusader kings iii": "./icons/Crusader Kings III.ico",
+            "crysis 2": "./icons/Crysis 2.ico",
+            "crysis 3 remastered": "./icons/Crysis 3 Remastered.ico",
+            "crysis remastered": "./icons/Crysis Remastered.ico",
+            "darksiders 2 deathinitive edition": "./icons/Darksiders 2 Deathinitive Edition.ico",
+            "darksiders genesis": "./icons/Darksiders Genesis.ico",
+            "darksiders iii the crucible": "./icons/Darksiders III The Crucible.ico",
+            "darksiders": "./icons/Darksiders.ico",
+            "days gone": "./icons/Days Gone.ico",
+            "dead rising 3 apocalypse edition": "./icons/Dead Rising 3 Apocalypse Edition.ico",
+            "dead rising 4": "./icons/Dead Rising 4.ico",
+            "death stranding 2": "./icons/DEATH STRANDING 2.ico",
+            "devil may cry 4 special edition": "./icons/Devil May Cry 4 Special Edition.ico",
+            "diablo ii resurrected": "./icons/Diablo II Resurrected.ico",
+            "directive 8020": "./icons/Directive 8020.ico",
+            "dirt rally 2015 setup": "./icons/Dirt Rally 2015 SETUP.ico",
+            "dragon ball sparking! zero": "./icons/DRAGON BALL Sparking! ZERO.ico",
+            "dragon ball z kakarot": "./icons/Dragon Ball Z Kakarot.ico",
+            "dying light 2 stay human": "./icons/Dying Light 2 Stay Human.ico",
+            "dying light the beast": "./icons/Dying Light The Beast.ico",
+            "easy red 2": "./icons/Easy Red 2.ico",
+            "echoes of the end": "./icons/Echoes of the End.ico",
+            "elden ring nightreign": "./icons/ELDEN RING NIGHTREIGN.ico",
+            "evil west": "./icons/Evil West.ico",
+            "expedition 33": "./icons/Expedition 33.ico",
+            "fallout 4": "./icons/Fallout 4.ico",
+            "fallout london": "./icons/Fallout London.ico",
+            "fallout new vegas": "./icons/Fallout New Vegas.ico",
+            "far cry 2": "./icons/Far Cry 2.ico",
+            "far cry 5 gold edition": "./icons/Far Cry 5 Gold Edition.ico",
+            "far cry 6 ultimate edition": "./icons/Far Cry 6 Ultimate Edition.ico",
+            "farming simulator 25": "./icons/Farming Simulator 25.ico",
+            "ferocious": "./icons/FEROCIOUS.ico",
+            "fifa 16": "./icons/FIFA 16.ico",
+            "fifa 20": "./icons/FIFA 20.ico",
+            "fifa 21": "./icons/FIFA 21.ico",
+            "fifa 22": "./icons/FIFA 22.ico",
+            "gears 5": "./icons/Gears 5.ico",
+            "gears of war reloaded": "./icons/Gears of War Reloaded.ico",
+            "ghostwire tokyo": "./icons/Ghostwire Tokyo.ico",
+            "goat simulator 3": "./icons/Goat Simulator 3.ico",
+            "god of war 2018": "./icons/God of War 2018.ico",
+            "god of war ragnarok": "./icons/God of War Ragnarok.ico",
+            "grand theft auto san andreas": "./icons/Grand Theft Auto San Andreas.ico",
+            "grand theft auto v enhanced": "./icons/Grand Theft Auto V Enhanced.ico",
+            "gta the trilogy de": "./icons/GTA The Trilogy DE.ico",
+            "heavy rain": "./icons/Heavy Rain.ico",
+            "hell is us": "./icons/Hell is Us.ico",
+            "hellblade ii": "./icons/Hellblade II.ico",
+            "hellblade senua's sacrifice": "./icons/Hellblade Senua's Sacrifice.ico",
+            "hogwarts legacy": "./icons/Hogwarts Legacy.ico",
+            "hollow knight silksong": "./icons/Hollow Knight Silksong.ico",
+            "hollow knight": "./icons/Hollow Knight.ico",
+            "homefront the revolution": "./icons/Homefront The Revolution.ico",
+            "immortals fenyx rising": "./icons/Immortals Fenyx Rising.ico",
+            "invincible vs": "./icons/Invincible VS.ico",
+            "it takes two": "./icons/It Takes Two.ico",
+            "just cause 3": "./icons/Just Cause 3.ico",
+            "just cause 4": "./icons/Just Cause 4.ico",
+            "killing floor 3": "./icons/Killing Floor 3.ico",
+            "kingdom come deliverance ii": "./icons/Kingdom Come Deliverance II.ico",
+            "left 4 dead 2": "./icons/Left 4 Dead 2.ico",
+            "lego 2k drive": "./icons/LEGO 2K Drive.ico",
+            "lego batman legacy of the dark knight": "./icons/LEGO Batman Legacy of the Dark Knight.ico",
+            "life is strange remastered": "./icons/Life is Strange Remastered.ico",
+            "life is strange true colors": "./icons/Life is Strange True Colors.ico",
+            "liminal exit": "./icons/Liminal Exit.ico",
+            "little nightmares ii enhanced edition": "./icons/Little Nightmares II Enhanced Edition.ico",
+            "little nightmares iii": "./icons/Little Nightmares III.ico",
+            "lost records bloom & rage": "./icons/Lost Records Bloom & Rage.ico",
+            "lost soul aside": "./icons/Lost Soul Aside.ico",
+            "mafia 3 definitive edition": "./icons/Mafia 3 Definitive Edition.ico",
+            "mafia ii definitive edition": "./icons/Mafia II Definitive Edition.ico",
+            "mafia ii": "./icons/Mafia II.ico",
+            "mafia the old country": "./icons/Mafia The Old Country.ico",
+            "manor lords": "./icons/Manor Lords.ico",
+            "marvels avengers the definitive edition": "./icons/Marvels Avengers The Definitive Edition.ico",
+            "mass effect 3": "./icons/Mass Effect 3.ico",
+            "mass effect andromeda": "./icons/Mass Effect Andromeda.ico",
+            "max payne duology": "./icons/Max Payne duology.ico",
+            "medal of honor 2010": "./icons/Medal of Honor 2010.ico",
+            "medal of honor warfighter": "./icons/Medal of Honor Warfighter.ico",
+            "metal gear rising revengeance": "./icons/Metal Gear Rising Revengeance.ico",
+            "metal gear solid delta": "./icons/METAL GEAR SOLID DELTA.ico",
+            "metal gear solid v the phantom pain": "./icons/Metal Gear Solid V The Phantom Pain.ico",
+            "middle earth shadow of mordor": "./icons/Middle Earth Shadow of Mordor.ico",
+            "middle earth shadow of war definitive edition": "./icons/Middle Earth Shadow of War Definitive Edition.ico",
+            "mortal kombat 1": "./icons/Mortal Kombat 1.ico",
+            "motogp 24": "./icons/MotoGP 24.ico",
+            "mount.blade.warband.v1.174.inclu.all.dlc": "./icons/Mount.Blade.Warband.v1.174.Inclu.ALL.DLC.ico",
+            "need for speed hot pursuit remastered": "./icons/Need for Speed Hot Pursuit Remastered.ico",
+            "ninja gaiden 4": "./icons/NINJA GAIDEN 4.ico",
+            "nobody wants to die": "./icons/Nobody Wants to Die.ico",
+            "one piece pirate warriors 4": "./icons/One Piece Pirate Warriors 4.ico",
+            "one piece world seeker": "./icons/ONE PIECE World Seeker.ico",
+            "overcooked! 2": "./icons/Overcooked! 2.ico",
+            "pacific drive": "./icons/Pacific Drive.ico",
+            "planet zoo": "./icons/Planet Zoo.ico",
+            "police simulator patrol officers": "./icons/Police Simulator Patrol Officers.ico",
+            "poppy.playtime.chapter.5.": "./icons/Poppy.Playtime.Chapter.5..ico",
+            "pragmata": "./icons/Pragmata.ico",
+            "prince of persia the forgotten sands": "./icons/Prince of Persia The Forgotten Sands.ico",
+            "pro evolution soccer 2021": "./icons/Pro Evolution Soccer 2021.ico",
+            "ratchet & clank rift apart": "./icons/Ratchet & Clank Rift Apart.ico",
+            "ready or not": "./icons/Ready or Not.ico",
+            "reanimal": "./icons/REANIMAL.ico",
+            "red alert 2": "./icons/Red Alert 2.ico",
+            "resident evil 4 remake gold edition": "./icons/Resident Evil 4 Remake Gold Edition.ico",
+            "resident evil 8 village": "./icons/Resident Evil 8 Village.ico",
+            "resident evil 9 requiem": "./icons/RESIDENT EVIL 9 Requiem.ico",
+            "resident evil operation raccoon city": "./icons/Resident Evil Operation Raccoon City.ico",
+            "resident evil revelations 2": "./icons/Resident Evil Revelations 2.ico",
+            "resident evil revelations": "./icons/Resident Evil Revelations.ico",
+            "ride 5": "./icons/RIDE 5.ico",
+            "rise of the ronin": "./icons/Rise of the Ronin.ico",
+            "robocop rogue city unfinished business": "./icons/RoboCop Rogue City Unfinished Business.ico",
+            "rocket league": "./icons/Rocket League.ico",
+            "samson": "./icons/Samson.ico",
+            "sid meier's civilization 6": "./icons/Sid Meier's Civilization 6.ico",
+            "silent hill f": "./icons/SILENT HILL f.ico",
+            "silent hill homecoming new edition": "./icons/Silent Hill Homecoming New Edition.ico",
+            "sim microsoft flight 2020": "./icons/Sim Microsoft Flight 2020.ico",
+            "sleeping dogs": "./icons/Sleeping Dogs.ico",
+            "small games": "./icons/Small Games.ico",
+            "sniper elite 4": "./icons/Sniper Elite 4.ico",
+            "sniper elite v2 remastered 2019": "./icons/Sniper Elite V2 Remastered 2019.ico",
+            "sniper ghost warrior 3": "./icons/Sniper Ghost Warrior 3.ico",
+            "sniper ghost warrior contracts 2019": "./icons/Sniper Ghost Warrior Contracts 2019.ico",
+            "splinter cell blacklist": "./icons/Splinter Cell Blacklist.ico",
+            "stalker anomaly": "./icons/Stalker Anomaly.ico",
+            "stalker call of pripyat": "./icons/Stalker Call of Pripyat.ico",
+            "stalker clear sky": "./icons/Stalker Clear Sky.ico",
+            "stalker legends of the zone trilogy enhanced edition": "./icons/STALKER Legends of the Zone Trilogy Enhanced Edition.ico",
+            "stalker shadow of chernoby": "./icons/Stalker Shadow of Chernoby.ico",
+            "stronghold crusader definitive edition": "./icons/Stronghold Crusader Definitive Edition.ico",
+            "stronghold warlords": "./icons/Stronghold Warlords.ico",
+            "taxi life a city driving simulator": "./icons/Taxi Life A City Driving Simulator.ico",
+            "the amazing spider man 2": "./icons/The Amazing Spider Man 2.ico",
+            "the callisto protocol": "./icons/The Callisto Protocol.ico",
+            "the crew 2": "./icons/The Crew 2.ico",
+            "the crew": "./icons/The Crew.ico",
+            "the elder scrolls iv oblivion remastered": "./icons/The Elder Scrolls IV Oblivion Remastered.ico",
+            "the evil within": "./icons/The Evil Within.ico",
+            "the house of the dead 2 remake": "./icons/THE HOUSE OF THE DEAD 2 Remake.ico",
+            "the legend of zelda breath of the wild": "./icons/The Legend of Zelda Breath of the Wild.ico",
+            "the precinct": "./icons/The Precinct.ico",
+            "the walking dead definitive series": "./icons/The Walking Dead Definitive Series.ico",
+            "the witcher 3 wild hunt remastered": "./icons/The Witcher 3 Wild Hunt Remastered.ico",
+            "tmnt out of the shadows": "./icons/TMNT Out of the Shadows.ico",
+            "total overdose": "./icons/Total Overdose.ico",
+            "total war rome 2": "./icons/Total War Rome 2.ico",
+            "total war three kingdoms": "./icons/Total War Three Kingdoms.ico",
+            "tropico 6": "./icons/Tropico 6.ico",
+            "until dawn": "./icons/Until Dawn.ico",
+            "vampire the masquerade bloodlines 2": "./icons/Vampire The Masquerade Bloodlines 2.ico",
+            "vampyr": "./icons/Vampyr.ico",
+            "wolfenstein ii": "./icons/Wolfenstein II.ico",
+            "wolfenstein the old blood": "./icons/Wolfenstein The Old Blood.ico",
+            "wuchang fallen feathers": "./icons/Wuchang Fallen Feathers.ico",
+            "zombie army 4 dead war": "./icons/Zombie Army 4 Dead War.ico",
+        };
 
-    const clean = raw
-        .replace(/[’']/g, "'")
-        .replace(/[-–—_]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    if (GAME_ICONS[clean]) return GAME_ICONS[clean];
+        function resolveGameIcon(gameName, explicitImage = '') {
+            if (explicitImage && explicitImage.trim()) return explicitImage.trim();
+            const raw = String(gameName || '').toLowerCase().replace(/\s+/g, ' ').trim();
+            if (GAME_ICONS[raw]) return GAME_ICONS[raw];
 
-    return '';
-}
+            const clean = raw
+                .replace(/[’']/g, "'")
+                .replace(/[-–—_]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (GAME_ICONS[clean]) return GAME_ICONS[clean];
+
+            return '';
+        }
+
         function calcPresetNetDriveGB(nominalGB) {
             const gb = Number(nominalGB) || 0;
             if (gb === 250) return 233;
@@ -2153,80 +2163,60 @@ function resolveGameIcon(gameName, explicitImage = '') {
                 const gamePrice = calcIndividualGamePrice(game.size, isPurchasedDrive);
                 const iconSrc = resolveGameIcon(game.name, game.image);
                 const hasIcon = Boolean(iconSrc);
+                const escapedName = game.name.replace(/"/g, '&quot;');
+
+                const borderClass = isSelected
+                    ? 'border-2 border-emerald-400 ring-2 ring-emerald-500/35'
+                    : cantFit
+                        ? 'border-2 border-slate-800/90 opacity-75'
+                        : 'border-2 border-slate-700/80 hover:border-emerald-500/70';
 
                 return `
-                <article class="group game-card-hover bg-slate-900 rounded-2xl border ${isSelected ? 'border-emerald-500 ring-1 ring-emerald-500/40' : 'border-slate-800'} overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <div class="relative h-32 w-full overflow-hidden bg-slate-950">
-                        <div class="relative h-32 w-full overflow-hidden bg-slate-950 flex items-center justify-center">
-    ${hasIcon ? `
-        <div class="w-full h-full bg-gradient-to-br ${theme.gradient} flex items-center justify-center p-3 relative overflow-hidden">
-            <div class="w-24 h-24 rounded-full bg-slate-950/75 border-2 border-emerald-500/40 shadow-xl flex items-center justify-center overflow-hidden p-2 group-hover:scale-105 transition-transform duration-300">
-                <img src="${iconSrc}" alt="${game.name}" loading="lazy" onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';"class="w-full h-full object-cover rounded-full">
-            </div>
-            <div class="hidden w-24 h-24 rounded-full bg-slate-950/75 border-2 border-slate-700 flex-col items-center justify-center text-center">
-                <i class="fa-solid ${theme.icon} text-2xl ${theme.accent} mb-1"></i>
-                <span class="text-[10px] font-bold text-white/75 line-clamp-1">${gameCategory}</span>
-            </div>
-        </div>
-    ` : `
-        <div class="w-full h-full bg-gradient-to-br ${theme.gradient} flex items-center justify-center p-3 relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-            <div class="w-24 h-24 rounded-full bg-slate-950/60 border border-white/15 flex flex-col items-center justify-center text-center p-2 shadow-lg">
-                <i class="fa-solid ${theme.icon} text-2xl ${theme.accent} mb-1"></i>
-                <span class="text-[10px] font-bold text-white/80 line-clamp-1">${gameCategory}</span>
-            </div>
-        </div>
-    `}
-                            
-                            <div class="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-slate-700/80 px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-xs font-extrabold text-white shadow-lg">
-                                <i class="fa-solid fa-hard-drive text-cyan-400 text-[11px]"></i>
-                                <span dir="ltr">${game.size} GB</span>
+                <div class="flex flex-col items-center gap-2.5 text-center max-w-[200px]">
+                    <article onclick="${cantFit ? '' : `toggleGameSelection(${game.id})`}"
+                        class="game-round-card relative overflow-hidden bg-gradient-to-br ${theme.gradient} ${borderClass} shadow-xl flex items-center justify-center ${cantFit ? 'cursor-not-allowed' : 'cursor-pointer'}">
+                        
+                        ${hasIcon ? `
+                            <img src="${iconSrc}" alt="${escapedName}" loading="lazy"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                class="w-full h-full object-cover rounded-full">
+                            <div class="hidden w-full h-full flex-col items-center justify-center p-4">
+                                <i class="fa-solid ${theme.icon} text-3xl ${theme.accent} mb-1.5"></i>
+                                <span class="text-[11px] font-extrabold text-white/85 line-clamp-1">${gameCategory}</span>
                             </div>
-
-                            <div class="absolute top-3 left-3 ${isPurchasedDrive ? 'bg-cyan-400 text-slate-950' : 'bg-emerald-500 text-slate-950'} px-2.5 py-1 rounded-xl text-xs font-black shadow-lg">
-                                ${isPurchasedDrive ? 'مجاني' : `${gamePrice} ج.م`}
+                        ` : `
+                            <div class="w-full h-full flex flex-col items-center justify-center p-4">
+                                <i class="fa-solid ${theme.icon} text-3xl ${theme.accent} mb-1.5"></i>
+                                <span class="text-[11px] font-extrabold text-white/85 line-clamp-1">${gameCategory}</span>
                             </div>
+                        `}
 
-                            ${isSelected ? `
-                            <div class="absolute inset-0 bg-emerald-950/40 backdrop-blur-[1px] flex items-center justify-center">
-                                <span class="bg-emerald-500 text-slate-950 font-black text-xs px-3 py-1.5 rounded-full shadow-xl flex items-center gap-1.5">
-                                    <i class="fa-solid fa-check"></i> في الهارد
-                                </span>
-                            </div>` : ''}
-                        </div>
+                        <!-- شارة المساحة في الأعلى -->
+                        <span class="absolute top-2.5 inset-x-0 mx-auto w-fit bg-slate-950/90 border border-slate-700/80 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-cyan-300 shadow" dir="ltr">
+                            ${game.size} GB
+                        </span>
 
-                        <div class="p-4 pb-2">
-                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-400 bg-cyan-950/50 border border-cyan-800/40 px-2 py-0.5 rounded-md">
-                                    <i class="fa-solid fa-tag text-[9px]"></i>
-                                    <span>${gameCategory}</span>
-                                </span>
-                                ${game.note ? `<span class="text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-700/40 px-2 py-0.5 rounded-md">${game.note}</span>` : ''}
-                            </div>
-                            <h3 class="font-extrabold text-sm sm:text-base text-white leading-snug line-clamp-2 min-h-[2.75rem]" title="${game.name}">
-                                ${game.name}
-                            </h3>
-                        </div>
+                        <!-- شارة السعر أو الحالة في الأسفل -->
+                        <span class="absolute bottom-2.5 inset-x-0 mx-auto w-fit px-2.5 py-0.5 rounded-full text-[10px] font-black shadow ${
+                            isSelected
+                                ? 'bg-emerald-500 text-slate-950'
+                                : isPurchasedDrive
+                                    ? 'bg-cyan-400 text-slate-950'
+                                    : cantFit
+                                        ? 'bg-slate-800 text-slate-400'
+                                        : 'bg-slate-950/90 text-emerald-400 border border-emerald-500/40'
+                        }">
+                            ${isSelected ? '✓ مضافة' : (isPurchasedDrive ? 'مجاني' : `${gamePrice} ج.م`)}
+                        </span>
+                    </article>
+
+                    <div class="w-full px-1">
+                        <h3 class="font-extrabold text-xs text-white leading-snug line-clamp-2" title="${escapedName}">
+                            ${game.name}
+                        </h3>
+                        ${game.note ? `<span class="inline-block mt-1 text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-700/40 px-2 py-0.5 rounded-full line-clamp-1">${game.note}</span>` : ''}
                     </div>
-
-                    <div class="p-4 pt-2">
-                        <button onclick="toggleGameSelection(${game.id})" 
-                            class="w-full py-2.5 px-4 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition ${
-                                isSelected 
-                                ? 'bg-emerald-500/15 hover:bg-rose-500/20 text-emerald-400 hover:text-rose-400 border border-emerald-500/40 hover:border-rose-500/40' 
-                                : cantFit 
-                                    ? 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed' 
-                                    : 'bg-slate-800 hover:bg-emerald-600 text-white border border-slate-700 hover:border-emerald-500' style="border-radius: 9999px;"
-                            }">
-                            ${isSelected 
-                                ? '<i class="fa-solid fa-check"></i> <span>تمت الإضافة (إلغاء)</span>' 
-                                : cantFit 
-                                    ? '<i class="fa-solid fa-ban"></i> <span>المساحة لا تكفي</span>'
-                                    : '<i class="fa-solid fa-plus"></i> <span>إضافة للهارد</span>'
-                            }
-                        </button>
-                    </div>
-                </article>
+                </div>
                 `;
             }).join('');
         }
