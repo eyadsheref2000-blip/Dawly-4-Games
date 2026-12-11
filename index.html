@@ -84,7 +84,6 @@
                         <h1 id="store-title-display" class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-l from-white to-slate-300 bg-clip-text text-transparent">
                             دولي <span class="text-emerald-400">ستور</span>
                         </h1>
-                        <p class="text-xs text-slate-400 hidden sm:block">العاب كمبيوتر • 0.40 ج/جيجا • 500 جيجا بـ 200 ج • 1 تيرا بـ 350 ج • 2 تيرا بـ 600 ج</p>
                     </div>
                 </div>
 
@@ -106,7 +105,7 @@
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-4">
                 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 mb-3">
                     
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2.5">
                         <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800">
                             <button id="mode-own-btn" onclick="switchDriveMode('own')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-user-check"></i>
@@ -118,20 +117,22 @@
                             </button>
                         </div>
 
-                        <div id="own-drive-controls" class="flex flex-wrap items-center gap-1.5">
-                            <div class="flex flex-wrap items-center gap-1" id="capacity-presets">
-                                <button onclick="setCapacity(250)" data-cap="250" class="cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">250 GB</button>
-                                <button onclick="setCapacity(500)" data-cap="500" class="cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 transition">500 GB</button>
-                                <button onclick="setCapacity(1000)" data-cap="1000" class="cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">1 TB</button>
-                                <button onclick="setCapacity(2000)" data-cap="2000" class="cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">2 TB</button>
+                        <div id="own-drive-controls" class="flex flex-wrap items-center gap-2.5">
+                            <div class="flex flex-wrap items-center gap-1 bg-slate-950/60 p-1 rounded-xl border border-slate-800/80" id="capacity-presets">
+                                <button onclick="setCapacity(250)" data-cap="250" class="cap-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">250 GB</button>
+                                <button onclick="setCapacity(500)" data-cap="500" class="cap-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 transition">500 GB</button>
+                                <button onclick="setCapacity(1000)" data-cap="1000" class="cap-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">1 TB</button>
+                                <button onclick="setCapacity(2000)" data-cap="2000" class="cap-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">2 TB</button>
                             </div>
-                            <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg px-2 py-1">
-                                <input type="number" id="custom-capacity-input" value="500" min="10" max="20000" onchange="handleCustomCapacity(this.value)" onkeyup="handleCustomCapacity(this.value)" class="w-16 bg-transparent text-xs sm:text-sm font-bold text-white focus:outline-none text-center" aria-label="مساحة مخصصة بالجيجابايت">
-                                <span class="text-xs text-slate-400 font-bold">GB</span>
-                            </div>
+
                             <span id="own-net-capacity-badge" class="text-[11px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
                                 صافي: 465 GB
                             </span>
+
+                            <div id="custom-gb-wrapper" class="flex items-center bg-slate-950 border border-slate-700 focus-within:border-cyan-400 rounded-xl px-3 py-1.5 transition">
+                                <input type="number" id="custom-capacity-input" placeholder="اكتب عدد الجيجات اللي عايزها..." min="1" max="20000" oninput="handleCustomCapacity(this.value)" onchange="handleCustomCapacity(this.value)" class="w-44 sm:w-48 bg-transparent text-xs font-bold text-white placeholder-slate-400 focus:outline-none text-right" aria-label="اكتب عدد الجيجات اللي عايزها">
+                                <span class="text-xs text-slate-400 font-bold mr-1.5">GB</span>
+                            </div>
                         </div>
 
                         <div id="buy-drive-controls" class="hidden flex-wrap items-center gap-2 flex-1 sm:flex-initial">
@@ -470,9 +471,8 @@
         const MIN_ORDER_PRICE = 100;
         const ADMIN_ACCESS_KEY = 'gs-admin-2026';
 
-        function calcNetDriveGB(nominalGB) {
+        function calcPresetNetDriveGB(nominalGB) {
             const gb = Number(nominalGB) || 0;
-            if (gb <= 0) return 0;
             if (gb === 250) return 233;
             if (gb === 500) return 465;
             if (gb === 1000) return 931;
@@ -1191,7 +1191,9 @@
             storeDrives: [],
             selectedIds: new Set(),
             driveMode: 'own',
-            ownCapacity: 500,
+            ownInputMode: 'preset',
+            ownPresetCapacity: 500,
+            ownCustomCapacity: null,
             selectedStoreDriveId: null,
             currentCategory: 'الكل',
             currentSizeFilter: 'all',
@@ -1250,14 +1252,16 @@
                     sessionStorage.setItem('gs_admin_session', ADMIN_ACCESS_KEY);
                 }
 
-                const savedGames = localStorage.getItem('gs_games_catalog_v8');
-                const savedDrives = localStorage.getItem('gs_store_drives_v8');
-                const savedSelected = localStorage.getItem('gs_selected_ids_v8');
-                const savedMode = localStorage.getItem('gs_drive_mode_v8');
-                const savedOwnCap = localStorage.getItem('gs_own_capacity_v8');
-                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v8');
-                const savedWa = localStorage.getItem('gs_whatsapp_number_v8');
-                const savedStoreName = localStorage.getItem('gs_store_name_v8');
+                const savedGames = localStorage.getItem('gs_games_catalog_v9');
+                const savedDrives = localStorage.getItem('gs_store_drives_v9');
+                const savedSelected = localStorage.getItem('gs_selected_ids_v9');
+                const savedMode = localStorage.getItem('gs_drive_mode_v9');
+                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v9');
+                const savedOwnPreset = localStorage.getItem('gs_own_preset_v9');
+                const savedOwnCustom = localStorage.getItem('gs_own_custom_v9');
+                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v9');
+                const savedWa = localStorage.getItem('gs_whatsapp_number_v9');
+                const savedStoreName = localStorage.getItem('gs_store_name_v9');
 
                 state.games = savedGames ? JSON.parse(savedGames) : [...DEFAULT_GAMES];
                 state.storeDrives = savedDrives ? JSON.parse(savedDrives) : [...DEFAULT_STORE_DRIVES];
@@ -1268,10 +1272,20 @@
                 if (savedMode === 'buy' || savedMode === 'own') {
                     state.driveMode = savedMode;
                 }
-                if (savedOwnCap) {
-                    state.ownCapacity = Number(savedOwnCap) || 500;
-                    document.getElementById('custom-capacity-input').value = state.ownCapacity;
+                if (savedOwnPreset) {
+                    state.ownPresetCapacity = Number(savedOwnPreset) || 500;
                 }
+                if (savedOwnCustom && !isNaN(Number(savedOwnCustom)) && Number(savedOwnCustom) > 0) {
+                    state.ownCustomCapacity = Number(savedOwnCustom);
+                }
+                if (savedOwnInputMode === 'custom' && state.ownCustomCapacity) {
+                    state.ownInputMode = 'custom';
+                    document.getElementById('custom-capacity-input').value = state.ownCustomCapacity;
+                } else {
+                    state.ownInputMode = 'preset';
+                    document.getElementById('custom-capacity-input').value = '';
+                }
+
                 if (savedStoreDriveId && state.storeDrives.some(d => d.id === savedStoreDriveId)) {
                     state.selectedStoreDriveId = savedStoreDriveId;
                 } else if (state.storeDrives.length > 0) {
@@ -1293,16 +1307,22 @@
 
         function saveState() {
             try {
-                localStorage.setItem('gs_games_catalog_v8', JSON.stringify(state.games));
-                localStorage.setItem('gs_store_drives_v8', JSON.stringify(state.storeDrives));
-                localStorage.setItem('gs_selected_ids_v8', JSON.stringify([...state.selectedIds]));
-                localStorage.setItem('gs_drive_mode_v8', state.driveMode);
-                localStorage.setItem('gs_own_capacity_v8', state.ownCapacity.toString());
-                if (state.selectedStoreDriveId) {
-                    localStorage.setItem('gs_selected_store_drive_v8', state.selectedStoreDriveId);
+                localStorage.setItem('gs_games_catalog_v9', JSON.stringify(state.games));
+                localStorage.setItem('gs_store_drives_v9', JSON.stringify(state.storeDrives));
+                localStorage.setItem('gs_selected_ids_v9', JSON.stringify([...state.selectedIds]));
+                localStorage.setItem('gs_drive_mode_v9', state.driveMode);
+                localStorage.setItem('gs_own_input_mode_v9', state.ownInputMode);
+                localStorage.setItem('gs_own_preset_v9', state.ownPresetCapacity.toString());
+                if (state.ownCustomCapacity) {
+                    localStorage.setItem('gs_own_custom_v9', state.ownCustomCapacity.toString());
+                } else {
+                    localStorage.removeItem('gs_own_custom_v9');
                 }
-                localStorage.setItem('gs_whatsapp_number_v8', state.whatsappNumber);
-                localStorage.setItem('gs_store_name_v8', state.storeName);
+                if (state.selectedStoreDriveId) {
+                    localStorage.setItem('gs_selected_store_drive_v9', state.selectedStoreDriveId);
+                }
+                localStorage.setItem('gs_whatsapp_number_v9', state.whatsappNumber);
+                localStorage.setItem('gs_store_name_v9', state.storeName);
             } catch (e) {
                 console.error("Error saving state:", e);
             }
@@ -1356,6 +1376,7 @@
                 const usable = Number(drive.usableGB) || 465;
                 return {
                     isPurchased: true,
+                    isCustomSize: false,
                     driveObj: drive,
                     name: drive.name,
                     condition: drive.condition,
@@ -1364,10 +1385,26 @@
                     drivePrice: Number(drive.price) || 0
                 };
             }
-            const nominal = Number(state.ownCapacity) || 500;
-            const netGB = calcNetDriveGB(nominal);
+
+            if (state.ownInputMode === 'custom' && state.ownCustomCapacity > 0) {
+                const exactNet = Number(state.ownCustomCapacity);
+                return {
+                    isPurchased: false,
+                    isCustomSize: true,
+                    driveObj: null,
+                    name: `مساحة مخصصة (${exactNet} GB صافي)`,
+                    condition: '',
+                    nominalGB: exactNet,
+                    capacityGB: exactNet,
+                    drivePrice: 0
+                };
+            }
+
+            const nominal = Number(state.ownPresetCapacity) || 500;
+            const netGB = calcPresetNetDriveGB(nominal);
             return {
                 isPurchased: false,
+                isCustomSize: false,
                 driveObj: null,
                 name: `هاردك الشخصي (صافي ${netGB} GB)`,
                 condition: '',
@@ -1502,8 +1539,10 @@
         }
 
         function setCapacity(gb) {
-            state.ownCapacity = gb;
-            document.getElementById('custom-capacity-input').value = gb;
+            state.ownInputMode = 'preset';
+            state.ownPresetCapacity = gb;
+            state.ownCustomCapacity = null;
+            document.getElementById('custom-capacity-input').value = '';
             updateCapacityUI();
             updateCartUI();
             saveState();
@@ -1513,9 +1552,22 @@
         }
 
         function handleCustomCapacity(val) {
-            const num = parseFloat(val);
+            const trimmed = String(val || '').trim();
+            if (!trimmed) {
+                state.ownInputMode = 'preset';
+                state.ownCustomCapacity = null;
+                updateCapacityUI();
+                updateCartUI();
+                saveState();
+                if (state.currentSizeFilter === 'fits') {
+                    filterAndRenderGames();
+                }
+                return;
+            }
+            const num = parseFloat(trimmed);
             if (!isNaN(num) && num > 0) {
-                state.ownCapacity = num;
+                state.ownInputMode = 'custom';
+                state.ownCustomCapacity = num;
                 updateCapacityUI();
                 updateCartUI();
                 saveState();
@@ -1532,16 +1584,25 @@
 
             document.querySelectorAll('.cap-btn').forEach(btn => {
                 const btnCap = Number(btn.dataset.cap);
-                if (btnCap === state.ownCapacity) {
-                    btn.className = 'cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 transition';
+                if (state.ownInputMode === 'preset' && btnCap === state.ownPresetCapacity) {
+                    btn.className = 'cap-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 transition';
                 } else {
-                    btn.className = 'cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition';
+                    btn.className = 'cap-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition';
                 }
             });
 
             const ownNetBadge = document.getElementById('own-net-capacity-badge');
-            if (ownNetBadge && !driveInfo.isPurchased) {
-                ownNetBadge.textContent = `صافي: ${cap} GB`;
+            const customWrapper = document.getElementById('custom-gb-wrapper');
+
+            if (!driveInfo.isPurchased) {
+                if (driveInfo.isCustomSize) {
+                    ownNetBadge.classList.add('hidden');
+                    customWrapper.className = 'flex items-center bg-slate-950 border border-cyan-500/70 ring-1 ring-cyan-500/30 rounded-xl px-3 py-1.5 transition';
+                } else {
+                    ownNetBadge.classList.remove('hidden');
+                    ownNetBadge.textContent = `صافي: ${cap} GB`;
+                    customWrapper.className = 'flex items-center bg-slate-950 border border-slate-700 focus-within:border-cyan-400 rounded-xl px-3 py-1.5 transition';
+                }
             }
 
             const driveBadge = document.getElementById('selected-drive-badge');
@@ -1848,7 +1909,9 @@
 
             document.getElementById('drawer-drive-label').textContent = driveInfo.isPurchased 
                 ? `شراء: ${driveInfo.name}` 
-                : `هاردك الشخصي (${driveInfo.nominalGB} GB • صافي ${cap} GB)`;
+                : driveInfo.isCustomSize 
+                    ? `مساحة مخصصة (${cap} GB صافي)`
+                    : `هاردك الشخصي (${driveInfo.nominalGB} GB • صافي ${cap} GB)`;
             
             const driveCostBadge = document.getElementById('drawer-drive-cost-badge');
             if (driveInfo.isPurchased) {
@@ -1969,6 +2032,9 @@
                 msg += `💽 *نوع الطلب:* شراء هارد + تعبئة ألعاب\n`;
                 msg += `🛒 *الهارد المطلوب:* ${driveInfo.name}\n`;
                 msg += `💵 *سعر الهارد:* ${drivePrice} ج.م (مساحة صافية ${driveInfo.capacityGB} GB)\n`;
+            } else if (driveInfo.isCustomSize) {
+                msg += `💽 *نوع الطلب:* تعبئة ألعاب على هارد العميل\n`;
+                msg += `💾 *المساحة المطلوبة:* ${driveInfo.capacityGB} GB صافي\n`;
             } else {
                 msg += `💽 *نوع الطلب:* تعبئة ألعاب على هارد العميل\n`;
                 msg += `💾 *مساحة هارد العميل:* ${driveInfo.nominalGB} GB (صافي ${driveInfo.capacityGB} GB)\n`;
