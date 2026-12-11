@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>جيم ستيشن ستور | تعبئة ألعاب الكمبيوتر على الهارد</title>
-    <!-- تحميل Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- تحميل خط Cairo و Tajawal للغة العربية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <script>
@@ -33,7 +30,6 @@
         }
     </script>
     <style>
-        /* تخصيص شريط التمرير وإضافة لمسات جمالية للألعاب */
         body {
             background-color: #090d16;
             color: #f8fafc;
@@ -66,7 +62,6 @@
             transform: translateY(-4px);
             box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.2);
         }
-        /* إخفاء أسهم حقول الأرقام */
         input[type=number]::-webkit-inner-spin-button, 
         input[type=number]::-webkit-outer-spin-button { 
             -webkit-appearance: none; 
@@ -76,13 +71,10 @@
 </head>
 <body class="min-h-screen flex flex-col pb-24">
 
-    <!-- إشعار منبثق (Toast Notification) بديل لـ alert() -->
     <div id="toast-container" class="fixed top-28 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
 
-    <!-- الشريط العلوي الثابت (Header & Hard Drive Capacity Bar) -->
     <header class="sticky top-0 z-40 glass-panel border-b border-slate-800 shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 py-3">
-            <!-- الصف العلوي: الشعار + زر إدارة البيانات + السلة -->
             <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/20">
@@ -92,11 +84,10 @@
                         <h1 id="store-title-display" class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-l from-white to-slate-300 bg-clip-text text-transparent">
                             جيم ستيشن <span class="text-emerald-400">ستور</span>
                         </h1>
-                        <p class="text-xs text-slate-400 hidden sm:block">اختر هاردك وألعابك المفضلة واحسب المساحة والسعر فوراً</p>
+                        <p class="text-xs text-slate-400 hidden sm:block">حد أدنى 100 ج.م • 0.40 ج/جيجا • باكدجات تلقائية حتى 2 تيرا</p>
                     </div>
                 </div>
 
-                <!-- أزرار التحكم السريعة -->
                 <div class="flex items-center gap-2">
                     <button onclick="openAdminModal()" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 transition flex items-center gap-2" title="إدارة قائمة الألعاب والهاردات">
                         <i class="fa-solid fa-database text-cyan-400"></i>
@@ -112,12 +103,9 @@
                 </div>
             </div>
 
-            <!-- لوحة التحكم بمساحة الهارد ديسك (هاردي الخاص / شراء هارد من المتجر) -->
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-4">
-                <!-- شريط التبديل بين الوضعين + الإحصائيات -->
                 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 mb-3">
                     
-                    <!-- أزرار التبديل بين (هاردي الخاص) و (شراء هارد من المتجر) -->
                     <div class="flex flex-wrap items-center gap-2">
                         <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800">
                             <button id="mode-own-btn" onclick="switchDriveMode('own')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 transition flex items-center gap-1.5">
@@ -130,7 +118,6 @@
                             </button>
                         </div>
 
-                        <!-- وضع 1: اختيار مساحة هارد الزبون -->
                         <div id="own-drive-controls" class="flex flex-wrap items-center gap-1.5">
                             <div class="flex flex-wrap items-center gap-1" id="capacity-presets">
                                 <button onclick="setCapacity(250)" data-cap="250" class="cap-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">250 GB</button>
@@ -144,18 +131,14 @@
                             </div>
                         </div>
 
-                        <!-- وضع 2: اختيار هارد للشراء من المتجر -->
                         <div id="buy-drive-controls" class="hidden flex-wrap items-center gap-2 flex-1 sm:flex-initial">
-                            <select id="store-drive-select" onchange="selectStoreDrive(this.value)" class="bg-slate-950 border border-cyan-500/50 text-white text-xs sm:text-sm font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyan-400 min-w-[230px]">
-                                <!-- يتم ملؤه من قائمة الهاردات -->
-                            </select>
+                            <select id="store-drive-select" onchange="selectStoreDrive(this.value)" class="bg-slate-950 border border-cyan-500/50 text-white text-xs sm:text-sm font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyan-400 min-w-[230px]"></select>
                             <span id="selected-drive-badge" class="text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 rounded-lg">
                                 المساحة الصافية: 930 GB
                             </span>
                         </div>
                     </div>
 
-                    <!-- ملخص الأرقام المباشر (المساحة + السعر التفصيلي) -->
                     <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-4 text-xs border-t xl:border-t-0 border-slate-800 pt-2.5 xl:pt-0">
                         <div class="flex items-center gap-1.5">
                             <span class="text-slate-400">المستخدم:</span>
@@ -172,20 +155,19 @@
                             <span id="stat-drive-price" class="font-extrabold text-white">0</span>
                             <span class="text-[10px] text-cyan-400">ج.م</span>
                         </div>
-                        <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg">
-                            <span class="text-slate-400">الألعاب:</span>
-                            <span id="stat-games-price" class="font-extrabold text-emerald-400">0</span>
+                        <div id="stat-games-box" class="flex items-center gap-1 bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg transition">
+                            <span id="stat-tier-badge" class="text-slate-400 font-bold">حد أدنى 100 ج.م:</span>
+                            <span id="stat-games-price" class="font-extrabold text-slate-200" dir="ltr">0 / 100</span>
                             <span class="text-[10px] text-slate-400">ج.م</span>
                         </div>
-                        <div class="flex items-center gap-1.5 bg-gradient-to-l from-emerald-950 to-slate-950 px-3 py-1 rounded-xl border border-emerald-500/30">
+                        <div id="stat-total-box" class="flex items-center gap-1.5 bg-slate-950 px-3 py-1 rounded-xl border border-slate-700 transition">
                             <span class="text-slate-300 font-bold">الإجمالي:</span>
-                            <span id="stat-total-price" class="font-black text-sm sm:text-base text-cyan-400">0</span>
-                            <span class="text-xs font-bold text-cyan-500">ج.م</span>
+                            <span id="stat-total-price" class="font-black text-sm sm:text-base text-slate-200">0</span>
+                            <span class="text-xs font-bold text-slate-400">ج.م</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- شريط التقدم المرئي (Progress Bar) -->
                 <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800 p-0.5">
                     <div id="capacity-progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300 ease-out" style="width: 0%;"></div>
                 </div>
@@ -193,37 +175,29 @@
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 pt-5">
-        
-        <!-- قسم تصنيفات الألعاب (Game Categories Bar) -->
         <section class="mb-4">
             <div class="flex items-center gap-2 mb-2">
                 <i class="fa-solid fa-layer-group text-emerald-400 text-xs"></i>
                 <span class="text-xs font-bold text-slate-400">تصنيفات الألعاب:</span>
             </div>
-            <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-2">
-                <!-- يتم توليد أزرار التصنيفات ديناميكياً -->
-            </div>
+            <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-2"></div>
         </section>
 
-        <!-- شريط البحث والفلترة والترتيب -->
         <section class="mb-6 space-y-3">
             <div class="flex flex-col md:flex-row gap-3">
-                <!-- البحث -->
                 <div class="relative flex-1">
                     <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="search-input" oninput="filterAndRenderGames()" placeholder="ابحث باسم اللعبة أو التصنيف (مثال: GTA, FIFA, عالم مفتوح, رعب)..." class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-2xl py-3 pr-11 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none transition">
+                    <input type="text" id="search-input" oninput="filterAndRenderGames()" placeholder="ابحث باسم اللعبة أو التصنيف (مثال: GTA, FIFA, WWE 2K26, Elden Ring)..." class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-2xl py-3 pr-11 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none transition">
                     <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
 
-                <!-- الترتيب -->
                 <div class="flex items-center gap-2">
                     <label for="sort-select" class="text-xs text-slate-400 whitespace-nowrap font-bold">ترتيب حسب:</label>
                     <select id="sort-select" onchange="filterAndRenderGames()" class="w-full md:w-48 bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-2xl py-3 px-3 text-sm text-slate-200 focus:outline-none">
-                        <option value="default">الأحدث / الافتراضي</option>
+                        <option value="default">الافتراضي</option>
                         <option value="size-asc">المساحة: من الأصغر للأكبر</option>
                         <option value="size-desc">المساحة: من الأكبر للأصغر</option>
                         <option value="price-asc">السعر: من الأقل للأعلى</option>
@@ -232,7 +206,6 @@
                 </div>
             </div>
 
-            <!-- أزرار الفلترة السريعة بالمساحة -->
             <div class="flex items-center justify-between flex-wrap gap-3">
                 <div class="flex items-center gap-2 overflow-x-auto pb-1 w-full sm:w-auto" id="filter-buttons">
                     <button onclick="setSizeFilter('all')" data-filter="all" class="size-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white border border-emerald-500/60 transition whitespace-nowrap">
@@ -261,12 +234,8 @@
             </div>
         </section>
 
-        <!-- شبكة عرض الألعاب (Game Catalog Grid) -->
-        <section id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-            <!-- يتم توليد البطاقات بواسطة JavaScript -->
-        </section>
+        <section id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></section>
 
-        <!-- رسالة في حالة عدم وجود نتائج -->
         <div id="empty-state" class="hidden text-center py-16 bg-slate-900/50 rounded-3xl border border-slate-800/80 my-6">
             <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-500 flex items-center justify-center text-3xl mx-auto mb-4">
                 <i class="fa-solid fa-ghost"></i>
@@ -277,26 +246,24 @@
                 عرض كل الألعاب
             </button>
         </div>
-
     </main>
 
-    <!-- شريط عائم سفلي للموبايل والوصول السريع للسلة -->
     <div id="floating-checkout-bar" class="fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-slate-800 p-3 transform translate-y-full transition-transform duration-300">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 cursor-pointer" onclick="toggleCartDrawer(true)">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-black">
+                <div id="float-badge" class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center font-black transition">
                     <span id="float-count">0</span>
                 </div>
                 <div>
-                    <div class="text-xs text-slate-400">إجمالي المساحة: <span id="float-size" class="text-white font-bold">0 GB</span></div>
-                    <div class="text-sm font-extrabold text-cyan-400">الإجمالي: <span id="float-price">0</span> ج.م</div>
+                    <div class="text-xs text-slate-400">المساحة: <span id="float-size" class="text-white font-bold">0 / 500 GB</span> • <span id="float-tier" class="text-rose-400 font-bold"></span></div>
+                    <div class="text-sm font-extrabold">الإجمالي: <span id="float-price" class="text-rose-400">0</span> <span class="text-xs text-slate-400">ج.م</span></div>
                 </div>
             </div>
             <div class="flex items-center gap-2">
                 <button onclick="toggleCartDrawer(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold transition">
                     مراجعة القائمة
                 </button>
-                <button onclick="sendWhatsAppOrder()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition">
+                <button id="float-wa-btn" onclick="sendWhatsAppOrder()" class="px-4 py-2.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
                     <i class="fa-brands fa-whatsapp text-base"></i>
                     <span>اطلب واتساب</span>
                 </button>
@@ -304,10 +271,8 @@
         </div>
     </div>
 
-    <!-- القائمة الجانبية للسلة (Cart / Selected Games Drawer) -->
     <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
     <aside id="cart-drawer" class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-slate-900 border-r border-slate-800 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
-        <!-- رأس السلة -->
         <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
             <div class="flex items-center gap-2.5">
                 <i class="fa-solid fa-hard-drive text-emerald-400 text-lg"></i>
@@ -318,14 +283,13 @@
             </button>
         </div>
 
-        <!-- ملخص الهارد والمساحة داخل السلة -->
         <div class="p-4 bg-slate-850 border-b border-slate-800 space-y-2.5">
             <div id="drawer-drive-info-card" class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-hard-drive text-cyan-400"></i>
                     <span id="drawer-drive-label" class="font-bold text-slate-200">هاردك الشخصي (500 GB)</span>
                 </div>
-                <span id="drawer-drive-cost-badge" class="font-extrabold text-emerald-400">مجاناً</span>
+                <span id="drawer-drive-cost-badge" class="font-extrabold text-emerald-400">هارد العميل</span>
             </div>
 
             <div>
@@ -339,17 +303,22 @@
             </div>
         </div>
 
-        <!-- قائمة الألعاب المختارة -->
-        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-2.5">
-            <!-- يتم ملؤها بالجافاسكريبت -->
-        </div>
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
 
-        <!-- تذييل السلة وأزرار الإرسال -->
         <div class="p-4 border-t border-slate-800 bg-slate-950 space-y-3">
+            <div id="drawer-min-warning" class="hidden items-center gap-2 bg-rose-950/70 border border-rose-500/50 text-rose-300 px-3 py-2 rounded-xl text-xs font-bold">
+                <i class="fa-solid fa-circle-exclamation text-rose-400 shrink-0"></i>
+                <span id="drawer-min-warning-text">الحد الأدنى للألعاب 100 ج.م</span>
+            </div>
+
             <div class="space-y-1 text-xs border-b border-slate-800/80 pb-2.5">
                 <div class="flex justify-between text-slate-400">
-                    <span>عدد الألعاب المختارة (<strong id="drawer-count" class="text-white">0</strong>):</span>
-                    <span id="drawer-games-subtotal" class="font-bold text-slate-200">0 ج.م</span>
+                    <span>الألعاب (<strong id="drawer-count" class="text-white">0</strong>):</span>
+                    <span id="drawer-games-subtotal" class="font-bold text-slate-200" dir="ltr">0 / 100 ج.م</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                    <span>النظام:</span>
+                    <span id="drawer-tier-name" class="font-bold text-slate-300">حد أدنى 100 ج.م</span>
                 </div>
                 <div id="drawer-drive-subtotal-row" class="hidden justify-between text-cyan-400">
                     <span>سعر الهارد المختار:</span>
@@ -358,14 +327,14 @@
             </div>
 
             <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-white">الإجمالي النهائي المطلوب</span>
-                <span id="drawer-total-price" class="text-xl font-black text-cyan-400">0 ج.م</span>
+                <span class="text-sm font-extrabold text-white">الإجمالي</span>
+                <span id="drawer-total-price" class="text-xl font-black text-slate-200">0 ج.م</span>
             </div>
 
             <div class="grid grid-cols-1 gap-2">
-                <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition">
+                <button id="drawer-wa-btn" onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-xl bg-rose-600/75 hover:bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition">
                     <i class="fa-brands fa-whatsapp text-xl"></i>
-                    <span>إرسال الطلب عبر واتساب</span>
+                    <span id="drawer-wa-btn-text">إرسال الطلب عبر واتساب</span>
                 </button>
                 <div class="grid grid-cols-2 gap-2">
                     <button onclick="copyOrderToClipboard()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 transition">
@@ -381,10 +350,8 @@
         </div>
     </aside>
 
-    <!-- نافذة إدارة البيانات (Admin / Store Manager Modal) مع تبويبات: الإعدادات، الهاردات، الـ 500 لعبة -->
     <div id="admin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <!-- رأس النافذة -->
             <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
@@ -392,7 +359,7 @@
                     </div>
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-white">لوحة إدارة المتجر والبيانات</h3>
-                        <p class="text-xs text-slate-400">إدارة الهاردات المعروضة للبيع، التصنيفات، واستيراد الـ 500 لعبة</p>
+                        <p class="text-xs text-slate-400">إدارة الهاردات المعروضة للبيع، التصنيفات، واستيراد الألعاب</p>
                     </div>
                 </div>
                 <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
@@ -400,10 +367,9 @@
                 </button>
             </div>
 
-            <!-- شريط التبويبات -->
             <div class="flex border-b border-slate-800 bg-slate-950/60 px-4 pt-2 gap-2 overflow-x-auto">
                 <button onclick="switchAdminTab('games')" data-admintab="games" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-slate-900 text-emerald-400 border-t border-x border-slate-800 whitespace-nowrap">
-                    <i class="fa-solid fa-gamepad ml-1"></i> الألعاب والتصنيفات (500+)
+                    <i class="fa-solid fa-gamepad ml-1"></i> الألعاب والتصنيفات
                 </button>
                 <button onclick="switchAdminTab('drives')" data-admintab="drives" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap">
                     <i class="fa-solid fa-hard-drive ml-1"></i> الهاردات المعروضة للبيع
@@ -413,27 +379,22 @@
                 </button>
             </div>
 
-            <!-- محتوى التبويبات -->
             <div class="p-5 overflow-y-auto flex-1 text-sm">
-                
-                <!-- تبويب 1: استيراد وإدارة الألعاب والتصنيفات -->
                 <div id="admin-tab-games" class="admin-tab-content space-y-4">
                     <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <label class="text-xs font-bold text-slate-300">
                                 <i class="fa-solid fa-file-import text-cyan-400 ml-1"></i>
-                                استيراد قائمة الألعاب بالتصنيفات (لصق من Excel / CSV أو JSON):
+                                استيراد قائمة الألعاب (CSV أو JSON):
                             </label>
                             <button onclick="downloadSampleCSV()" class="text-xs text-cyan-400 hover:underline font-bold">
                                 <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> وضع نموذج CSV للتجربة
                             </button>
                         </div>
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            رتب الأعمدة في الإكسيل بالترتيب التالي ثم انسخها والصقها هنا:
-                            <br>
-                            <code class="text-emerald-400 bg-slate-900 px-2 py-0.5 rounded font-mono text-[11px]" dir="ltr">الاسم, المساحة_بالجيجا, السعر, التصنيف, رابط_الصورة(اختياري)</code>
+                            الصيغة: <code class="text-emerald-400 bg-slate-900 px-2 py-0.5 rounded font-mono text-[11px]" dir="ltr">Name,Size_GB,Price(اختياري),Category,Note</code>
                         </p>
-                        <textarea id="import-data-textarea" rows="6" dir="ltr" placeholder="Name,Size,Price,Category,Image&#10;GTA V,115,40,عالم مفتوح,&#10;FIFA 26,55,45,رياضة وسباقات,&#10;Resident Evil 4,62,35,رعب وبقاء," class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs font-mono text-slate-200 focus:border-cyan-500 focus:outline-none"></textarea>
+                        <textarea id="import-data-textarea" rows="6" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs font-mono text-slate-200 focus:border-cyan-500 focus:outline-none"></textarea>
                         
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                             <div class="flex flex-wrap gap-2">
@@ -453,33 +414,31 @@
                     <div class="flex items-center justify-between pt-2 border-t border-slate-800">
                         <span class="text-xs text-slate-400">إجمالي الألعاب المسجلة حالياً: <strong id="admin-total-games" class="text-white">0</strong> لعبة</span>
                         <button onclick="resetToDefaultGames()" class="text-xs text-rose-400 hover:text-rose-300 font-bold underline">
-                            استعادة الـ 16 لعبة الافتراضية
+                            استعادة قائمة بارتيشنات E و F الكاملة
                         </button>
                     </div>
                 </div>
 
-                <!-- تبويب 2: إدارة الهاردات المعروضة للبيع -->
                 <div id="admin-tab-drives" class="admin-tab-content hidden space-y-4">
-                    <!-- نموذج إضافة هارد جديد للبيع -->
                     <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
                         <h4 class="text-xs font-extrabold text-cyan-400 flex items-center gap-1.5">
                             <i class="fa-solid fa-plus-circle"></i> إضافة هارد جديد لقائمة البيع
                         </h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">اسم الهارد / الموديل (مثال: هارد 1 تيرا WD Blue)</label>
+                                <label class="block text-[11px] text-slate-400 mb-1">اسم الهارد / الموديل</label>
                                 <input type="text" id="new-drive-name" placeholder="هارد 1 تيرا Seagate Barracuda" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
                             </div>
                             <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">الحالة / ملاحظات (مثال: استيراد هيلث 100%)</label>
+                                <label class="block text-[11px] text-slate-400 mb-1">الحالة / ملاحظات</label>
                                 <input type="text" id="new-drive-condition" placeholder="استيراد فرز أول - هيلث 100%" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
                             </div>
                             <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">المساحة الصافية المتاحة للألعاب (بالجيجا GB)</label>
+                                <label class="block text-[11px] text-slate-400 mb-1">المساحة الصافية المتاحة (GB)</label>
                                 <input type="number" id="new-drive-usable" placeholder="930" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" dir="ltr">
                             </div>
                             <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">سعر الهارد فارغ (بالجنيه EGP)</label>
+                                <label class="block text-[11px] text-slate-400 mb-1">سعر الهارد فارغ (ج.م)</label>
                                 <input type="number" id="new-drive-price" placeholder="1350" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" dir="ltr">
                             </div>
                         </div>
@@ -488,29 +447,25 @@
                         </button>
                     </div>
 
-                    <!-- قائمة الهاردات المسجلة حالياً -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
                             <h4 class="text-xs font-bold text-slate-300">الهاردات المتاحة حالياً للزبائن:</h4>
                             <button onclick="resetDefaultDrives()" class="text-[11px] text-slate-400 hover:text-white underline">استعادة الهاردات الافتراضية</button>
                         </div>
-                        <div id="admin-drives-list" class="space-y-2">
-                            <!-- يتم ملؤه بالجافاسكريبت -->
-                        </div>
+                        <div id="admin-drives-list" class="space-y-2"></div>
                     </div>
                 </div>
 
-                <!-- تبويب 3: إعدادات المتجر والواتساب -->
                 <div id="admin-tab-settings" class="admin-tab-content hidden space-y-4">
                     <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
                         <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المتجر (يظهر في الهيدر ورسالة الطلب):</label>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المتجر:</label>
                             <input type="text" id="admin-storename-input" placeholder="جيم ستيشن ستور" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:border-emerald-500 focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-300 mb-1.5">
                                 <i class="fa-brands fa-whatsapp text-emerald-400 ml-1"></i>
-                                رقم الواتساب لاستقبال الطلبات (بالكود الدولي بدون +، مثال: 201012345678):
+                                رقم الواتساب (بالكود الدولي بدون +، مثال: 201012345678):
                             </label>
                             <input type="text" id="admin-whatsapp-input" placeholder="201000000000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-left font-mono text-xs focus:border-emerald-500 focus:outline-none" dir="ltr">
                         </div>
@@ -519,230 +474,698 @@
                         </button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
 
     <script>
-        /**
-         * القائمة الافتراضية للهاردات المعروضة للبيع في المتجر
-         * usableGB: المساحة الصافية الفعلية التي تظهر في الويندوز وتُستخدم لملء الألعاب
-         */
+        const PRICE_PER_GB = 0.40;
+        const MIN_ORDER_PRICE = 100;
+
+        function roundUpTo5(num) {
+            return Math.ceil(Number(num || 0) / 5) * 5;
+        }
+
+        function calcIndividualGamePrice(sizeGB) {
+            const rounded = roundUpTo5(Number(sizeGB || 0) * PRICE_PER_GB);
+            return Math.max(5, rounded);
+        }
+
+        function calculateGamesOrderPricing(totalGB, individualSum, gamesCount = 0) {
+            if (!totalGB || totalGB <= 0 || gamesCount === 0) {
+                return {
+                    rawGamesPrice: 0,
+                    billedGamesPrice: 0,
+                    meetsMinimum: false,
+                    tierLabel: 'حد أدنى 100 ج.م'
+                };
+            }
+
+            const rawGamesPrice = roundUpTo5(totalGB * PRICE_PER_GB);
+            const meetsMinimum = rawGamesPrice >= MIN_ORDER_PRICE;
+            let billedGamesPrice = Math.max(MIN_ORDER_PRICE, rawGamesPrice);
+            let tierLabel = meetsMinimum ? 'تسعير 0.40 ج/جيجا' : 'أقل من حد أدنى 100 ج.م';
+
+            if (totalGB > 1000 && totalGB <= 2000) {
+                billedGamesPrice = Math.min(billedGamesPrice, 600);
+                tierLabel = 'باكدج 2 تيرا (600 ج)';
+            } else if (totalGB > 500 && totalGB <= 1000) {
+                billedGamesPrice = Math.min(billedGamesPrice, 350);
+                tierLabel = 'باكدج 1 تيرا (350 ج)';
+            } else if (totalGB > 250 && totalGB <= 500) {
+                billedGamesPrice = Math.min(billedGamesPrice, 200);
+                tierLabel = 'باكدج 500 جيجا (200 ج)';
+            } else if (totalGB > 2000) {
+                billedGamesPrice = Math.max(600, rawGamesPrice);
+                tierLabel = 'فوق 2 تيرا (0.40 ج/جيجا)';
+            }
+
+            return {
+                rawGamesPrice,
+                billedGamesPrice,
+                meetsMinimum,
+                tierLabel
+            };
+        }
+
         const DEFAULT_STORE_DRIVES = [
-            {
-                id: 'hdd-500',
-                name: 'هارد 500 جيجا WD / Seagate',
-                condition: 'استيراد فرز أول - هيلث 100%',
-                usableGB: 465,
-                price: 650
-            },
-            {
-                id: 'hdd-1000',
-                name: 'هارد 1 تيرا (1000GB) Seagate Barracuda',
-                condition: 'استيراد كسر زيرو - هيلث 100%',
-                usableGB: 930,
-                price: 1350
-            },
-            {
-                id: 'hdd-2000',
-                name: 'هارد 2 تيرا (2000GB) WD Blue',
-                condition: 'استيراد فرز أول - ضمان 6 شهور',
-                usableGB: 1860,
-                price: 2250
-            },
-            {
-                id: 'hdd-ext-1000',
-                name: 'هارد خارجي USB 3.0 سعة 1 تيرا',
-                condition: 'بالراكة والوصلة - جاهز للتشغيل',
-                usableGB: 930,
-                price: 1650
-            }
+            { id: 'hdd-500', name: 'هارد 500 جيجا WD / Seagate', condition: 'استيراد فرز أول - هيلث 100%', usableGB: 465, price: 650 },
+            { id: 'hdd-1000', name: 'هارد 1 تيرا (1000GB) Seagate Barracuda', condition: 'استيراد كسر زيرو - هيلث 100%', usableGB: 930, price: 1350 },
+            { id: 'hdd-2000', name: 'هارد 2 تيرا (2000GB) WD Blue', condition: 'استيراد فرز أول - ضمان 6 شهور', usableGB: 1860, price: 2250 },
+            { id: 'hdd-ext-1000', name: 'هارد خارجي USB 3.0 سعة 1 تيرا', condition: 'بالراكة والوصلة - جاهز للتشغيل', usableGB: 930, price: 1650 }
         ];
 
-        /**
-         * البيانات الافتراضية لـ 16 لعبة موزعة على التصنيفات المختلفة
-         */
-        const DEFAULT_GAMES = [
-            {
-                id: 1,
-                name: "Grand Theft Auto V (GTA V)",
-                size: 115,
-                price: 40,
-                category: "عالم مفتوح",
-                gradient: "from-emerald-900 via-teal-900 to-slate-900",
-                accent: "text-emerald-400",
-                icon: "fa-car-burst",
-                image: ""
-            },
-            {
-                id: 2,
-                name: "Red Dead Redemption 2",
-                size: 120,
-                price: 50,
-                category: "عالم مفتوح",
-                gradient: "from-red-950 via-rose-900 to-slate-900",
-                accent: "text-rose-400",
-                icon: "fa-hat-cowboy",
-                image: ""
-            },
-            {
-                id: 3,
-                name: "EA SPORTS FC 26",
-                size: 55,
-                price: 45,
-                category: "رياضة وسباقات",
-                gradient: "from-green-900 via-emerald-950 to-slate-900",
-                accent: "text-green-400",
-                icon: "fa-futbol",
-                image: ""
-            },
-            {
-                id: 4,
-                name: "Alan Wake 2",
-                size: 92,
-                price: 45,
-                category: "رعب وبقاء",
-                gradient: "from-slate-800 via-zinc-900 to-black",
-                accent: "text-amber-400",
-                icon: "fa-flashlight",
-                image: ""
-            },
-            {
-                id: 5,
-                name: "Cyberpunk 2077 + Phantom Liberty",
-                size: 85,
-                price: 45,
-                category: "عالم مفتوح",
-                gradient: "from-yellow-900/80 via-amber-950 to-slate-900",
-                accent: "text-yellow-400",
-                icon: "fa-microchip",
-                image: ""
-            },
-            {
-                id: 6,
-                name: "God of War Ragnarök",
-                size: 175,
-                price: 60,
-                category: "أكشن ومغامرات",
-                gradient: "from-sky-950 via-blue-900 to-slate-900",
-                accent: "text-sky-400",
-                icon: "fa-shield-halved",
-                image: ""
-            },
-            {
-                id: 7,
-                name: "Resident Evil 4 Remake",
-                size: 62,
-                price: 35,
-                category: "رعب وبقاء",
-                gradient: "from-rose-950 via-neutral-900 to-slate-950",
-                accent: "text-red-400",
-                icon: "fa-biohazard",
-                image: ""
-            },
-            {
-                id: 8,
-                name: "Tekken 8",
-                size: 82,
-                price: 40,
-                category: "قتال ومصارعة",
-                gradient: "from-purple-950 via-indigo-950 to-slate-900",
-                accent: "text-purple-400",
-                icon: "fa-hand-fist",
-                image: ""
-            },
-            {
-                id: 9,
-                name: "Elden Ring: Shadow of the Erdtree",
-                size: 68,
-                price: 40,
-                category: "أكشن ومغامرات",
-                gradient: "from-amber-950 via-yellow-950 to-slate-950",
-                accent: "text-amber-300",
-                icon: "fa-ring",
-                image: ""
-            },
-            {
-                id: 10,
-                name: "Marvel's Spider-Man 2",
-                size: 98,
-                price: 50,
-                category: "عالم مفتوح",
-                gradient: "from-red-900 via-blue-950 to-slate-900",
-                accent: "text-red-400",
-                icon: "fa-spider",
-                image: ""
-            },
-            {
-                id: 11,
-                name: "WWE 2K24",
-                size: 88,
-                price: 40,
-                category: "قتال ومصارعة",
-                gradient: "from-orange-950 via-red-950 to-slate-950",
-                accent: "text-orange-400",
-                icon: "fa-trophy",
-                image: ""
-            },
-            {
-                id: 12,
-                name: "Forza Horizon 5",
-                size: 135,
-                price: 45,
-                category: "رياضة وسباقات",
-                gradient: "from-pink-950 via-fuchsia-950 to-slate-900",
-                accent: "text-pink-400",
-                icon: "fa-flag-checkered",
-                image: ""
-            },
-            {
-                id: 13,
-                name: "Call of Duty: Modern Warfare II",
-                size: 95,
-                price: 45,
-                category: "شوتر وحروب",
-                gradient: "from-emerald-950 via-slate-900 to-black",
-                accent: "text-emerald-400",
-                icon: "fa-crosshairs",
-                image: ""
-            },
-            {
-                id: 14,
-                name: "Battlefield V",
-                size: 52,
-                price: 30,
-                category: "شوتر وحروب",
-                gradient: "from-amber-950 via-stone-900 to-slate-950",
-                accent: "text-amber-400",
-                icon: "fa-jet-fighter",
-                image: ""
-            },
-            {
-                id: 15,
-                name: "PES 2021 Season Update",
-                size: 38,
-                price: 25,
-                category: "ألعاب خفيفة",
-                gradient: "from-blue-950 via-indigo-900 to-slate-950",
-                accent: "text-blue-400",
-                icon: "fa-futbol",
-                image: ""
-            },
-            {
-                id: 16,
-                name: "Little Nightmares II",
-                size: 10,
-                price: 15,
-                category: "ألعاب خفيفة",
-                gradient: "from-cyan-950 via-slate-900 to-slate-950",
-                accent: "text-cyan-400",
-                icon: "fa-ghost",
-                image: ""
-            }
+        const RAW_EF_ENTRIES = [
+            "007 First Light ( 53.4GB)",
+            "A Plague Tale - Requiem [47.2GB]",
+            "A Plague Tale - Resonance Legacy (76GB)",
+            "A Plague Tale Innocence [41.5 GB]",
+            "Alan Wake 2  [110GB]",
+            "Alan Wake Remastered [37.8GB]",
+            "Alan Wake [8.75GB]",
+            "Alone in the Dark  [28GB]",
+            "ARK - Survival Evolved [48GB] [SETUP]",
+            "Assassin Creed Black Flag Resynced (66.2GB)",
+            "Assassin's Creed  - ( 6.5GB )",
+            "Assassin's Creed 3 - Remastered - [39.3GB]",
+            "Assassin's Creed IV Black Flag [14.0GB]",
+            "Assassin's Creed Rogue [11.6 GB]",
+            "Assassin's Creed Syndicate [62.1GB]",
+            "Assassin's Creed Unity - [42.5GB]",
+            "Assassins Creed Brotherhood     [5.80 GB]",
+            "Assassins Creed Chronicles - [6.72GB]",
+            "Assassins Creed Origins - [69GB]",
+            "Assassins Creed Revelations - [6.3GB]",
+            "Assassins Creed Valhalla - Ultimate Edition   [144GB]",
+            "Assassin’s Creed Mirage – Master Assassin Edition ( 62.4GB)",
+            "Assassin’s Creed Odyssey – Ultimate Edition     ( 90GB )",
+            "Assassin’s Creed Shadows - [175GB]",
+            "Assetto Corsa Competizione [14.1GB]",
+            "Atomic-Heart (79.9GB)",
+            "Batman - Arkham Asylum  [8GB]",
+            "Batman - Arkham City  {17GB}",
+            "Batman - Arkham Knight Batman Arkham Knigh 2015 [52.2GB]",
+            "Batman - TEW - TTS - Shadows [32.5GB]",
+            "Batman - The Telltale Series [12.5GB]",
+            "Batman Arkham Origins Complete Edition  [17.4GB]",
+            "Battlefield 1 [81.7GB] | Online files EA",
+            "Battlefield 6 (50.6GB)",
+            "Battlefield Bad Company 2 [6.3GB]",
+            "Battlefield Hardline [50GB]",
+            "Battlefield IIII - [35.0 GB]",
+            "Battlefield V [50GB]",
+            "Battlefield-3 [16.1GB]",
+            "Black Myth Wukong (140GB)",
+            "Call of Duty  World at War   (8.03 GB)",
+            "Call of Duty - Black Ops 3 - [124GB]",
+            "Call of Duty - Black Ops 6 [50GB]",
+            "Call of Duty - Black Ops Cold War [158GB]",
+            "Call Of Duty - Black Ops II [22.1GB]",
+            "Call of Duty - Ghosts [29GB]",
+            "Call of Duty - Infinite Warfare           [61.6 GB]",
+            "Call of Duty - Modern Warfare  2019 [94GB]",
+            "Call OF Duty - Modern Warfare 2 - [5.8GB]",
+            "Call of Duty - Modern Warfare 2 CR [65GB]",
+            "Call of Duty - Modern Warfare 3 [17.1GB]",
+            "Call of Duty - Modern Warfare II [34.5GB]",
+            "Call of Duty - Modern Warfare III 2023 [57GB]",
+            "Call of Duty - Modern Warfare IIII [75GB]",
+            "Call of Duty - MW Remastered [43GB]",
+            "Call of Duty - Vanguard  [59GB]",
+            "Call of Duty - WWII [70GB]",
+            "Call Of Duty 1 Full Game [3GB]",
+            "Call of Duty 4 Modern Warfare [6.45GB]",
+            "Call of Duty Advanced Warfare [43.5GB]",
+            "Cities - Skylines  [17.4GB]",
+            "Cities - Skylines II [82.5GB]",
+            "Crash Bandicoot 4 [23.5GB]",
+            "Crash Bandicoot N. Sane Trilogy  [29.5GB]",
+            "Crash Team Racing Nitro-Fueled  [15GB]",
+            "Cyberpunk 2077 [85GB]",
+            "Dark Souls III  [18.6 GB]",
+            "Dark Souls Remastered  [6.9GB]",
+            "Dead Island 2 - [45.6GB]",
+            "Dead Space 1 [9.25GB]",
+            "Dead Space 2 - [9.3GB]",
+            "Dead Space 3 - [12.2GB]",
+            "Dead Space Remake (2023} [37.7GB}",
+            "DEATH STRANDING 2 - (122 GB)",
+            "Death Stranding [57.4GB]",
+            "DeathLoop [26.2GB]",
+            "Detroit - Become Human - [60 GB]",
+            "Directive 8020 (35.5GB)",
+            "Dirt Rally 2015 SETUP (44GB)",
+            "DOOM  [46.5 GB]",
+            "DOOM Eternal - [90.4GB]",
+            "DOOM The Dark Ages [99GB]",
+            "EA SPORTS FC 25 [55GB]               {{NOT CRACKED}}",
+            "EA Sports FC 26  [59GB ]   [HYPERVISOR CRACK]",
+            "EA Sports FC 27 [70.8GB]",
+            "ELDEN RING - [70GB]",
+            "ELDEN RING NIGHTREIGN (26.7GB)",
+            "Euro Truck Simulator 2 - [31GB]",
+            "Far Cry - New Dawn - [19.4GB]",
+            "Far Cry 2 (3.17 GB)",
+            "Far Cry 3 [7.76 GB]",
+            "Far Cry 4 - [27GB]",
+            "Far Cry 5 Gold Edition (72.5GB)",
+            "Far Cry 6 – Ultimate Edition (130GB)",
+            "Far Cry Primal Apex Edition [19.6GB]",
+            "FIFA 14 [7.5GB]",
+            "FIFA 16 (14.4GB)",
+            "FIFA 17 [28.6GB]",
+            "FIFA 18 [34.1GB]",
+            "FIFA 19 - [35GB]",
+            "FIFA 20 (42.8)",
+            "FIFA 21 (41.4GB)",
+            "FIFA 22 (45GB)",
+            "FIFA 23 - [50GB]",
+            "FlatOut 4 - Total Insanity [6.66 GB]",
+            "Forza Horizon 4 [88GB]",
+            "Forza Horizon 5 - [145GB]",
+            "Forza Horizon 6  - [155GB]",
+            "Forza Motorsport - [117GB]",
+            "Ghost of Tsushima - [52.1GB]",
+            "Ghostrunner  [34GB]",
+            "Ghostrunner 2 - [69GB]",
+            "God of War 2018 (61GB)",
+            "God of War III Remastered [45.7GB]",
+            "God of War Ragnarok  ( 160GB )",
+            "Grounded - [9.6GB]",
+            "Grounded2 - [30GB]",
+            "Hello Neighbor 2 - [14.2GB]",
+            "HITMAN - World of Assassination [75.5GB]",
+            "Hitman Blood Money 3 [4.1GB]",
+            "Hitman III - [55GB]",
+            "Horizon - Forbidden West CE  [126GB]",
+            "Horizon - Zero Dawn Remastered  [99GB]",
+            "Human - Fall Flat - [5GB]",
+            "JUMP FORCE - [14.7GB]",
+            "Lies of P - [59.6GB]",
+            "Mafia 3 - Definitive Edition (46GB)",
+            "Mafia II (5.8GB)",
+            "Mafia II - Definitive Edition (33.3GB)",
+            "Mafia The Old Country (45.5GB)",
+            "Mafia.Definitive.Edition - [39GB]",
+            "Marvels Avengers The Definitive Edition      (147 GB)",
+            "Marvels Guardians of the Galaxy [67.8GB]",
+            "Medal of Honor Warfighter (19GB)",
+            "Medal Of Honor [7.6GB]",
+            "Mortal Kombat 1 (162GB)",
+            "Mortal Kombat 11 - [101GB]",
+            "Mortal Kombat XL - [37.1 GB]",
+            "Need for Speed - Hot Pursuit Remastered (27.7GB)",
+            "Need for Speed - Most Wanted - [5.38GB]",
+            "Need for Speed Heat- [30.6GB]",
+            "Need For Speed Payback  [27.7 GB]",
+            "Need For Speed Rivals - [10GB]",
+            "Need For Speed The Run-[15.3GB]",
+            "Need for Speed Underground 2 [1.7GB]",
+            "NFS Unbound [30.4GB]      [HYPERVISOR CRACK]",
+            "Outlast 2  [24.9 GB]",
+            "Outlast [5.57 GB]",
+            "Pro Evolution Soccer 2013 -        [9GB SETUP]",
+            "Pro Evolution Soccer 2016 [6.8GB]",
+            "Pro Evolution Soccer 2017 [6.1GB]",
+            "Pro Evolution Soccer 2018 [21GB]",
+            "Pro Evolution Soccer 2019 ZAZIX-  [24GB]",
+            "Pro Evolution Soccer 2020 - (31GB)",
+            "Pro Evolution Soccer 2021 (33.8GB)",
+            "Prototype - [7.8GB]",
+            "Prototype 2 - [9.8GB]",
+            "REANIMAL (14.5GB )",
+            "Red Dead Redemption 1 [9.7GB]",
+            "Red Dead Redemption 2 - [117GB]",
+            "Resident Evil - Operation Raccoon City (9.36 GB)",
+            "Resident Evil - Revelations (7.1GB)",
+            "Resident Evil 2 [25GB]",
+            "Resident Evil 3 [24GB]",
+            "Resident Evil 4 Remake Gold Edition (69.5GB)",
+            "Resident Evil 5 - Gold Edition     [20.2 GB]",
+            "Resident Evil 6 - [14GB]",
+            "Resident Evil 7 - Biohazard Gold Edition [37.5GB]",
+            "Resident Evil 8 Village  (37GB)",
+            "RESIDENT EVIL 9 Requiem (77GB)",
+            "Resident Evil HD [12.2 GB]",
+            "Resident Evil Revelations 2         (16.4 GB)",
+            "RoboCop Rogue City Unfinished Business (35.8GB)",
+            "Ryse - Son of Rome - [24.1GB]",
+            "Samson (13GB)",
+            "Sid Meier's Civilization 6 (15.0GB)",
+            "SIFU - [19.1GB]",
+            "Silent Hill 2 - [34.2GB]",
+            "Silent Hill Townfall [69.6GB]",
+            "Sim American Truck 2016 - [10.6GB]",
+            "Sniper Elite 3 [25.3GB]",
+            "Sniper Elite 4 (61.1GB)",
+            "Sniper Elite 5  [65GB]          [HYPERVISOR CRACK]",
+            "Sniper Elite Resistance[70GB]  [HYPERVISOR CRACK]",
+            "Sniper Elite V2 Remastered 2019    (6 GB)",
+            "Sons Of The Forest - [13.4GB]",
+            "South of Midnight - [66.2GB]",
+            "SP Football Life 2026 [115GB]",
+            "SP Football Life 2027 [76.6GB]",
+            "Spec Ops - The Line [7GB]",
+            "Spider Man Marvels 2 - [107GB]",
+            "Spider-Man Miles Morales - [48.3GB]",
+            "Spider-man Remastered - [66.4GB]",
+            "Star Wars - Battlefront 2 - [76.6GB]",
+            "STAR WARS - Galactic Racer [38.5GB]",
+            "STAR WARS Jedi - Survivor  [121GB]",
+            "Star Wars Jedi Fallen Order  [55.8GB]",
+            "Star Wars Outlaws [71.9GB]",
+            "StellarBlade - [60.5GB]",
+            "Stray [7.11GB]",
+            "Stronghold - Definitive Edition  [3.7GB]",
+            "Stronghold - Warlords(9.3GB)",
+            "Stronghold Crusader - Definitive Edition (5.8GB)",
+            "Stronghold Crusader 2 - The Jackal and The Khan [3.4GB]",
+            "TEKKEN 7 [79.5GB]",
+            "TEKKEN 8 - [88GB]",
+            "The Evil Within (36.1 GB)",
+            "The Evil Within 2 [26.7 GB]",
+            "The Forest - [8.9GB]",
+            "The House of The Dead - Remake  [8GB]",
+            "The Last of Us - Part II Remastered  [86GB]",
+            "The Last of Us 1 - [85GB]",
+            "The Legend of Zelda Breath of the Wild (15.2GB)",
+            "The Tomb Raider - Rise [19.5GB]",
+            "The Tomb Raider - Shadow [35.8GB]",
+            "Tomb Raider - Definitive Edition [16.2GB]",
+            "UNRAVEL 1  [3GB]",
+            "UNRAVEL 2 [5GB]",
+            "Watch Dogs 1 [16.5GB]",
+            "Watch Dogs 2 [47.4 GB]",
+            "Watch Dogs Legion - [54.8GB]",
+            "World War Z [72.4GB]",
+            "Wuchang Fallen Feathers (46.4 GB)",
+            "WWE 2k16 [43.4GB]",
+            "WWE 2K17 Digital Deluxe Edition [51.8GB ]",
+            "WWE 2K19    [49.2 GB]",
+            "WWE 2K20 [50.8GB]",
+            "WWE 2K22 [49GB]",
+            "WWE 2K23  [73.2GB]",
+            "WWE 2K24  [94.5GB]",
+            "WWE 2K25  [98.5GB]",
+            "WWE 2K26 [109GB SETUP]           [HYPERVISOR CRACK]",
+            "A Quiet Place - The Road Ahead (37.6GB)",
+            "A Total War Saga ToB [12.5GB]",
+            "A Way Out - [21GB]",
+            "AEW - Fight Forever (17.1GB)",
+            "Age of Empires - Definitive Edition (11.6GB)",
+            "Age of Empires II - Definitive Edition [20.8GB]",
+            "Age of Empires III - Definitive Edition [45GB]",
+            "Age of Empires IV (40GB)",
+            "Age of Mythology - Retold (28.8GB)",
+            "Age.of.EmpiresII.HD [5GB]",
+            "Alien - Isolation [28.1GB]",
+            "Alien - Rogue Incursion EE (19.8GB)",
+            "Aliens - Dark Descent (55.3GB)",
+            "Aliens - Fireteam Elite 2 [29.5GB]",
+            "Amnesia - The Bunker [16.3GB]",
+            "Arma 3  [151GB]",
+            "Atomfall [73.5GB]",
+            "Attack on Titan 2 (24.3GB)",
+            "Attack on Titan Wings of Freedom (17.5GB)",
+            "Avatar Frontiers of Pandora (126GB)",
+            "Back 4 Blood [46.3GB]",
+            "Backrooms - Realm of Shadows (17.0GB)",
+            "Baldur's Gate 3 (143GB)",
+            "Beast of Reincarnation [30.3GB]",
+            "Beyond Two Souls (43.3GB)",
+            "BioShock Infinite (17.1GB)",
+            "BioShock [5.36 GB]",
+            "BLACKWOOD (24.5GB)",
+            "Bloodborne PC [31.5GB]",
+            "blur [7.30GB]",
+            "Borderlands 2 - Remastered (23.6GB)",
+            "Borderlands 3 58.1 GB",
+            "Borderlands 4 [128GB]",
+            "Brothers A Tale of Two Sons Remake (28.4GB)",
+            "Bully (9.6GB)",
+            "Bus Simulator 16 [4GB]",
+            "Chivalry 2 (23.5GB)",
+            "Clive Barker Hellraiser [72.3GB]",
+            "Code Vein 2 [74.8GB]",
+            "Commandos - Origins - [30.5GB]",
+            "Company of Heroes 2 Master Collection (34GB)",
+            "Company of Heroes 3 (27.6GB)",
+            "Control  Chronos  (42.0 GB)",
+            "Control Resonant (98.5GB)",
+            "Crime Boss Rockay City (90.5GB)",
+            "Crimson Desert (130GB)",
+            "Cronos - The New Dawn (22.8GB)",
+            "Crusader Kings III (10.0GB)",
+            "Crysis 2 (7.60 GB)",
+            "Crysis 3 Remastered (16.2GB)",
+            "Crysis Remastered (22.2GB)",
+            "Darksiders (9.76 GB)",
+            "Darksiders - Genesis (10.3GB)",
+            "Darksiders 2 - Deathinitive Edition (12.4 GB)",
+            "Darksiders III The Crucible (22.3GB)",
+            "Days Gone (60GB)",
+            "Days Gone Broken Road DLC Remastered [45.4GB]",
+            "Dead Rising 3 - Apocalypse Edition (23.2GB)",
+            "Dead Rising 4 (61.1GB)",
+            "Dead Rising Deluxe Remaster (66GB)",
+            "Deliver Us Mars [12.5GB]",
+            "Devil May Cry 4 Special Edition (24.8GB)",
+            "Devil May Cry 5 [34GB]",
+            "Diablo II - Resurrected (37.7GB)",
+            "DRAGON BALL - Sparking! ZERO (27.6GB)",
+            "Dragon Ball Z Kakarot(40.2GB)",
+            "Dragon Dogma 2 [90.3GB]",
+            "Dying Light - The Beast (65GB)",
+            "Dying Light 2 Stay Human (46.1GB)",
+            "Dying Light Platinum Edition - [36.2GB]",
+            "Easy Red 2 (14.2GB)",
+            "Echoes of the End (42.9GB)",
+            "Erica [27.2GB]",
+            "Evil West (33.2GB)",
+            "Expedition 33 (42.2GB)",
+            "F1 2021 [80.7GB]",
+            "Fallout - London (67.3GB)",
+            "Fallout - New Vegas (9.2GB)",
+            "Fallout 4 (42.3GB)",
+            "Farming Simulator 25 (35.8GB)",
+            "FEROCIOUS (52.2GB)",
+            "Final Fantasy VII Remake Intergrade - [86.6GB]",
+            "FINAL FANTASY XVI - [122GB]",
+            "Friday the 13th - The Game - [8.2GB]",
+            "Gears 5 (68.6GB)",
+            "Gears of War - Reloaded (71.3GB)",
+            "Gears of War E Day - [109GB]",
+            "Ghostwire - Tokyo (23.4GB)",
+            "Goat Simulator 3 (11.5GB)",
+            "Gotham Knights - [40.9GB]",
+            "Grand Theft Auto IV [26GB]",
+            "Grand Theft Auto San Andreas (4.5GB)",
+            "Grand Theft Auto V Enhanced (91.5GB)",
+            "Grand Theft Auto V Natural Vision Evolved Mode [142GB]",
+            "Grand Theft Auto V [109GB]",
+            "GTA - The Trilogy - DE (31.1GB]",
+            "GTA VI [208GB]",
+            "Halo Campaign Evolved [74.1GB]",
+            "Halo Infinite - [35.2GB]",
+            "Heavy Rain (34.4GB)",
+            "Hell is Us (21GB)",
+            "Hellblade - Senua's Sacrifice (18.8GB)",
+            "Hellblade II (53.8GB)",
+            "High on Life 2 [87.2GB]",
+            "Hogwarts Legacy (73.1GB)",
+            "Hollow Knight (7.7GB)",
+            "Hollow Knight - Silksong (7.7GB)",
+            "Homefront The Revolution (60.3GB)",
+            "Immortals - Fenyx Rising (49.4GB)",
+            "Immortals of Aveum [56.4GB]",
+            "Indiana Jones and the Great Circle [85.2GB]",
+            "inFAMOUS Second Son PC [30GB]",
+            "Injustice 2 Legendary Edition [38.9 GB]",
+            "Injustice Gods Among Us [19.9GB]",
+            "Invincible VS (11.3GB)",
+            "It Takes Two (43.6GB)",
+            "Just Cause 3 (52.8GB)",
+            "Just Cause 4 (53.8 GB)",
+            "Killing Floor 3 (17.4GB)",
+            "Kingdom Come - Deliverance II (86GB)",
+            "Left 4 Dead 2 (13.7GB)",
+            "LEGO 2K Drive (10.4GB)",
+            "LEGO Batman - Legacy of the Dark Knight (39.5GB)",
+            "LEGO City Undercover 2013 [15.2GB]",
+            "LEGO DC Super-Villains 2018 [26.2GB]",
+            "Lego Horizon Adventures [13.6GB]",
+            "LEGO Jurassic World 2015 [5GB SETUP]",
+            "LEGO Marvel Super Heroes 2 2017 [7.4GB SETUP]",
+            "LEGO Marvel's Avengers 2016       [5.9GB SETUP]",
+            "LEGO Movie 2 Videogame 2019    [3.4GB SETUP]",
+            "LEGO NINJAGO Movie - Video Game 2017 [6.2GB SETUP]",
+            "LEGO Star Wars - The Force Awakens 2016 [7.7GB SETUP]",
+            "LEGO Star Wars - The Skywalker Saga 2022 [19.6GP SETUP]",
+            "LEGO The Incredibles 2018            [4.5GB SETUP]",
+            "Life is Strange - True Colors (21.3GB)",
+            "Life is Strange Double Exposure [23GB]",
+            "Life is Strange Remastered (41.7GB)",
+            "Life is Strange Reunion [22.5GB]                [HYPERVISOR CRACK]",
+            "Liminal Exit(4.3GB)",
+            "Little Nightmares II - Enhanced Edition (12.5GB)",
+            "Little Nightmares III (13GB)",
+            "Little Nightmares [9.23 GB]",
+            "Lords of the Fallen [33.2GB]",
+            "Lost Records - Bloom & Rage (54.0GB)",
+            "Lost Soul Aside (61.7GB)",
+            "Mad Max - [33GB]",
+            "Maneater [17.5GB]",
+            "Manor Lords (12.8GB)",
+            "Mass Effect 3 (9.7GB)",
+            "Mass Effect Andromeda (51.1GB)",
+            "Mass Effect Legendary Edition [80.4GB]",
+            "Max Payne 3 - Complete Edition [32GB]",
+            "Max Payne duology (2.6GB)",
+            "Medal of Honor -2010 (4.8GB)",
+            "Metal Gear Rising - Revengeance (24.6GB)",
+            "METAL GEAR SOLID DELTA(93.8GB)",
+            "Metal Gear Solid V The Phantom Pain (22.7GB)",
+            "Metro Exodus Gold Edition  [78.0 GB]",
+            "Metro Redux - [17GB]",
+            "Middle Earth Shadow of War Definitive Edition (92.8GB)",
+            "Middle-Earth - Shadow of Mordor (39.3GB)",
+            "MindsEye -[49.4GB]",
+            "Monster Hunter Stories 3 TwisteD [32.4GB HYPERVISOR CRACK]",
+            "Mortal Shell 2 [68GB]",
+            "MotoGP 24 (24.4GB)",
+            "Mount and Blade II Bannerlord [88.8GB]",
+            "Mount.Blade.Warband.v1.174.Inclu.ALL.DLC (4.6GB)",
+            "NBA 2K23 - [130GB]",
+            "NINJA GAIDEN 4 (54.6GB)",
+            "Nioh 3 [113GB]",
+            "No Man's Sky [26.6GB]",
+            "Nobody Wants to Die (26.5GB)",
+            "One Piece - Pirate Warriors 4 (26.4GB)",
+            "ONE PIECE - World Seeker(17.5GB)",
+            "Onimusha Way of the Sword [55.7GB]",
+            "Overcooked! 2 (7.5GB)",
+            "OVERKILL's The Walking Dead  [37.4GB]",
+            "Pacific Drive (18.1GB)",
+            "PAYDAY 2 - [18.3GB]",
+            "Phantom Blade Zero [140GB]",
+            "Planet Zoo (9.14GB)",
+            "Police Simulator - Patrol Officers (11.4GB)",
+            "Poppy.Playtime.Chapter.5. (68GB)",
+            "Pragmata ( 34.6GB )",
+            "Prince of Persia - The Lost Crown [27.1GB]",
+            "Prince of Persia The Forgotten Sands (6.1GB)",
+            "Quantum Break - [66.9GB]",
+            "Ratchet & Clank - Rift Apart(39.6GB)",
+            "Ready or Not (38.5GB)",
+            "Red Alert 2 (1.2GB)",
+            "Returnal [57.3GB]",
+            "RIDE 5 (48.6GB)",
+            "RIDE 6 [52.6GB]",
+            "Rise of the Ronin (150GB)",
+            "Rocket League (12.1GB)",
+            "Saints Row [44.1GB]",
+            "Sekiro - Shadows Die Twice - [14GB]",
+            "SILENT HILL f (47GB)",
+            "Silent Hill Homecoming - New Edition (8.7GB)",
+            "Sim Microsoft Flight 2020 (95.5GB)",
+            "Sleeping Dogs(9.9GB)",
+            "Sniper - Ghost Warrior 3 (57.4GB)",
+            "Sniper Ghost Warrior Contracts 2 - [DODI Repack] (10 GB)",
+            "Sniper Ghost Warrior Contracts 2019 (12GB)",
+            "SnowRunner - [12GB]",
+            "Sonic Racing CrossWorlds [15.8GB] [HYPERVISOR CRACK]",
+            "Splinter Cell - Blacklist (18.1GB)",
+            "Split Fiction - [87.6GB]",
+            "STALKER 2 [194GB]",
+            "Stalker Anomaly (16.1GB)",
+            "Stalker Call of Pripyat(4.09GB)",
+            "Stalker Clear Sky(5.12GB)",
+            "STALKER Legends of the Zone Trilogy Enhanced Edition (29.0GB)",
+            "Stalker Shadow of Chernoby (10GB)",
+            "Starfield [155GB]",
+            "Stray Blade [27.9GB]",
+            "Street Fighter V Champion Edition - [48.3GB]",
+            "Taxi Life - A City Driving Simulator (5.1GB)",
+            "The Amazing Spider Man 2 (8GB)",
+            "The Blood of Dawnwalker [60GB}",
+            "The Callisto Protocol (76.1GB)",
+            "The Crew (24.4GB)",
+            "The Crew 2 (35.3GB)",
+            "The Elder Scrolls IV - Oblivion Remastered (124GB)",
+            "The First Berserker Khazan [52.7GB]",
+            "THE HOUSE OF THE DEAD 2 Remake (5.11GB)",
+            "The Midnight Walk - GoldBerg [17.3GB]",
+            "The Outer Worlds 2 [77GB]",
+            "The Precinct (7.4GB)",
+            "The Quarry [48.8GB]",
+            "The Sims 4 - [53.6GB]",
+            "The Sinking City 2 [48.7GB]",
+            "The Walking Dead - Definitive Series (46.1GB)",
+            "The Walking Dead - Destinies [57.1GB]",
+            "The Witcher 2 - Enhanced Edition  [19.6GB]",
+            "The Witcher 3 Wild Hunt Remastered (60GB)",
+            "The Witcher 3 Wild Hunt- Complete Edition [56.6GB]",
+            "TMNT - Out of the Shadows (2.8GB)",
+            "Tom Clancy's Ghost Recon - Wildlands  [81GB]",
+            "Total Overdose (1.45GB)",
+            "Total War - PHARAOH DYNASTIES [77.2GB]",
+            "Total War - Rome 2 (33.1GB)",
+            "Total War ATTILA [21.2GB]",
+            "Total War Three Kingdoms (29.0GB)",
+            "Tropico 6 (23.7GB)",
+            "UNCHARTED - Legacy of Thieves Collection [99.5GB]",
+            "Until Dawn(58.6GB)",
+            "Vampire - The Masquerade - Bloodlines 2 (24.6GB)",
+            "Vampyr (14.2GB)",
+            "Wolfenstein - Youngblood [36.9GB]",
+            "Wolfenstein II (58.7GB)",
+            "Wolfenstein The New Order [43.2GB]",
+            "Wolfenstein The Old Blood (36.4GB)",
+            "Yakuza Kiwami 2 2025 [25.3GB]",
+            "Zombie Army 4 Dead War(62.4GB)",
+            "Anno 1800 [92.1GB]",
+            "Automobilista 2 [116GB]",
+            "Broken Arrow [89.2GB]",
+            "Call to Arms - GoH - Ostfront [75.2GB]",
+            "CarX Street [19.2GB]",
+            "Chaos on Wheels [27.1GB]",
+            "CityDriver [22.8GB]",
+            "CODE VEIN [31GB]",
+            "Contraband Police [12GB]",
+            "DIRT 5 [38.8GB]",
+            "Disney Infinity - Gold Collection [24.8GB]",
+            "Ebola Village [24.5GB]",
+            "Echoes of Yi - Samsara [23.4GB]",
+            "Empire of the Ants [39.5GB]",
+            "Enemy Front [8.2GB]",
+            "F.E.A.R. 2 [14.7GB]",
+            "F.E.A.R. 3 [4.1GB]",
+            "F.E.A.R. Platinum Collection [14.6GB]",
+            "Fast and Furious Crossroads [83.5 GB]",
+            "Frostpunk 2 [13GB]",
+            "GreedFall [19.8GB]",
+            "Highway Police Simulator [23.5GB]",
+            "INDIKA [48.4GB]",
+            "Insurgency - Sandstorm [40.6 GB]",
+            "Kona II - Brume [28.4GB]",
+            "MOUSE - P.I. For Hire [9.8GB]",
+            "Remnant 2 [70GB]",
+            "Remnant From the Ashes Subject [35.3GB]",
+            "Satisfactory [25.2GB]",
+            "SpongeBob SquarePants - Titans of the Tide [9.8GB]",
+            "Streamer Life Simulator [5.2GB]",
+            "Street Fighter 6 [93.7GB]     [HYPERVISOR CRACK]",
+            "Terminator - Resistance [28.1 GB]",
+            "The Alters [48GB]",
+            "The Beast Inside [25.2GB]",
+            "The Dark Pictures Anthology Man of Medan [59GB]",
+            "The Lord of the Rings Gollum [44.7GB]",
+            "The Park [9.22 GB]",
+            "Transformers - Rise of the Dark Spark [9.2GB]",
+            "Way of the Hunter [23.1GB]",
+            "Winter Survival [11.1GB]"
         ];
 
-        // ألوان متدرجة تلقائية للألعاب المستوردة بدون صور
+        function inferCategory(nameLower) {
+            if (/(dark souls|elden ring|sekiro|bloodborne|lies of p|nioh|code vein|lords of the fallen|mortal shell|wuchang|black myth|khazan|stray blade|remnant|hell is us|hollow knight|returnal)/.test(nameLower)) {
+                return 'ألعاب سولز';
+            }
+            if (/(wwe|aew|mortal kombat|tekken|street fighter|injustice|dragon ball|sifu|jump force|invincible vs)/.test(nameLower)) {
+                return 'قتال ومصارعة';
+            }
+            if (/(fifa|fc 25|fc 26|fc 27|football life|pro evolution|pes |nba 2k|rocket league)/.test(nameLower)) {
+                return 'كرة قدم ورياضة';
+            }
+            if (/(forza|need for speed|nfs |assetto corsa|dirt|f1 |motogp|ride |carx|truck|bus simulator|taxi life|snowrunner|chaos on wheels|citydriver|the crew|automobilista|fast and furious|flatout|lego 2k drive)/.test(nameLower)) {
+                return 'سيارات وسباقات';
+            }
+            if (/(resident evil|silent hill|outlast|evil within|alien|amnesia|backrooms|the forest|sons of the forest|dead space|alan wake|until dawn|dark pictures|quarry|zombie army|left 4 dead|back 4 blood|house of the dead|ebola|kona|liminal|little nightmares|the park|the beast inside|fear|f\.e\.a\.r|poppy|quiet place|callisto protocol|friday the 13th|reanimal|sinking city|killing floor|overkill|walking dead|dying light|dead island|dead rising|world war z|state of decay|midnight walk)/.test(nameLower)) {
+                return 'رعب وبقاء';
+            }
+            if (/(call of duty|battlefield|halo|gears|sniper|medal of honor|doom|wolfenstein|metro|stalker|star wars battlefront|insurgency|ready or not|arma|broken arrow|high on life|borderlands|crysis|homefront|enemy front|terminator|payday|spec ops|bioshock|robocop|titanfall|deathloop|mouse - p\.i)/.test(nameLower)) {
+                return 'شوتر وحروب';
+            }
+            if (/(age of|total war|civilization|crusader kings|company of heroes|commandos|anno|frostpunk|manor lords|stronghold|planet zoo|satisfactory|tropico|call to arms|cities - skylines|red alert|farming simulator|sims 4|the alters|empire of the ants|mount and blade|mount\.blade|bannerlord|warband)/.test(nameLower)) {
+                return 'استراتيجية وبناء';
+            }
+            if (/(gta|grand theft auto|red dead|cyberpunk|assassin|far cry|watch dogs|spider-man|spider man|horizon|witcher|hogwarts|days gone|mad max|just cause|saints row|avatar|fallout|starfield|baldurs gate|kingdom come|dragon dogma|no mans sky|ghost recon|wildlands|mafia|sleeping dogs|bully|infamous|prototype|oblivion|outer worlds|star wars outlaws|crimson desert|greedfall|immortals - fenyx|middle earth|middle-earth|shadow of war|shadow of mordor|biomutant|way of the hunter|maneater)/.test(nameLower)) {
+                return 'عالم مفتوح';
+            }
+            if (/(lego|crash|stray|unravel|overcooked|human - fall flat|spongebob|disney|sonic|goat simulator|hello neighbor|zelda)/.test(nameLower)) {
+                return 'عائلي ومنصات';
+            }
+            return 'أكشن ومغامرات';
+        }
+
+        function parseRawGamesList(entries) {
+            const seen = new Set();
+            const parsed = [];
+
+            entries.forEach((rawLine, idx) => {
+                let note = '';
+                let working = rawLine.trim();
+
+                if (working.includes('|')) {
+                    const splitNote = working.split('|');
+                    working = splitNote[0].trim();
+                    note = splitNote.slice(1).join(' | ').trim();
+                }
+
+                const bracketNotes = [];
+                if (/hypervis[eo]r\s*crack/i.test(working)) {
+                    bracketNotes.push('HYPERVISOR CRACK');
+                    working = working.replace(/[\(\[\{]?\s*hypervis[eo]r\s*crack\s*[\)\]\}]?/gi, ' ');
+                }
+                if (/not\s*cracked/i.test(working)) {
+                    bracketNotes.push('NOT CRACKED');
+                    working = working.replace(/[\(\[\{]+\s*not\s*cracked\s*[\)\]\}]+/gi, ' ');
+                }
+                if (/\bsetup\b/i.test(working)) {
+                    bracketNotes.push('SETUP');
+                    working = working.replace(/[\(\[\{]?\s*\bsetup\b\s*[\)\]\}]?/gi, ' ');
+                }
+                if (/dodi\s*repack/i.test(working)) {
+                    bracketNotes.push('DODI Repack');
+                    working = working.replace(/[\(\[\{]?\s*dodi\s*repack\s*[\)\]\}]?/gi, ' ');
+                }
+
+                if (bracketNotes.length > 0) {
+                    note = note ? `${note} • ${bracketNotes.join(' • ')}` : bracketNotes.join(' • ');
+                }
+
+                const sizeMatch = working.match(/(\d+(?:\.\d+)?)\s*(?:GB|GP)\b/i) || working.match(/\((\d+(?:\.\d+)?)\s*\)/);
+                const size = sizeMatch ? parseFloat(sizeMatch[1]) : 0;
+
+                let cleanName = working
+                    .replace(/[\(\[\{]\s*\d+(?:\.\d+)?\s*(?:GB|GP)?\s*[\)\]\}]/gi, ' ')
+                    .replace(/\b\d+(?:\.\d+)?\s*(?:GB|GP)\b/gi, ' ')
+                    .replace(/[\(\[\{]\s*[\)\]\}]/g, ' ')
+                    .replace(/\s*[-–—]+\s*$/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+
+                if (!cleanName || size <= 0) return;
+
+                const dedupKey = `${cleanName.toLowerCase()}__${size}`;
+                if (seen.has(dedupKey)) return;
+                seen.add(dedupKey);
+
+                parsed.push({
+                    id: idx + 1,
+                    name: cleanName,
+                    size,
+                    price: calcIndividualGamePrice(size),
+                    category: inferCategory(cleanName.toLowerCase()),
+                    note,
+                    image: ''
+                });
+            });
+
+            return parsed;
+        }
+
+        const DEFAULT_GAMES = parseRawGamesList(RAW_EF_ENTRIES);
+
         const AUTO_GRADIENTS = [
             { gradient: "from-emerald-950 via-teal-900 to-slate-950", accent: "text-emerald-400", icon: "fa-gamepad" },
             { gradient: "from-cyan-950 via-blue-900 to-slate-950", accent: "text-cyan-400", icon: "fa-headset" },
@@ -751,13 +1174,26 @@
             { gradient: "from-amber-950 via-orange-900 to-slate-950", accent: "text-amber-400", icon: "fa-bolt" }
         ];
 
-        // حالة التطبيق (Application State)
+        const CATEGORY_ORDER = [
+            'الكل',
+            'عالم مفتوح',
+            'أكشن ومغامرات',
+            'ألعاب سولز',
+            'شوتر وحروب',
+            'رعب وبقاء',
+            'كرة قدم ورياضة',
+            'سيارات وسباقات',
+            'قتال ومصارعة',
+            'استراتيجية وبناء',
+            'عائلي ومنصات'
+        ];
+
         let state = {
             games: [],
             storeDrives: [],
             selectedIds: new Set(),
-            driveMode: 'own', // 'own' (هارد الزبون) | 'buy' (شراء هارد من المتجر)
-            ownCapacity: 500, // مساحة هارد الزبون بالجيجابايت
+            driveMode: 'own',
+            ownCapacity: 500,
             selectedStoreDriveId: null,
             currentCategory: 'الكل',
             currentSizeFilter: 'all',
@@ -765,7 +1201,6 @@
             storeName: 'جيم ستيشن ستور'
         };
 
-        // تهيئة التطبيق عند التحميل
         document.addEventListener('DOMContentLoaded', () => {
             loadSavedState();
             renderStoreDrivesDropdown();
@@ -776,17 +1211,14 @@
             updateCartUI();
         });
 
-        /**
-         * تحميل البيانات المحفوظة من LocalStorage
-         */
         function loadSavedState() {
             try {
-                const savedGames = localStorage.getItem('gs_games_catalog_v2');
-                const savedDrives = localStorage.getItem('gs_store_drives_v2');
-                const savedSelected = localStorage.getItem('gs_selected_ids_v2');
-                const savedMode = localStorage.getItem('gs_drive_mode_v2');
-                const savedOwnCap = localStorage.getItem('gs_own_capacity_v2');
-                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v2');
+                const savedGames = localStorage.getItem('gs_games_catalog_v6');
+                const savedDrives = localStorage.getItem('gs_store_drives_v6');
+                const savedSelected = localStorage.getItem('gs_selected_ids_v6');
+                const savedMode = localStorage.getItem('gs_drive_mode_v6');
+                const savedOwnCap = localStorage.getItem('gs_own_capacity_v6');
+                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v6');
                 const savedWa = localStorage.getItem('gs_whatsapp_number');
                 const savedStoreName = localStorage.getItem('gs_store_name');
 
@@ -824,13 +1256,13 @@
 
         function saveState() {
             try {
-                localStorage.setItem('gs_games_catalog_v2', JSON.stringify(state.games));
-                localStorage.setItem('gs_store_drives_v2', JSON.stringify(state.storeDrives));
-                localStorage.setItem('gs_selected_ids_v2', JSON.stringify([...state.selectedIds]));
-                localStorage.setItem('gs_drive_mode_v2', state.driveMode);
-                localStorage.setItem('gs_own_capacity_v2', state.ownCapacity.toString());
+                localStorage.setItem('gs_games_catalog_v6', JSON.stringify(state.games));
+                localStorage.setItem('gs_store_drives_v6', JSON.stringify(state.storeDrives));
+                localStorage.setItem('gs_selected_ids_v6', JSON.stringify([...state.selectedIds]));
+                localStorage.setItem('gs_drive_mode_v6', state.driveMode);
+                localStorage.setItem('gs_own_capacity_v6', state.ownCapacity.toString());
                 if (state.selectedStoreDriveId) {
-                    localStorage.setItem('gs_selected_store_drive_v2', state.selectedStoreDriveId);
+                    localStorage.setItem('gs_selected_store_drive_v6', state.selectedStoreDriveId);
                 }
                 localStorage.setItem('gs_whatsapp_number', state.whatsappNumber);
                 localStorage.setItem('gs_store_name', state.storeName);
@@ -846,9 +1278,6 @@
             }
         }
 
-        /**
-         * عرض إشعار للمستخدم (Toast)
-         */
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -881,12 +1310,9 @@
             setTimeout(() => {
                 toast.classList.add('-translate-y-2', 'opacity-0');
                 setTimeout(() => toast.remove(), 300);
-            }, 3200);
+            }, 3000);
         }
 
-        /**
-         * الحصول على بيانات الهارد النشط حالياً (سواء هارد الزبون أو هارد مشترى من المتجر)
-         */
         function getActiveDriveInfo() {
             if (state.driveMode === 'buy' && state.storeDrives.length > 0) {
                 const drive = state.storeDrives.find(d => d.id === state.selectedStoreDriveId) || state.storeDrives[0];
@@ -909,9 +1335,6 @@
             };
         }
 
-        /**
-         * التبديل بين وضع (عندي هاردي الخاص) ووضع (شراء هارد من المتجر)
-         */
         function switchDriveMode(mode) {
             if (mode === 'buy' && state.storeDrives.length === 0) {
                 showToast('لا توجد هاردات معروضة للبيع حالياً في المتجر', 'warning');
@@ -925,13 +1348,6 @@
                 filterAndRenderGames();
             }
             saveState();
-
-            const driveInfo = getActiveDriveInfo();
-            if (mode === 'buy') {
-                showToast(`تم اختيار: ${driveInfo.name} (المساحة الصافية ${driveInfo.capacityGB} GB)`, 'info');
-            } else {
-                showToast(`تم التحويل إلى وضع تعبئة هاردك الشخصي (${driveInfo.capacityGB} GB)`, 'info');
-            }
         }
 
         function applyDriveModeUI() {
@@ -981,42 +1397,49 @@
             saveState();
         }
 
-        /**
-         * حساب الإحصائيات الحالية (المساحة المستخدمة، المتبقية، سعر الألعاب، سعر الهارد، والإجمالي)
-         */
         function getTotals() {
             let usedGB = 0;
-            let gamesPrice = 0;
+            let individualSum = 0;
             const selectedGamesList = [];
 
             state.games.forEach(game => {
                 if (state.selectedIds.has(game.id)) {
-                    usedGB += Number(game.size);
-                    gamesPrice += Number(game.price);
-                    selectedGamesList.push(game);
+                    const sz = Number(game.size) || 0;
+                    const pr = Number(game.price) || calcIndividualGamePrice(sz);
+                    usedGB += sz;
+                    individualSum += pr;
+                    selectedGamesList.push({ ...game, price: pr });
                 }
             });
 
+            const count = selectedGamesList.length;
             const driveInfo = getActiveDriveInfo();
             usedGB = Math.round(usedGB * 10) / 10;
             const remainingGB = Math.round((driveInfo.capacityGB - usedGB) * 10) / 10;
-            const grandTotal = gamesPrice + driveInfo.drivePrice;
+
+            const { rawGamesPrice, billedGamesPrice, meetsMinimum, tierLabel } = calculateGamesOrderPricing(usedGB, individualSum, count);
+            const displayedGamesTotal = count === 0 ? 0 : (meetsMinimum ? billedGamesPrice : rawGamesPrice);
+            const grandTotal = displayedGamesTotal + driveInfo.drivePrice;
+            const canSubmitOrder = count === 0 ? driveInfo.isPurchased : meetsMinimum;
 
             return {
                 usedGB,
                 remainingGB,
-                gamesPrice,
+                individualSum,
+                rawGamesPrice,
+                billedGamesPrice,
+                displayedGamesTotal,
+                meetsMinimum,
+                canSubmitOrder,
+                tierLabel,
                 drivePrice: driveInfo.drivePrice,
                 grandTotal,
                 driveInfo,
-                count: selectedGamesList.length,
+                count,
                 selectedGamesList
             };
         }
 
-        /**
-         * تحديث مساحة هارد الزبون من الأزرار الجاهزة أو الحقل المخصص
-         */
         function setCapacity(gb) {
             state.ownCapacity = gb;
             document.getElementById('custom-capacity-input').value = gb;
@@ -1041,15 +1464,11 @@
             }
         }
 
-        /**
-         * تحديث واجهة شريط الهارد والأرقام المباشرة
-         */
         function updateCapacityUI() {
-            const { usedGB, remainingGB, gamesPrice, drivePrice, grandTotal, driveInfo, count } = getTotals();
+            const { usedGB, remainingGB, rawGamesPrice, meetsMinimum, tierLabel, drivePrice, grandTotal, driveInfo, count } = getTotals();
             const cap = driveInfo.capacityGB;
             const percentage = cap > 0 ? Math.min(100, Math.round((usedGB / cap) * 100)) : 100;
 
-            // تحديث أزرار الاختيار السريع لهارد الزبون
             document.querySelectorAll('.cap-btn').forEach(btn => {
                 const btnCap = Number(btn.dataset.cap);
                 if (btnCap === state.ownCapacity) {
@@ -1059,13 +1478,11 @@
                 }
             });
 
-            // تحديث شارة المساحة الصافية في وضع شراء الهارد
             const driveBadge = document.getElementById('selected-drive-badge');
             if (driveBadge && driveInfo.isPurchased) {
                 driveBadge.textContent = `الصافي: ${cap} GB • ${driveInfo.condition || 'جاهز للتعبئة'}`;
             }
 
-            // تحديث النصوص
             document.getElementById('stat-used-gb').textContent = `${usedGB} GB`;
             document.getElementById('stat-total-gb').textContent = `${cap} GB`;
             
@@ -1078,7 +1495,6 @@
                 remEl.className = 'font-extrabold text-emerald-400';
             }
 
-            // إظهار أو إخفاء تكلفة الهارد في الشريط العلوي
             const driveCostBox = document.getElementById('stat-drive-cost-box');
             if (driveInfo.isPurchased) {
                 driveCostBox.classList.remove('hidden');
@@ -1089,12 +1505,50 @@
                 driveCostBox.classList.remove('flex');
             }
 
-            document.getElementById('stat-games-price').textContent = gamesPrice;
-            document.getElementById('stat-total-price').textContent = grandTotal;
+            const gamesBox = document.getElementById('stat-games-box');
+            const tierBadge = document.getElementById('stat-tier-badge');
+            const gamesPriceEl = document.getElementById('stat-games-price');
+            const totalBox = document.getElementById('stat-total-box');
+            const totalPriceEl = document.getElementById('stat-total-price');
+
+            if (count === 0) {
+                gamesBox.className = 'flex items-center gap-1 bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg transition';
+                tierBadge.className = 'text-slate-400 font-bold';
+                tierBadge.textContent = 'حد أدنى 100 ج.م:';
+                gamesPriceEl.className = 'font-extrabold text-slate-300';
+                gamesPriceEl.textContent = '0 / 100';
+
+                if (driveInfo.isPurchased) {
+                    totalBox.className = 'flex items-center gap-1.5 bg-gradient-to-l from-cyan-950 to-slate-950 px-3 py-1 rounded-xl border border-cyan-500/30 transition';
+                    totalPriceEl.className = 'font-black text-sm sm:text-base text-cyan-400';
+                } else {
+                    totalBox.className = 'flex items-center gap-1.5 bg-slate-950 px-3 py-1 rounded-xl border border-slate-800 transition';
+                    totalPriceEl.className = 'font-black text-sm sm:text-base text-slate-300';
+                }
+            } else if (!meetsMinimum) {
+                gamesBox.className = 'flex items-center gap-1 bg-rose-950/70 border border-rose-500/60 px-2.5 py-1 rounded-lg transition';
+                tierBadge.className = 'text-rose-300 font-bold';
+                tierBadge.textContent = 'حد أدنى 100 ج.م:';
+                gamesPriceEl.className = 'font-black text-rose-400';
+                gamesPriceEl.textContent = `${rawGamesPrice} / 100`;
+
+                totalBox.className = 'flex items-center gap-1.5 bg-rose-950/70 px-3 py-1 rounded-xl border border-rose-500/60 transition';
+                totalPriceEl.className = 'font-black text-sm sm:text-base text-rose-400';
+            } else {
+                gamesBox.className = 'flex items-center gap-1 bg-emerald-950/60 border border-emerald-500/50 px-2.5 py-1 rounded-lg transition';
+                tierBadge.className = 'text-emerald-300 font-bold';
+                tierBadge.textContent = `${tierLabel}:`;
+                gamesPriceEl.className = 'font-black text-emerald-400';
+                gamesPriceEl.textContent = `${grandTotal - drivePrice} / 100`;
+
+                totalBox.className = 'flex items-center gap-1.5 bg-gradient-to-l from-emerald-950 to-slate-950 px-3 py-1 rounded-xl border border-emerald-500/50 transition';
+                totalPriceEl.className = 'font-black text-sm sm:text-base text-emerald-400';
+            }
+
+            totalPriceEl.textContent = grandTotal;
             document.getElementById('header-badge-count').textContent = count + (driveInfo.isPurchased ? 1 : 0);
             document.getElementById('count-selected-tab').textContent = count;
 
-            // تحديث شريط التقدم (أخضر -> أصفر -> أحمر)
             const bar = document.getElementById('capacity-progress-bar');
             bar.style.width = `${percentage}%`;
             if (usedGB > cap || percentage >= 92) {
@@ -1106,9 +1560,6 @@
             }
         }
 
-        /**
-         * إضافة أو إزالة لعبة من الهارد مع التحقق الذكي من المساحة
-         */
         function toggleGameSelection(gameId) {
             const game = state.games.find(g => g.id === gameId);
             if (!game) return;
@@ -1132,23 +1583,23 @@
             filterAndRenderGames();
         }
 
-        /**
-         * توليد أزرار التصنيفات (عالم مفتوح، أكشن، رعب، إلخ) تلقائياً من الألعاب المتوفرة
-         */
         function renderCategoryPills() {
             const container = document.getElementById('category-pills-container');
             if (!container) return;
 
-            // جمع التصنيفات الفريدة وحساب عدد الألعاب في كل تصنيف
             const counts = { 'الكل': state.games.length };
             state.games.forEach(g => {
-                const cat = (g.category || g.genre || 'عام').trim();
+                const cat = (g.category || 'أكشن ومغامرات').trim();
                 counts[cat] = (counts[cat] || 0) + 1;
             });
 
-            const categories = Object.keys(counts);
+            const existingCats = Object.keys(counts);
+            const orderedCats = [
+                ...CATEGORY_ORDER.filter(c => existingCats.includes(c)),
+                ...existingCats.filter(c => !CATEGORY_ORDER.includes(c))
+            ];
 
-            container.innerHTML = categories.map(cat => {
+            container.innerHTML = orderedCats.map(cat => {
                 const isActive = state.currentCategory === cat;
                 return `
                     <button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" 
@@ -1170,9 +1621,6 @@
             filterAndRenderGames();
         }
 
-        /**
-         * الفلترة والترتيب وعرض شبكة الألعاب
-         */
         function setSizeFilter(filterName) {
             state.currentSizeFilter = filterName;
             document.querySelectorAll('.size-filter-btn').forEach(btn => {
@@ -1200,6 +1648,7 @@
 
         function filterAndRenderGames() {
             const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            const normalizedSearch = searchQuery.replace(/[\s\-_\.]+/g, '');
             const sortBy = document.getElementById('sort-select').value;
             const clearBtn = document.getElementById('clear-search-btn');
             
@@ -1212,16 +1661,15 @@
             document.getElementById('count-all').textContent = state.games.length;
             const { remainingGB } = getTotals();
 
-            // 1. الفلترة بالتصنيف + البحث + المساحة
             let filtered = state.games.filter(game => {
-                const gameCat = (game.category || game.genre || 'عام').trim();
-                
-                if (state.currentCategory !== 'الكل' && gameCat !== state.currentCategory) {
-                    return false;
-                }
+                const gameCat = (game.category || 'أكشن ومغامرات').trim();
+                if (state.currentCategory !== 'الكل' && gameCat !== state.currentCategory) return false;
 
+                const normalizedName = game.name.toLowerCase().replace(/[\s\-_\.]+/g, '');
                 const matchesSearch = game.name.toLowerCase().includes(searchQuery) || 
-                                      gameCat.toLowerCase().includes(searchQuery);
+                                      normalizedName.includes(normalizedSearch) ||
+                                      gameCat.toLowerCase().includes(searchQuery) ||
+                                      (game.note && game.note.toLowerCase().includes(searchQuery));
                 if (!matchesSearch) return false;
 
                 if (state.currentSizeFilter === 'small') return game.size < 30;
@@ -1232,24 +1680,15 @@
                 return true;
             });
 
-            // 2. الترتيب
-            if (sortBy === 'size-asc') {
-                filtered.sort((a, b) => a.size - b.size);
-            } else if (sortBy === 'size-desc') {
-                filtered.sort((a, b) => b.size - a.size);
-            } else if (sortBy === 'price-asc') {
-                filtered.sort((a, b) => a.price - b.price);
-            } else if (sortBy === 'name-asc') {
-                filtered.sort((a, b) => a.name.localeCompare(b.name));
-            }
+            if (sortBy === 'size-asc') filtered.sort((a, b) => a.size - b.size);
+            else if (sortBy === 'size-desc') filtered.sort((a, b) => b.size - a.size);
+            else if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (sortBy === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name));
 
             document.getElementById('visible-games-count').textContent = filtered.length;
             renderGamesGrid(filtered, remainingGB);
         }
 
-        /**
-         * بناء بطاقات الألعاب في الشبكة
-         */
         function renderGamesGrid(gamesList, remainingGB) {
             const grid = document.getElementById('games-grid');
             const emptyState = document.getElementById('empty-state');
@@ -1266,40 +1705,28 @@
                 const isSelected = state.selectedIds.has(game.id);
                 const cantFit = !isSelected && game.size > remainingGB;
                 const theme = AUTO_GRADIENTS[idx % AUTO_GRADIENTS.length];
-                const gradient = game.gradient || theme.gradient;
-                const accent = game.accent || theme.accent;
-                const icon = game.icon || theme.icon;
-                const gameCategory = game.category || game.genre || 'ألعاب كمبيوتر';
-
-                const coverVisual = game.image 
-                    ? `<img src="${game.image}" alt="${game.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                       <div class="hidden w-full h-full bg-gradient-to-br ${gradient} flex-col items-center justify-center p-4 text-center relative overflow-hidden">
-                           <i class="fa-solid ${icon} text-5xl ${accent} opacity-80 mb-2"></i>
-                       </div>`
-                    : `<div class="w-full h-full bg-gradient-to-br ${gradient} flex flex-col items-center justify-center p-4 text-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-                           <div class="absolute -right-6 -bottom-6 text-8xl opacity-10 text-white pointer-events-none">
-                               <i class="fa-solid ${icon}"></i>
-                           </div>
-                           <i class="fa-solid ${icon} text-4xl ${accent} drop-shadow-lg mb-2"></i>
-                           <span class="text-[11px] font-bold tracking-wider uppercase text-white/70 px-2 line-clamp-1">${gameCategory}</span>
-                       </div>`;
+                const gameCategory = game.category || 'أكشن ومغامرات';
+                const gamePrice = calcIndividualGamePrice(game.size);
 
                 return `
                 <article class="group game-card-hover bg-slate-900 rounded-2xl border ${isSelected ? 'border-emerald-500 ring-1 ring-emerald-500/40' : 'border-slate-800'} overflow-hidden flex flex-col justify-between">
                     <div>
-                        <!-- صورة / غلاف اللعبة -->
-                        <div class="relative h-40 w-full overflow-hidden bg-slate-950">
-                            ${coverVisual}
+                        <div class="relative h-32 w-full overflow-hidden bg-slate-950">
+                            <div class="w-full h-full bg-gradient-to-br ${theme.gradient} flex flex-col items-center justify-center p-4 text-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute -right-6 -bottom-6 text-8xl opacity-10 text-white pointer-events-none">
+                                    <i class="fa-solid ${theme.icon}"></i>
+                                </div>
+                                <i class="fa-solid ${theme.icon} text-3xl ${theme.accent} drop-shadow-lg mb-1.5"></i>
+                                <span class="text-[11px] font-bold text-white/75 px-2 line-clamp-1">${gameCategory}</span>
+                            </div>
                             
-                            <!-- شارة المساحة -->
                             <div class="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-slate-700/80 px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-xs font-extrabold text-white shadow-lg">
                                 <i class="fa-solid fa-hard-drive text-cyan-400 text-[11px]"></i>
                                 <span dir="ltr">${game.size} GB</span>
                             </div>
 
-                            <!-- شارة السعر -->
                             <div class="absolute top-3 left-3 bg-emerald-500 text-slate-950 px-2.5 py-1 rounded-xl text-xs font-black shadow-lg">
-                                ${game.price} ج.م
+                                ${gamePrice} ج.م
                             </div>
 
                             ${isSelected ? `
@@ -1310,19 +1737,20 @@
                             </div>` : ''}
                         </div>
 
-                        <!-- تفاصيل اللعبة والتصنيف -->
                         <div class="p-4 pb-2">
-                            <div class="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-400 bg-cyan-950/50 border border-cyan-800/40 px-2 py-0.5 rounded-md mb-1.5">
-                                <i class="fa-solid fa-tag text-[9px]"></i>
-                                <span>${gameCategory}</span>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-400 bg-cyan-950/50 border border-cyan-800/40 px-2 py-0.5 rounded-md">
+                                    <i class="fa-solid fa-tag text-[9px]"></i>
+                                    <span>${gameCategory}</span>
+                                </span>
+                                ${game.note ? `<span class="text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-700/40 px-2 py-0.5 rounded-md">${game.note}</span>` : ''}
                             </div>
-                            <h3 class="font-extrabold text-base text-white leading-snug line-clamp-2 min-h-[2.75rem]" title="${game.name}">
+                            <h3 class="font-extrabold text-sm sm:text-base text-white leading-snug line-clamp-2 min-h-[2.75rem]" title="${game.name}">
                                 ${game.name}
                             </h3>
                         </div>
                     </div>
 
-                    <!-- زر الإضافة / الإزالة -->
                     <div class="p-4 pt-2">
                         <button onclick="toggleGameSelection(${game.id})" 
                             class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition ${
@@ -1345,26 +1773,41 @@
             }).join('');
         }
 
-        /**
-         * تحديث واجهة السلة الجانبية والشريط العائم السفلي
-         */
         function updateCartUI() {
-            const { usedGB, remainingGB, gamesPrice, drivePrice, grandTotal, driveInfo, count, selectedGamesList } = getTotals();
+            const { usedGB, remainingGB, rawGamesPrice, billedGamesPrice, meetsMinimum, canSubmitOrder, tierLabel, drivePrice, grandTotal, driveInfo, count, selectedGamesList } = getTotals();
             const cap = driveInfo.capacityGB;
             const percentage = cap > 0 ? Math.min(100, Math.round((usedGB / cap) * 100)) : 100;
 
-            // إظهار الشريط العائم إذا كان هناك ألعاب مختارة أو هارد مشترى
             const floatBar = document.getElementById('floating-checkout-bar');
             if (count > 0 || driveInfo.isPurchased) {
                 floatBar.classList.remove('translate-y-full');
             } else {
                 floatBar.classList.add('translate-y-full');
             }
+
+            const floatBadge = document.getElementById('float-badge');
+            const floatTier = document.getElementById('float-tier');
+            const floatPrice = document.getElementById('float-price');
+            const floatWaBtn = document.getElementById('float-wa-btn');
+
             document.getElementById('float-count').textContent = count;
             document.getElementById('float-size').textContent = `${usedGB} / ${cap} GB`;
-            document.getElementById('float-price').textContent = grandTotal;
+            floatPrice.textContent = grandTotal;
 
-            // تحديث بطاقة الهارد داخل القائمة الجانبية
+            if (count > 0 && !meetsMinimum) {
+                floatBadge.className = 'w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-400 flex items-center justify-center font-black transition';
+                floatTier.className = 'text-rose-400 font-bold';
+                floatTier.textContent = `ألعاب ${rawGamesPrice} / 100 ج.م`;
+                floatPrice.className = 'text-rose-400';
+                floatWaBtn.className = 'px-4 py-2.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition';
+            } else {
+                floatBadge.className = 'w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-black transition';
+                floatTier.className = 'text-emerald-400 font-bold';
+                floatTier.textContent = count > 0 ? `${billedGamesPrice} / 100 ج.م` : 'هارد فقط';
+                floatPrice.className = 'text-emerald-400';
+                floatWaBtn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition';
+            }
+
             document.getElementById('drawer-drive-label').textContent = driveInfo.isPurchased 
                 ? `شراء: ${driveInfo.name}` 
                 : `هاردك الشخصي (${cap} GB)`;
@@ -1378,14 +1821,52 @@
                 driveCostBadge.className = 'font-bold text-slate-400';
             }
 
-            // بيانات المساحة والأسعار داخل القائمة الجانبية
             document.getElementById('drawer-used').textContent = `${usedGB} GB`;
             document.getElementById('drawer-cap').textContent = `${cap} GB`;
             document.getElementById('drawer-rem').textContent = remainingGB >= 0 ? `متبقي ${remainingGB} GB` : `زيادة ${Math.abs(remainingGB)} GB`;
             document.getElementById('drawer-progress').style.width = `${percentage}%`;
             
             document.getElementById('drawer-count').textContent = count;
-            document.getElementById('drawer-games-subtotal').textContent = `${gamesPrice} ج.م`;
+
+            const drawerGamesSub = document.getElementById('drawer-games-subtotal');
+            const drawerTierName = document.getElementById('drawer-tier-name');
+            const drawerTotalPrice = document.getElementById('drawer-total-price');
+            const drawerMinWarning = document.getElementById('drawer-min-warning');
+            const drawerMinWarningText = document.getElementById('drawer-min-warning-text');
+            const drawerWaBtn = document.getElementById('drawer-wa-btn');
+
+            if (count === 0) {
+                drawerGamesSub.textContent = '0 / 100 ج.م';
+                drawerGamesSub.className = 'font-bold text-slate-300';
+                drawerTierName.textContent = 'حد أدنى 100 ج.م';
+                drawerTierName.className = 'font-bold text-slate-300';
+                drawerTotalPrice.className = driveInfo.isPurchased ? 'text-xl font-black text-cyan-400' : 'text-xl font-black text-slate-300';
+                drawerMinWarning.classList.add('hidden');
+                drawerMinWarning.classList.remove('flex');
+                drawerWaBtn.className = canSubmitOrder
+                    ? 'w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition'
+                    : 'w-full py-3.5 px-4 rounded-xl bg-slate-800 text-slate-400 font-extrabold text-sm flex items-center justify-center gap-2 transition';
+            } else if (!meetsMinimum) {
+                const diff = MIN_ORDER_PRICE - rawGamesPrice;
+                drawerGamesSub.textContent = `${rawGamesPrice} / 100 ج.م`;
+                drawerGamesSub.className = 'font-black text-rose-400';
+                drawerTierName.textContent = 'حد أدنى 100 ج.م';
+                drawerTierName.className = 'font-bold text-rose-400';
+                drawerTotalPrice.className = 'text-xl font-black text-rose-400';
+                drawerMinWarning.classList.remove('hidden');
+                drawerMinWarning.classList.add('flex');
+                drawerMinWarningText.textContent = `أقل من الحد الأدنى (متبقي ${diff} ج.م للوصول لـ 100 ج.م)`;
+                drawerWaBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-rose-600/75 hover:bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition';
+            } else {
+                drawerGamesSub.textContent = `${billedGamesPrice} / 100 ج.م`;
+                drawerGamesSub.className = 'font-black text-emerald-400';
+                drawerTierName.textContent = tierLabel;
+                drawerTierName.className = 'font-bold text-emerald-400';
+                drawerTotalPrice.className = 'text-xl font-black text-emerald-400';
+                drawerMinWarning.classList.add('hidden');
+                drawerMinWarning.classList.remove('flex');
+                drawerWaBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition';
+            }
 
             const driveSubRow = document.getElementById('drawer-drive-subtotal-row');
             if (driveInfo.isPurchased) {
@@ -1397,7 +1878,7 @@
                 driveSubRow.classList.remove('flex');
             }
 
-            document.getElementById('drawer-total-price').textContent = `${grandTotal} ج.م`;
+            drawerTotalPrice.textContent = `${grandTotal} ج.م`;
 
             const container = document.getElementById('cart-items-container');
             if (selectedGamesList.length === 0) {
@@ -1405,7 +1886,7 @@
                     <div class="h-full flex flex-col items-center justify-center text-center py-12 text-slate-500">
                         <i class="fa-solid fa-hard-drive text-4xl mb-3 opacity-40"></i>
                         <p class="font-bold text-sm text-slate-400">لم تقم بإضافة ألعاب بعد!</p>
-                        <p class="text-xs mt-1">اختر الألعاب من القائمة لتعبئة الهارد</p>
+                        <p class="text-xs mt-1">حد أدنى 100 ج.م للألعاب</p>
                     </div>
                 `;
                 return;
@@ -1421,6 +1902,7 @@
                                 <span class="text-cyan-400 font-bold" dir="ltr">${game.size} GB</span>
                                 <span>•</span>
                                 <span class="text-emerald-400 font-bold">${game.price} ج.م</span>
+                                ${game.note ? `<span class="text-amber-300">• ${game.note}</span>` : ''}
                             </div>
                         </div>
                     </div>
@@ -1457,11 +1939,8 @@
             showToast('تم تفريغ قائمة الألعاب المختارة', 'info');
         }
 
-        /**
-         * تنسيق رسالة الطلب وإرسالها عبر واتساب أو نسخها
-         */
         function formatOrderMessage() {
-            const { usedGB, gamesPrice, drivePrice, grandTotal, driveInfo, count, selectedGamesList } = getTotals();
+            const { usedGB, billedGamesPrice, tierLabel, drivePrice, grandTotal, driveInfo, count, selectedGamesList } = getTotals();
             let msg = `🎮 *طلب جديد — ${state.storeName}*\n`;
             msg += `━━━━━━━━━━━━━━━━━━\n`;
             
@@ -1477,24 +1956,38 @@
             msg += `━━━━━━━━━━━━━━━━━━\n`;
             msg += `📦 *الألعاب المختارة (${count} لعبة):*\n`;
             selectedGamesList.forEach((g, idx) => {
-                msg += `${idx + 1}. ${g.name} (${g.size} GB) - ${g.price} ج.م\n`;
+                const noteTxt = g.note ? ` [${g.note}]` : '';
+                msg += `${idx + 1}. ${g.name}${noteTxt} (${g.size} GB) - ${g.price} ج.م\n`;
             });
             msg += `━━━━━━━━━━━━━━━━━━\n`;
             msg += `📊 *إجمالي المساحة:* ${usedGB} GB من ${driveInfo.capacityGB} GB\n`;
+            if (count > 0) {
+                msg += `🏷️ *النظام:* ${tierLabel}\n`;
+                msg += `🕹️ *تكلفة الألعاب:* ${billedGamesPrice} ج.م\n`;
+            }
             if (driveInfo.isPurchased) {
-                msg += `🕹️ *تكلفة الألعاب:* ${gamesPrice} ج.م\n`;
                 msg += `💽 *تكلفة الهارد:* ${drivePrice} ج.م\n`;
             }
-            msg += `💰 *الإجمالي النهائي:* ${grandTotal} ج.م\n`;
+            msg += `💰 *الإجمالي:* ${grandTotal} ج.م\n`;
             return msg;
         }
 
-        function sendWhatsAppOrder() {
-            const { count, driveInfo } = getTotals();
+        function validateBeforeSend() {
+            const { count, rawGamesPrice, meetsMinimum, driveInfo } = getTotals();
             if (count === 0 && !driveInfo.isPurchased) {
-                showToast('اختر لعبة واحدة على الأقل أو هارد للشراء قبل إرسال الطلب!', 'warning');
-                return;
+                showToast('اختر ألعاب لا تقل عن 100 ج.م أو هارد للشراء قبل إرسال الطلب!', 'warning');
+                return false;
             }
+            if (count > 0 && !meetsMinimum) {
+                const diff = MIN_ORDER_PRICE - rawGamesPrice;
+                showToast(`الحد الأدنى للألعاب 100 ج.م (أضف ألعاب بقيمة ${diff} ج.م إضافية على الأقل)`, 'error');
+                return false;
+            }
+            return true;
+        }
+
+        function sendWhatsAppOrder() {
+            if (!validateBeforeSend()) return;
             const text = encodeURIComponent(formatOrderMessage());
             const phone = state.whatsappNumber.replace(/[^0-9]/g, '');
             const url = `https://wa.me/${phone}?text=${text}`;
@@ -1502,11 +1995,7 @@
         }
 
         function copyOrderToClipboard() {
-            const { count, driveInfo } = getTotals();
-            if (count === 0 && !driveInfo.isPurchased) {
-                showToast('لا توجد عناصر مختارة لنسخها!', 'warning');
-                return;
-            }
+            if (!validateBeforeSend()) return;
             const text = formatOrderMessage();
             const textarea = document.createElement('textarea');
             textarea.value = text;
@@ -1514,16 +2003,13 @@
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast('تم نسخ تفاصيل الطلب! يمكنك لصقه في أي محادثة', 'success');
+                showToast('تم نسخ تفاصيل الطلب!', 'success');
             } catch (err) {
                 showToast('تعذر النسخ التلقائي', 'error');
             }
             document.body.removeChild(textarea);
         }
 
-        /**
-         * وظائف لوحة إدارة البيانات (Admin Modal)
-         */
         function openAdminModal() {
             document.getElementById('admin-total-games').textContent = state.games.length;
             renderAdminDrivesList();
@@ -1567,9 +2053,6 @@
             showToast('تم حفظ إعدادات المتجر بنجاح!', 'success');
         }
 
-        /**
-         * إدارة الهاردات المعروضة للبيع في لوحة التحكم
-         */
         function renderAdminDrivesList() {
             const listEl = document.getElementById('admin-drives-list');
             if (!listEl) return;
@@ -1659,13 +2142,10 @@
             showToast('تمت استعادة قائمة الهاردات الافتراضية', 'info');
         }
 
-        /**
-         * استيراد وتصدير الألعاب بالتصنيفات
-         */
         function importGamesData(append = false) {
             const raw = document.getElementById('import-data-textarea').value.trim();
             if (!raw) {
-                showToast('يرجى لصق بيانات الألعاب أولاً (CSV أو JSON)', 'warning');
+                showToast('يرجى لصق بيانات الألعاب أولاً', 'warning');
                 return;
             }
 
@@ -1673,14 +2153,18 @@
             try {
                 if (raw.startsWith('[')) {
                     const json = JSON.parse(raw);
-                    parsedGames = json.map((item, i) => ({
-                        id: Date.now() + i,
-                        name: String(item.name || item.Name || item.title || `Game ${i + 1}`),
-                        size: parseFloat(item.size || item.Size || 10) || 10,
-                        price: parseFloat(item.price || item.Price || 20) || 20,
-                        category: String(item.category || item.Category || item.genre || item.Genre || 'أكشن ومغامرات'),
-                        image: String(item.image || item.Image || '')
-                    }));
+                    parsedGames = json.map((item, i) => {
+                        const sz = parseFloat(item.size || item.Size || 10) || 10;
+                        return {
+                            id: Date.now() + i,
+                            name: String(item.name || item.Name || item.title || `Game ${i + 1}`),
+                            size: sz,
+                            price: calcIndividualGamePrice(sz),
+                            category: String(item.category || item.Category || inferCategory(String(item.name || '').toLowerCase())),
+                            note: String(item.note || item.Note || ''),
+                            image: String(item.image || item.Image || '')
+                        };
+                    });
                 } else {
                     const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
                     lines.forEach((line, i) => {
@@ -1688,20 +2172,22 @@
                         const parts = line.split(delimiter).map(p => p.trim());
                         if (i === 0 && isNaN(parseFloat(parts[1]))) return;
                         if (parts.length >= 2) {
+                            const sz = parseFloat(parts[1]) || 10;
                             parsedGames.push({
                                 id: Date.now() + i,
                                 name: parts[0],
-                                size: parseFloat(parts[1]) || 10,
-                                price: parseFloat(parts[2]) || 25,
-                                category: parts[3] || 'أكشن ومغامرات',
-                                image: parts[4] || ''
+                                size: sz,
+                                price: calcIndividualGamePrice(sz),
+                                category: parts[3] || inferCategory(parts[0].toLowerCase()),
+                                note: parts[4] || '',
+                                image: ''
                             });
                         }
                     });
                 }
 
                 if (parsedGames.length === 0) {
-                    showToast('لم يتم التعرف على أي ألعاب صالحة في النص المدخل', 'error');
+                    showToast('لم يتم التعرف على أي ألعاب صالحة', 'error');
                     return;
                 }
 
@@ -1722,20 +2208,20 @@
                 document.getElementById('import-data-textarea').value = '';
                 showToast(`تم استيراد ${parsedGames.length} لعبة بنجاح!`, 'success');
             } catch (err) {
-                showToast('خطأ في صيغة البيانات المدخلة، تأكد من التنسيق', 'error');
+                showToast('خطأ في صيغة البيانات المدخلة', 'error');
             }
         }
 
         function exportCurrentJSON() {
             const dataStr = JSON.stringify(state.games, null, 2);
             document.getElementById('import-data-textarea').value = dataStr;
-            showToast('تم عرض بيانات الألعاب الحالية بصيغة JSON في المربع', 'info');
+            showToast('تم عرض بيانات الألعاب الحالية بصيغة JSON', 'info');
         }
 
         function downloadSampleCSV() {
-            const sample = "Name,Size,Price,Category,Image\nAssassin's Creed Valhalla,145,50,عالم مفتوح,\nOutlast Trials,40,35,رعب وبقاء,\nNeed for Speed Heat,32,30,رياضة وسباقات,\nMortal Kombat 1,110,45,قتال ومصارعة,";
+            const sample = "Name,Size,Price,Category,Note\nGTA VI,208,,عالم مفتوح,\nBattlefield 1,81.7,,شوتر وحروب,Online files EA";
             document.getElementById('import-data-textarea').value = sample;
-            showToast('تم وضع نموذج CSV بالتصنيفات للتجربة', 'info');
+            showToast('تم وضع نموذج CSV للتجربة', 'info');
         }
 
         function resetToDefaultGames() {
@@ -1748,7 +2234,7 @@
             updateCartUI();
             filterAndRenderGames();
             document.getElementById('admin-total-games').textContent = state.games.length;
-            showToast('تمت استعادة القائمة الافتراضية بنجاح', 'info');
+            showToast('تمت استعادة القائمة الكاملة بنجاح', 'info');
         }
     </script>
 </body>
