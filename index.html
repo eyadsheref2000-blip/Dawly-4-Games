@@ -3,22 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دولي ستور - أرشيف ألعاب الكمبيوتر</title>
+  <title>دولي ستور ر</title>
   <style>
     :root {
-      --bg-main: #090d16;
-      --bg-card: #111827;
-      --bg-card-hover: #172033;
-      --bg-selected: #0f241e;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-selected: #10b981;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.16);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.35);
+      --bg-body: #050811;
+      --bg-panel: #0b111e;
+      --bg-panel-2: #0f172a;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-bright: rgba(56, 189, 248, 0.45);
+      --green: #10b981;
+      --green-dark: #059669;
+      --green-glow: rgba(16, 185, 129, 0.35);
+      --cyan: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
     }
 
     * {
@@ -29,657 +27,1146 @@
 
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: radial-gradient(circle at top, #131c31 0%, var(--bg-main) 55%);
-      color: var(--text-primary);
+      background: radial-gradient(circle at 85% 0%, #0d2236 0%, var(--bg-body) 48%);
+      color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      padding-bottom: 84px;
     }
 
-    .hero-header {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 28px 20px 14px;
-      text-align: center;
+    /* Top floating pill */
+    .top-pill-wrap {
+      max-width: 1440px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: flex-start;
     }
 
-    .brand-title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #ffffff 10%, #38bdf8 65%, #34d399 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
-    }
-
-    .rate-subtitle {
+    .hard-list-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #bae6fd;
-      padding: 6px 16px;
+      background: #091c18;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .sticky-hud-wrapper {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(9, 13, 22, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 20px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    .hard-list-pill .badge-num {
+      background: #10b981;
+      color: #04130f;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
     }
 
-    .sticky-hud {
-      max-width: 1380px;
-      margin: 0 auto;
+    /* Main Container */
+    .page-wrap {
+      max-width: 1440px;
+      margin: 10px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Top Section: Left Usage/Capacity + Right Brand & HDD Presets */
+    .top-dashboard {
       display: grid;
-      grid-template-columns: 1.35fr 1fr 1fr;
-      gap: 12px;
-      align-items: stretch;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 16px;
+      margin-bottom: 14px;
     }
 
-    .hud-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 10px 14px;
+    .panel {
+      background: rgba(11, 17, 30, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Left Usage Box */
+    .usage-card {
       display: flex;
       flex-direction: column;
       justify-content: center;
+      gap: 12px;
     }
 
-    .search-box {
-      position: relative;
-      justify-content: center;
-    }
-
-    .search-label {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
+    .usage-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
     }
 
-    .search-input-wrap {
-      position: relative;
+    .usage-val {
+      color: var(--cyan);
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 800;
+    }
+
+    .remaining-val {
+      color: #34d399;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 800;
+    }
+
+    .remaining-val.over {
+      color: #f87171;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .progress-fill.over {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+
+    /* Right Brand & HDD Selector Box */
+    .brand-hdd-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title-row {
       display: flex;
       align-items: center;
+      gap: 8px;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .pc-tag {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .rate-pill {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .mode-switch-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      background: #111b2e;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+    }
+
+    .hdd-presets-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .preset-btn {
+      background: #111b2e;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      direction: ltr;
+    }
+
+    .preset-btn:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+
+    .preset-btn.active {
+      background: #064e3b;
+      border-color: #10b981;
+      color: #ecfdf5;
+    }
+
+    .custom-hdd-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #070c16;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+    }
+
+    .custom-hdd-input {
+      width: 72px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      outline: none;
+      text-align: center;
+    }
+
+    /* Sticky Search & Filter Bar */
+    .sticky-controls {
+      position: sticky;
+      top: 8px;
+      z-index: 90;
+      margin-bottom: 14px;
+    }
+
+    .controls-panel {
+      background: rgba(11, 17, 30, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-sort-row {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .sort-select {
+      background: #070c16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-box-wrap {
+      position: relative;
     }
 
     .search-input {
       width: 100%;
-      background: #0b101b;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-primary);
-      padding: 9px 38px 9px 12px;
+      background: #070c16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
     }
 
-    .clear-search-btn {
-      position: absolute;
-      left: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-secondary);
-      border: none;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      display: none;
-    }
-
-    .clear-search-btn.visible {
-      display: inline-block;
-    }
-
-    .clear-search-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-    }
-
-    .stat-line-top {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .stat-line-bottom {
-      font-size: 0.85rem;
-      color: #6ee7b7;
-      font-weight: 600;
-    }
-
-    .hdd-inline-control {
-      display: inline-flex;
+    .filter-row {
+      display: flex;
       align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 1px 7px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .hdd-input {
-      width: 66px;
-      background: transparent;
-      border: none;
-      border-bottom: 1px dashed var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-align: center;
-      outline: none;
-    }
-
-    .price-box .stat-line-top {
-      font-size: 1.05rem;
-      color: #fbbf24;
-    }
-
-    .price-box .stat-line-bottom {
-      color: var(--text-secondary);
+      gap: 8px;
+      flex-wrap: wrap;
       font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      background: #111b2e;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: #064e3b;
+      border-color: #10b981;
+      color: #ecfdf5;
+    }
+
+    /* Info Strip above Grid */
+    .grid-meta-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding: 0 4px;
     }
 
-    .reset-btn {
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      border-radius: 7px;
-      padding: 2px 9px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
+    .hint-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .reset-btn:hover {
-      background: rgba(239, 68, 68, 0.26);
+    .hint-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
     }
 
-    .catalog-container {
-      max-width: 1380px;
-      margin: 22px auto 60px;
-      padding: 0 20px;
-    }
-
+    /* Circular Icon Grid matching screenshot */
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 28px 20px;
     }
 
-    .game-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px 14px 14px;
+    .game-item {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .game-card:hover {
-      transform: translateY(-4px);
-      background: var(--bg-card-hover);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .game-card.selected {
-      background: var(--bg-selected);
-      border-color: var(--border-selected);
-      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.18);
-    }
-
-    .icon-frame {
-      width: 92px;
-      height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      position: relative;
-    }
-
-    .game-icon {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      border-radius: 14px;
+      cursor: pointer;
       user-select: none;
-      -webkit-user-drag: none;
+      transition: transform 0.18s ease;
     }
 
-    .icon-fallback {
-      width: 80px;
-      height: 80px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .game-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .circle-ring {
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      padding: 5px;
+      background: rgba(148, 163, 184, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--accent);
+      position: relative;
+      margin-bottom: 10px;
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
-    .game-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-      word-break: break-word;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+    .game-item:hover .circle-ring {
+      background: rgba(56, 189, 248, 0.55);
+    }
+
+    .game-item.selected .circle-ring {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      box-shadow: 0 0 24px var(--green-glow);
+    }
+
+    .circle-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #090e1a;
       overflow: hidden;
-      min-height: 2.85rem;
-    }
-
-    .game-meta {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+    }
+
+    .game-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .icon-fallback-text {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .circle-size-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(4, 8, 16, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    .selected-check {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #04130f;
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-item.selected .selected-check {
+      display: flex;
+    }
+
+    .game-name-below {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      max-width: 195px;
+      line-height: 1.35;
+    }
+
+    .game-price-size-below {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      direction: ltr;
+    }
+
+    .game-price-size-below .price-span {
+      color: #34d399;
+      font-weight: 800;
+    }
+
+    /* Bottom Sticky Bar matching screenshot */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      background: rgba(7, 11, 20, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 24px;
+    }
+
+    .bottom-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    .game-size {
-      color: #cbd5e1;
-      font-weight: 600;
+    .bottom-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .dot-sep {
-      opacity: 0.45;
+    .btn-send {
+      background: var(--green);
+      color: #03150e;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .game-price {
-      color: #fbbf24;
-      font-weight: 700;
+    .btn-send:hover {
+      background: #34d399;
     }
 
-    .action-btn {
-      margin-top: auto;
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(56, 189, 248, 0.12);
-      color: #e0f2fe;
-      font-size: 0.88rem;
+    .btn-review {
+      background: #131d31;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
-    .action-btn:hover {
-      background: rgba(56, 189, 248, 0.24);
-      border-color: var(--accent);
+    .btn-review:hover {
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
-    .game-card.selected .action-btn {
-      background: var(--success-soft);
-      border-color: var(--success);
-      color: #6ee7b7;
+    .bottom-stats {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
-    .game-card.selected .action-btn:hover {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: #f87171;
-      color: #fecaca;
+    .b-stat {
+      text-align: right;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-secondary);
-      font-size: 1.05rem;
+    .b-stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .b-stat-val {
+      font-size: 0.95rem;
+      font-weight: 900;
+      direction: ltr;
+    }
+
+    .b-stat-val.green {
+      color: #34d399;
+    }
+
+    .b-stat-val.cyan {
+      color: var(--cyan);
+    }
+
+    .b-stat-val.gold {
+      color: #fbbf24;
+    }
+
+    /* Modal for reviewing selected games */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.78);
+      z-index: 200;
       display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
     }
 
-    @media (max-width: 960px) {
-      .sticky-hud {
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .close-modal {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 4px;
+    }
+
+    .modal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #131f36;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      gap: 10px;
+    }
+
+    .remove-item-btn {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 16px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    @media (max-width: 1150px) {
+      .games-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-dashboard {
         grid-template-columns: 1fr;
       }
+      .search-sort-row {
+        grid-template-columns: 1fr;
+      }
+      .games-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 600px) {
       .games-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
       }
-      .game-card {
-        padding: 12px 10px 10px;
-      }
-      .icon-frame {
-        width: 74px;
-        height: 74px;
-      }
-      .game-icon {
-        width: 68px;
-        height: 68px;
+      .circle-ring {
+        width: 128px;
+        height: 128px;
       }
     }
   </style>
 </head>
 <body>
-  <header class="hero-header">
-    <h1 class="brand-title">دولي ستور</h1>
-    <div class="rate-subtitle">سعر الجيجا يساوي 40 قرش</div>
-  </header>
+  <div class="top-pill-wrap">
+    <button type="button" class="hard-list-pill" id="openListTopBtn">
+      <span>قائمة الهارد</span>
+      <span class="badge-num" id="topPillCount">0</span>
+    </button>
+  </div>
 
-  <div class="sticky-hud-wrapper">
-    <div class="sticky-hud">
-      <!-- بحث سريع -->
-      <div class="hud-box search-box">
-        <div class="search-label">
-          <span>ابحث عن لعبتك</span>
-          <span id="visibleCountLabel">529 لعبة</span>
+  <div class="page-wrap">
+    <section class="top-dashboard">
+      <!-- Left Usage Box -->
+      <div class="panel usage-card">
+        <div class="usage-row">
+          <span>المساحة المستخدمة:</span>
+          <span class="usage-val" id="topUsedText">0 GB / 931 GB</span>
         </div>
-        <div class="search-input-wrap">
-          <input
-            type="text"
-            id="searchInput"
-            class="search-input"
-            placeholder="اكتب اسم اللعبة هنا..."
-            autocomplete="off"
-          />
-          <button type="button" id="clearSearchBtn" class="clear-search-btn">مسح</button>
+        <div class="progress-track">
+          <div class="progress-fill" id="usageProgressBar"></div>
+        </div>
+        <div class="usage-row">
+          <span>المتبقي:</span>
+          <span class="remaining-val" id="topRemainingText">931 GB</span>
         </div>
       </div>
 
-      <!-- مستطيل المساحة المستخدمة والمتبقية -->
-      <div class="hud-box space-box">
-        <div class="stat-line-top" id="usedSpaceText">
-          المساحة المستخدمة: 0 جيجا من
-          <span class="hdd-inline-control">
-            <input
-              type="number"
-              id="hddCapacityInput"
-              class="hdd-input"
-              value="931"
-              min="1"
-              max="100000"
-              step="1"
-              aria-label="مساحة الهارد بالجيجا"
-            />
-            <span>جيجا</span>
-          </span>
+      <!-- Right Brand & HDD Presets -->
+      <div class="panel brand-hdd-card">
+        <div class="brand-head">
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-name">دولي ستور</span>
+              <span class="pc-tag">PC</span>
+            </div>
+            <div class="brand-sub">احسب مساحة الهارد بدقة واختر ألعابك بدون تجاوز السعة</div>
+          </div>
+          <div class="rate-pill">سعر الجيجا = 40 قرش</div>
         </div>
-        <div class="stat-line-bottom" id="remainingSpaceText">المتبقي: 931 جيجا</div>
+
+        <div class="mode-switch-row">
+          <button type="button" class="mode-btn active" id="modePersonalBtn">هاردك الشخصي</button>
+          <button type="button" class="mode-btn" id="modeStoreBtn">شراء هارد من المتجر</button>
+        </div>
+
+        <div class="hdd-presets-row">
+          <span>سعة الهارد:</span>
+          <button type="button" class="preset-btn" data-gb="250">250 GB</button>
+          <button type="button" class="preset-btn" data-gb="500">500 GB</button>
+          <button type="button" class="preset-btn active" data-gb="931">صافي 931 GB</button>
+          <button type="button" class="preset-btn" data-gb="1024">1 TB</button>
+          <button type="button" class="preset-btn" data-gb="2048">2 TB</button>
+          <div class="custom-hdd-wrap">
+            <span>مساحة مخصصة (GB):</span>
+            <input type="number" id="customHddInput" class="custom-hdd-input" placeholder="مثال 500" min="1" step="any" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Search & Filter Box -->
+    <div class="sticky-controls">
+      <div class="controls-panel">
+        <div class="search-sort-row">
+          <select id="sortSelect" class="sort-select" aria-label="الترتيب">
+            <option value="az">الترتيب: أبجدي (A - Z)</option>
+            <option value="za">الترتيب: أبجدي (Z - A)</option>
+            <option value="size-desc">الحجم: من الأكبر للأصغر</option>
+            <option value="size-asc">الحجم: من الأصغر للأكبر</option>
+          </select>
+
+          <div class="search-box-wrap">
+            <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن اسم اللعبة..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span>فلترة بالحجم:</span>
+          <button type="button" class="filter-chip active" data-filter="all" id="filterAllBtn">الكل (529)</button>
+          <button type="button" class="filter-chip" data-filter="fit">يناسب المساحة المتبقية</button>
+          <button type="button" class="filter-chip" data-filter="under30">أقل من 30 GB</button>
+          <button type="button" class="filter-chip" data-filter="30to80">من 30 إلى 80 GB</button>
+          <button type="button" class="filter-chip" data-filter="over80">أكبر من 80 GB</button>
+          <button type="button" class="filter-chip" data-filter="selected" id="filterSelectedBtn">المختارة فقط (0)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-meta-bar">
+      <span class="hint-dot">اضغط على اللعبة لإضافتها أو إلغائها من الهارد</span>
+      <span id="shownGamesCount">عرض 529 لعبة</span>
+    </div>
+
+    <div class="games-grid" id="gamesGrid"></div>
+  </div>
+
+  <!-- Bottom Sticky Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div class="bottom-actions">
+        <button type="button" class="btn-send" id="copyOrderBtn">نسخ القائمة والإجمالي</button>
+        <button type="button" class="btn-review" id="openModalBtn">مراجعة القائمة</button>
       </div>
 
-      <!-- مستطيل إجمالي المبلغ -->
-      <div class="hud-box price-box">
-        <div class="stat-line-top" id="totalPriceText">إجمالي المبلغ: 0 جنيه مصري</div>
-        <div class="stat-line-bottom">
-          <span id="selectedGamesCountText">الألعاب المضافة: 0</span>
-          <button type="button" id="resetSelectionBtn" class="reset-btn">تفريغ الكل</button>
+      <div class="bottom-stats">
+        <div class="b-stat">
+          <div class="b-stat-label">المتبقي</div>
+          <div class="b-stat-val green" id="bottomRemaining">931 GB</div>
+        </div>
+        <div class="b-stat">
+          <div class="b-stat-label">المساحة</div>
+          <div class="b-stat-val cyan" id="bottomSpace">0 / 931 GB</div>
+        </div>
+        <div class="b-stat">
+          <div class="b-stat-label">إجمالي السعر</div>
+          <div class="b-stat-val gold" id="bottomPrice">0 ج.م</div>
+        </div>
+        <div class="b-stat">
+          <div class="b-stat-label">الألعاب المختارة</div>
+          <div class="b-stat-val" id="bottomCount">0</div>
         </div>
       </div>
     </div>
   </div>
 
-  <main class="catalog-container">
-    <div id="gamesGrid" class="games-grid"></div>
-    <div id="emptyState" class="empty-state">مفيش لعبة مطابقة لبحثك دلوقتي.</div>
-  </main>
+  <!-- Review Modal -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">قائمة الألعاب المختارة للهارد</span>
+        <button type="button" class="close-modal" id="closeModalBtn">✕</button>
+      </div>
+      <div class="modal-list" id="modalList"></div>
+      <div class="modal-footer">
+        <div id="modalSummaryText" style="font-size: 0.85rem; font-weight: 700;"></div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="remove-item-btn" id="clearAllBtn">تفريغ الكل</button>
+          <button type="button" class="btn-send" id="modalCopyBtn">نسخ القائمة</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const GAMES_DATA = [{"name": "007 First Light", "size": 53.4, "icon": "./icons/007 first light_ico by_nc831_by_darknc831_dlzy457-pre.ico"}, {"name": "A Plague Tale - Requiem", "size": 47.2, "icon": "./icons/a plague tale requiem.ico"}, {"name": "A Plague Tale - Resonance Legacy", "size": 76.0, "icon": "./icons/A Plague Tale - Resonance Legacy.ico"}, {"name": "A Plague Tale Innocence", "size": 41.5, "icon": "./icons/a plague tale innonace.ico"}, {"name": "Alan Wake 2", "size": 110.0, "icon": "./icons/alan wake 2.ico"}, {"name": "Alan Wake Remastered", "size": 37.8, "icon": "./icons/alan_wake_icon_v2_by_andonovmarko_da8ftgh.ico"}, {"name": "Alan Wake", "size": 8.75, "icon": "./icons/alan_wake_icon_v2_by_andonovmarko_da8ftgh.ico"}, {"name": "Alone in the Dark", "size": 28.0, "icon": "./icons/alone in the dark.ico"}, {"name": "ARK - Survival Evolved", "size": 48.0, "icon": "./icons/ark_survival_evolved_by_alchemist10_d8w51jo-375w-2x.ico"}, {"name": "Assassin Creed Black Flag Resynced", "size": 66.2, "icon": "./icons/Assassin Creed Black Flag Resynced.ico"}, {"name": "Assassin's Creed", "size": 6.5, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassin's Creed 3 - Remastered", "size": 39.3, "icon": "./icons/assassin_s_creed_3___remastered_icon_by_kiramaru_kun_dd503tz-fullview.ico"}, {"name": "Assassin's Creed IV Black Flag", "size": 14.0, "icon": "./icons/assassin_s_creed_iv_black_flag_game_icon_by_moka07fbi_di3a300-375w-2x.ico"}, {"name": "Assassin's Creed Rogue", "size": 11.6, "icon": "./icons/Assassin's Creed Rogue.ico"}, {"name": "Assassin's Creed Syndicate", "size": 62.1, "icon": "./icons/Assassin's Creed Syndicate .ico"}, {"name": "Assassin's Creed Unity", "size": 42.5, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassins Creed Brotherhood", "size": 5.8, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassins Creed Chronicles", "size": 6.72, "icon": "./icons/assassins creed chronicles.ico"}, {"name": "Assassins Creed Origins", "size": 69.0, "icon": "./icons/assissans creed origins .ico"}, {"name": "Assassins Creed Revelations", "size": 6.3, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassins Creed Valhalla - Ultimate Edition", "size": 144.0, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassin’s Creed Mirage – Master Assassin Edition", "size": 62.4, "icon": "./icons/Assassin’s Creed Mirage Master Assassin Edition.ico"}, {"name": "Assassin’s Creed Odyssey – Ultimate Edition", "size": 90.0, "icon": "./icons/Assassin’s Creed Odyssey Ultimate Edition.ico"}, {"name": "Assassin’s Creed Shadows", "size": 175.0, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assetto Corsa Competizione", "size": 14.1, "icon": "./icons/assetto_corsa_competizione_icon_ico_by_hatemtiger_dfq944a.ico"}, {"name": "Atomic-Heart", "size": 79.9, "icon": "./icons/Atomic Heart.ico"}, {"name": "Batman - Arkham Asylum", "size": 8.0, "icon": "./icons/batman_arkham_asylum_ico_by_nc831_by_darknc831_dkbat5v-pre.ico"}, {"name": "Batman - Arkham City", "size": 17.0, "icon": "./icons/Batman Arkham City.ico"}, {"name": "Batman - Arkham Knight Batman Arkham Knigh 2015", "size": 52.2, "icon": "./icons/batman___arkham_knight_icon_v1_by_andonovmarko_datf6ep-375w-2x.ico"}, {"name": "Batman - TEW - TTS - Shadows", "size": 32.5, "icon": "./icons/Batman - TEW - TTS - Shadows .ico"}, {"name": "Batman - The Telltale Series", "size": 12.5, "icon": "./icons/batman_the_telltale_series_icon_by_andonovmarko_daf685g-375w-2x.ico"}, {"name": "Batman Arkham Origins Complete Edition", "size": 17.4, "icon": "./icons/batman-arkham-origins-image.ico"}, {"name": "Battlefield 1 [EA files online]", "size": 83.0, "icon": "./icons/Battlefield 1.ico"}, {"name": "Battlefield 1", "size": 30.6, "icon": "./icons/Battlefield 1.ico"}, {"name": "Battlefield 6", "size": 50.6, "icon": "./icons/Battlefield 6.ico"}, {"name": "Battlefield Bad Company 2", "size": 6.3, "icon": "./icons/Battlefield Bad Company 2.ico"}, {"name": "Battlefield Hardline", "size": 50.0, "icon": "./icons/battlefield hardline.ico"}, {"name": "Battlefield IIII", "size": 35.0, "icon": "./icons/battlefield_4_2_by_icomaniac97_dj7r5p3-375w-2x.ico"}, {"name": "Battlefield V", "size": 50.0, "icon": "./icons/battlefield_v_dock_icon_by_outlawninja_dccixn0-375w-2x.ico"}, {"name": "Battlefield-3", "size": 16.1, "icon": "./icons/battlefield_3_by_da_gamecovers_dhp6juq-375w-2x.ico"}, {"name": "Black Myth Wukong", "size": 140.0, "icon": "./icons/Black Myth Wukong.ico"}, {"name": "Call of Duty World at War", "size": 8.03, "icon": "./icons/Call of Duty World at War.ico"}, {"name": "Call of Duty - Black Ops 3", "size": 124.0, "icon": "./icons/call_of_duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico"}, {"name": "Call of Duty - Black Ops 6", "size": 50.0, "icon": "./icons/call of duty black ops 6.ico"}, {"name": "Call of Duty - Black Ops Cold War", "size": 158.0, "icon": "./icons/call_of_duty_black_ops_cold_war_icon_by_hatemtiger_dgdps1z-375w-2x.ico"}, {"name": "Call Of Duty - Black Ops II", "size": 22.1, "icon": "./icons/call of duty black ops 2.ico"}, {"name": "Call of Duty - Ghosts", "size": 29.0, "icon": "./icons/call of duty ghosts.ico"}, {"name": "Call of Duty - Infinite Warfare", "size": 61.6, "icon": "./icons/call of duty infinite warfare.ico"}, {"name": "Call of Duty - Modern Warfare 2019", "size": 94.0, "icon": "./icons/Call of Duty - Modern Warfare 2019.ico"}, {"name": "Call OF Duty - Modern Warfare 2", "size": 5.8, "icon": "./icons/call_of_duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico"}, {"name": "Call of Duty - Modern Warfare 2 CR", "size": 65.0, "icon": "./icons/CoD_Modern_Warfare_2_Remastered_256px.ico"}, {"name": "Call of Duty - Modern Warfare 3", "size": 17.1, "icon": "./icons/Call of Duty - Modern Warfare 3.ico"}, {"name": "Call of Duty - Modern Warfare II", "size": 34.5, "icon": "./icons/call of duty modern warfare II.ico"}, {"name": "Call of Duty - Modern Warfare III 2023", "size": 57.0, "icon": "./icons/modern_warfare_3__2023__icon_by_hatemtiger_dgex647-375w-2x.ico"}, {"name": "Call of Duty - Modern Warfare IIII", "size": 75.0, "icon": "./icons/Call of Duty - Modern Warfare IIII.ico"}, {"name": "Call of Duty - MW Remastered", "size": 43.0, "icon": "./icons/call of duty modern warfare remastered.ico"}, {"name": "Call of Duty - Vanguard", "size": 59.0, "icon": "./icons/call_of_duty__vanguard_by_darkdreammare_djtv54s-pre.ico"}, {"name": "Call of Duty - WWII", "size": 70.0, "icon": "./icons/Call of Duty WWI.ico"}, {"name": "Call Of Duty 1 Full Game", "size": 3.0, "icon": "./icons/call_of_duty_1___icon_by_vincendre_d9h5066.ico"}, {"name": "Call of Duty 4 Modern Warfare", "size": 6.45, "icon": "./icons/call_of_duty_4.ico"}, {"name": "Call of Duty Advanced Warfare", "size": 43.5, "icon": "./icons/call of duty advanced warfare.ico"}, {"name": "Cities - Skylines", "size": 17.4, "icon": "./icons/cities__skylines___icon_by_blagoicons_d8m1bdf.ico"}, {"name": "Cities - Skylines II", "size": 82.5, "icon": "./icons/citiesskylines 2_icon_by_eldiablo_by_deviant5762_dgeg9wh-375w-2x.ico"}, {"name": "Crash Bandicoot 4", "size": 23.5, "icon": "./icons/crash bandicort 4.ico"}, {"name": "Crash Bandicoot N. Sane Trilogy", "size": 29.5, "icon": "./icons/crash bandicort sane trilogy.ico"}, {"name": "Crash Team Racing Nitro-Fueled", "size": 15.0, "icon": "./icons/crash team racing.ico"}, {"name": "Cyberpunk 2077", "size": 85.0, "icon": "./icons/cyberpunk_2077_folder_icon256.ico"}, {"name": "Dark Souls III", "size": 18.6, "icon": "./icons/dark souls 3.ico"}, {"name": "Dark Souls Remastered", "size": 6.9, "icon": "./icons/dark souls remasterd.ico"}, {"name": "Dead Island 2", "size": 45.6, "icon": "./icons/dead_island_2_icon_by_hatemtiger_dg2okj4.ico"}, {"name": "Dead Space 1", "size": 9.25, "icon": "./icons/dead_space_2023_v2_icon_ico_by_hatemtiger_dfk92fq.ico"}, {"name": "Dead Space 2", "size": 9.3, "icon": "./icons/Dead space 2.ico"}, {"name": "Dead Space 3", "size": 12.2, "icon": "./icons/Dead Space 3.ico"}, {"name": "Dead Space Remake (2023} [37.7GB}", "size": 37.7, "icon": "./icons/dead_space_remake_ico_by_nc831_by_darknc831_dliwzbm-pre.ico"}, {"name": "DEATH STRANDING 2", "size": 122.0, "icon": "./icons/DEATH STRANDING 2.ico"}, {"name": "Death Stranding", "size": 57.4, "icon": "./icons/death_stranding_icon_ico_by_momen221_ddu8gbu.ico"}, {"name": "DeathLoop", "size": 26.2, "icon": "./icons/deathloop_icon_by_xalexbossx_df3gv5s-375w-2x.ico"}, {"name": "Detroit - Become Human", "size": 60.0, "icon": "./icons/detroit_become_human___icon_by_blagoicons_ddf85v7.ico"}, {"name": "Directive 8020", "size": 35.5, "icon": "./icons/Directive 8020.ico"}, {"name": "Dirt Rally 2015 SETUP", "size": 44.0, "icon": "./icons/Dirt Rally 2015 SETUP.ico"}, {"name": "DOOM", "size": 46.5, "icon": "./icons/doom.ico"}, {"name": "DOOM Eternal", "size": 90.4, "icon": "./icons/doom eternal.ico"}, {"name": "DOOM The Dark Ages", "size": 99.0, "icon": "./icons/doom dark ages.ico"}, {"name": "EA SPORTS FC 25 }", "size": 55.0, "icon": "./icons/ea_fc_25_icon_folder_by_ahmed2052002_by_ahmed2052002_dhsma3e-pre.ico"}, {"name": "EA Sports FC 26", "size": 59.0, "icon": "./icons/ea_fc_26_icon_folder_by_ahmed2052002_dk5v12y-pre.ico"}, {"name": "EA Sports FC 27", "size": 70.8, "icon": "./icons/ea_fc_27_icon_folder_by_ahmed2052002_dmu8oui-pre.ico"}, {"name": "ELDEN RING", "size": 70.0, "icon": "./icons/elden_ring_icon_by_xalexbossx_df0n6gb-fullview.ico"}, {"name": "ELDEN RING NIGHTREIGN", "size": 26.7, "icon": "./icons/ELDEN RING NIGHTREIGN.ico"}, {"name": "Euro Truck Simulator 2", "size": 31.0, "icon": "./icons/euro truck simulator.ico"}, {"name": "Far Cry - New Dawn", "size": 19.4, "icon": "./icons/Cronos The New Dawn.ico"}, {"name": "Far Cry 2", "size": 3.17, "icon": "./icons/Far Cry 2.ico"}, {"name": "Far Cry 3", "size": 7.76, "icon": "./icons/farcry3_icon_by_sidyseven-d51vmd7.ico"}, {"name": "Far Cry 4", "size": 27.0, "icon": "./icons/far_cry_4___icon_by_blagoicons_d9sqgbo.ico"}, {"name": "Far Cry 5 Gold Edition", "size": 72.5, "icon": "./icons/Far Cry 5 Gold Edition.ico"}, {"name": "Far Cry 6 – Ultimate Edition", "size": 130.0, "icon": "./icons/Far Cry 6 Ultimate Edition.ico"}, {"name": "Far Cry Primal Apex Edition", "size": 19.6, "icon": "./icons/far_cry_primal_icon_ico_by_hatemtiger_dfcm5x2-375w-2x.ico"}, {"name": "FIFA 14", "size": 7.5, "icon": "./icons/fifa_14_icon_by_moka07fbi_dhuzidl-375w-2x (1).ico"}, {"name": "FIFA 16", "size": 14.4, "icon": "./icons/FIFA 16.ico"}, {"name": "FIFA 17", "size": 28.6, "icon": "./icons/fifa_17_icon___marco_reus_by_mocmn_dalp5nl-375w-2x.ico"}, {"name": "FIFA 18", "size": 34.1, "icon": "./icons/fifa 18.ico"}, {"name": "FIFA 19", "size": 35.0, "icon": "./icons/fifa_19___icon_by_blagoicons_dce2z9b.ico"}, {"name": "FIFA 20", "size": 10.0, "icon": "./icons/FIFA 20.ico"}, {"name": "FIFA 21", "size": 41.4, "icon": "./icons/FIFA 21.ico"}, {"name": "FIFA 22", "size": 45.0, "icon": "./icons/FIFA 22.ico"}, {"name": "FIFA 23", "size": 50.0, "icon": "./icons/fifa 23.ico"}, {"name": "FlatOut 4 - Total Insanity", "size": 6.66, "icon": "./icons/flatout_4_total_insanity_by_pooterman_daxpmgn-375w-2x.ico"}, {"name": "Forza Horizon 4", "size": 88.0, "icon": "./icons/forza horizon 4.ico"}, {"name": "Forza Horizon 5", "size": 145.0, "icon": "./icons/forza_horizon_5_v2_icon_ico_by_hatemtiger_dfdkwm4-375w-2x.ico"}, {"name": "Forza Horizon 6", "size": 155.0, "icon": "./icons/forza_horizon_6_icon_by_hatemtiger_dlcqsgk-375w-2x.ico"}, {"name": "Forza Motorsport", "size": 117.0, "icon": "./icons/forza_motorsport_8_icon_by_hatemtiger_dgc0gx5.ico"}, {"name": "Ghost of Tsushima", "size": 52.1, "icon": "./icons/ghost_of_tsushima_icon_by_xalexbossx_dh0h8wn-fullview.ico"}, {"name": "Ghostrunner", "size": 34.0, "icon": "./icons/ghostrunner.ico"}, {"name": "Ghostrunner 2", "size": 69.0, "icon": "./icons/ghost runner 2.ico"}, {"name": "God of War 2018", "size": 61.0, "icon": "./icons/God of War 2018.ico"}, {"name": "God of War III Remastered", "size": 45.7, "icon": "./icons/god of war 3.ico"}, {"name": "God of War Ragnarok", "size": 160.0, "icon": "./icons/God of War Ragnarok.ico"}, {"name": "Grounded", "size": 9.6, "icon": "./icons/grounded_pc_game_icon_by_jikooxie_de8f6we.ico"}, {"name": "Grounded2", "size": 30.0, "icon": "./icons/Grounded_2_cover.ico"}, {"name": "GTAV ONLINE EPIC GAMES FILES", "size": 120.0, "icon": "./icons/gta_v_icon__by_andonovmarko_d8jgb6a-375w-2x.ico"}, {"name": "Hello Neighbor 2", "size": 14.2, "icon": "./icons/hello_neighbor_2_icon_ico_by_hatemtiger_dfjputt-fullview.ico"}, {"name": "HITMAN - World of Assassination", "size": 75.5, "icon": "./icons/hitman_2016_dock_icon_by_outlawninja_da4slp8-375w-2x.ico"}, {"name": "Hitman Blood Money 3", "size": 4.1, "icon": "./icons/hitman 3.ico"}, {"name": "Hitman III", "size": 55.0, "icon": "./icons/hitman 3.ico"}, {"name": "Horizon - Forbidden West CE", "size": 126.0, "icon": "./icons/horizon forbbidan west.ico"}, {"name": "Horizon - Zero Dawn Remastered", "size": 99.0, "icon": "./icons/horizon__zero_dawn___remastered_icon__by_hatemtiger_digxylb-fullview.ico"}, {"name": "Human - Fall Flat", "size": 5.0, "icon": "./icons/human fall flat.ico"}, {"name": "JUMP FORCE", "size": 14.7, "icon": "./icons/jump_force_icon_ico_by_momen221_ddre5oc.ico"}, {"name": "Lies of P", "size": 59.6, "icon": "./icons/lies_of_p_icon_by_xalexbossx_dg56fop-fullview.ico"}, {"name": "Mafia 3 - Definitive Edition", "size": 46.0, "icon": "./icons/Mafia 3 Definitive Edition.ico"}, {"name": "Mafia II", "size": 5.8, "icon": "./icons/Mafia II Definitive Edition.ico"}, {"name": "Mafia II - Definitive Edition", "size": 33.3, "icon": "./icons/Mafia II Definitive Edition.ico"}, {"name": "Mafia The Old Country", "size": 45.5, "icon": "./icons/Mafia The Old Country.ico"}, {"name": "Mafia.Definitive.Edition", "size": 39.0, "icon": "./icons/Mafia Definitive Edition.ico"}, {"name": "Marvels Avengers The Definitive Edition", "size": 147.0, "icon": "./icons/Marvels Avengers The Definitive Edition.ico"}, {"name": "Marvels Guardians of the Galaxy", "size": 67.8, "icon": "./icons/Marvel's Guardians of the Galaxy [512].ico"}, {"name": "Medal of Honor Warfighter", "size": 19.0, "icon": "./icons/Medal of Honor Warfighter.ico"}, {"name": "Medal Of Honor", "size": 7.6, "icon": "./icons/Medal of Honor Warfighter.ico"}, {"name": "Mortal Kombat 1", "size": 162.0, "icon": "./icons/Mortal Kombat 1.ico"}, {"name": "Mortal Kombat 11", "size": 101.0, "icon": "./icons/mortal kombat 11.ico"}, {"name": "Mortal Kombat XL", "size": 37.1, "icon": "./icons/mortal_kombat_xl_icon_by_andonovmarko_db2s3pr-375w-2x.ico"}, {"name": "Need for Speed - Hot Pursuit Remastered", "size": 27.7, "icon": "./icons/Need for Speed Hot Pursuit Remastered.ico"}, {"name": "Need for Speed - Most Wanted", "size": 5.38, "icon": "./icons/Need For Speed Rivals.ico"}, {"name": "Need for Speed Heat", "size": 30.6, "icon": "./icons/need_for_speed___heat_icon_by_andonovmarko_de08sh4-375w-2x.ico"}, {"name": "Need For Speed Payback", "size": 27.7, "icon": "./icons/need_for_speed_payback_icon_by_andonovmarko_ddc3iq5-375w-2x.ico"}, {"name": "Need For Speed Rivals", "size": 10.0, "icon": "./icons/Need For Speed Rivals.ico"}, {"name": "Need For Speed The Run", "size": 15.3, "icon": "./icons/need_for_speed_the_run_icon_by_mohitg_d4inswu-375w-2x.ico"}, {"name": "Need for Speed Underground 2", "size": 1.7, "icon": "./icons/need_for_speed_underground_2_icon_by_hatemtiger_dgy25tr-375w-2x.ico"}, {"name": "NFS Unbound", "size": 30.4, "icon": "./icons/NFS Unbound.ico"}, {"name": "Outlast 2", "size": 24.9, "icon": "./icons/outlast_2_dock_icon_by_lexiloo826_dl2hrnh-pre.ico"}, {"name": "Outlast", "size": 5.57, "icon": "./icons/outlast___icon_by_blagoicons_d6katx7.ico"}, {"name": "Pro Evolution Soccer 2013", "size": 9.0, "icon": "./icons/pes_2013_icon__2__by_pup73_d5fysyl-375w-2x.ico"}, {"name": "Pro Evolution Soccer 2016", "size": 6.8, "icon": "./icons/pro_evolution_soccer_2016_icon_by_ezevig_d9a7bsm-414w-2x.ico"}, {"name": "Pro Evolution Soccer 2017", "size": 6.1, "icon": "./icons/pro_evolution_soccer_2017_icon_by_ezevig_dahoeqb-pre.ico"}, {"name": "Pro Evolution Soccer 2018", "size": 21.0, "icon": "./icons/pro_evolution_soccer_2018_by_pooterman_dbob7hl-375w-2x.ico"}, {"name": "Pro Evolution Soccer 2019 ZAZIX", "size": 24.0, "icon": "./icons/pes_2019_dock_icon_by_kiramaru_kun_dcldh1m-375w-2x.ico"}, {"name": "Pro Evolution Soccer 2020", "size": 31.0, "icon": "./icons/efootball_pes_2020_icon_by_kiramaru_kun_ddg3fms-375w-2x.ico"}, {"name": "Pro Evolution Soccer 2021", "size": 33.8, "icon": "./icons/Pro Evolution Soccer 2021.ico"}, {"name": "Prototype", "size": 7.8, "icon": "./icons/prototype 1.ico"}, {"name": "Prototype 2", "size": 9.8, "icon": "./icons/prototype 2.ico"}, {"name": "REANIMAL", "size": 14.5, "icon": "./icons/REANIMAL.ico"}, {"name": "Red Dead Redemption 1", "size": 9.7, "icon": "./icons/red_dead_redemption_icon_by_hatemtiger_dha4q7n-300w.ico"}, {"name": "Red Dead Redemption 2", "size": 117.0, "icon": "./icons/Red Dead Redemption 2.ico"}, {"name": "Resident Evil - Operation Raccoon City", "size": 9.36, "icon": "./icons/Resident Evil Operation Raccoon City.ico"}, {"name": "Resident Evil - Revelations", "size": 7.1, "icon": "./icons/Resident Evil Revelations.ico"}, {"name": "Resident Evil 2", "size": 25.0, "icon": "./icons/resident_evil_2_remake_icon_v2_by_andonovmarko_dcitfum-375w-2x.ico"}, {"name": "Resident Evil 3", "size": 24.0, "icon": "./icons/resident_evil_3_remake_icon_by_andonovmarko_ddmqcre-375w-2x.ico"}, {"name": "Resident Evil 4 Remake Gold Edition", "size": 69.5, "icon": "./icons/Resident Evil 4 Remake Gold Edition.ico"}, {"name": "Resident Evil 5 - Gold Edition", "size": 20.2, "icon": "./icons/resident_evil_5_gold_edition_icon_2_by_residentevil2023_djr7aey-pre.ico"}, {"name": "Resident Evil 6", "size": 14.0, "icon": "./icons/resident evil 6.ico"}, {"name": "Resident Evil 7 - Biohazard Gold Edition", "size": 37.5, "icon": "./icons/resident_evil_7__biohazard_icon_ico_by_hatemtiger_dflef4z.ico"}, {"name": "Resident Evil 8 Village", "size": 37.0, "icon": "./icons/Resident Evil 8 Village.ico"}, {"name": "RESIDENT EVIL 9 Requiem", "size": 77.0, "icon": "./icons/RESIDENT EVIL 9 Requiem.ico"}, {"name": "Resident Evil HD", "size": 12.2, "icon": "./icons/resident evil hd.ico"}, {"name": "Resident Evil Revelations 2", "size": 16.4, "icon": "./icons/Resident Evil Revelations 2.ico"}, {"name": "RoboCop Rogue City Unfinished Business", "size": 35.8, "icon": "./icons/RoboCop Rogue City Unfinished Business.ico"}, {"name": "Ryse - Son of Rome", "size": 24.1, "icon": "./icons/ryse son of rome.ico"}, {"name": "Samson", "size": 13.0, "icon": "./icons/Samson.ico"}, {"name": "Sid Meier's Civilization 6", "size": 15.0, "icon": "./icons/Sid Meier's Civilization 6.ico"}, {"name": "SIFU", "size": 19.1, "icon": "./icons/sifu.ico"}, {"name": "Silent Hill 2", "size": 34.2, "icon": "./icons/silent hill 2.ico"}, {"name": "Silent Hill Townfall", "size": 69.6, "icon": "./icons/Silent Hill. Townfall [256].ico"}, {"name": "Sim American Truck 2016", "size": 10.6, "icon": "./icons/sim american truck.ico"}, {"name": "Sniper Elite 3", "size": 25.3, "icon": "./icons/Sniper Ghost Warrior 3.ico"}, {"name": "Sniper Elite 4", "size": 61.1, "icon": "./icons/Sniper Elite 4.ico"}, {"name": "Sniper Elite 5", "size": 65.0, "icon": "./icons/Sniper Elite 5 [512].ico"}, {"name": "Sniper Elite Resistance", "size": 70.0, "icon": "./icons/sniper_elite_resistance_ico_by_nc831_by_darknc831_dlpqopi-pre.ico"}, {"name": "Sniper Elite V2 Remastered 2019", "size": 6.0, "icon": "./icons/Sniper Elite V2 Remastered 2019.ico"}, {"name": "Sons Of The Forest", "size": 13.4, "icon": "./icons/the forest.ico"}, {"name": "South of Midnight", "size": 66.2, "icon": "./icons/south_of_midnight_ico_by_nc831__logo_updated__by_darknc831_djirx8o-pre.ico"}, {"name": "SP Football Life 2026", "size": 115.0, "icon": "./icons/SP Football Life 2026.ico"}, {"name": "SP Football Life 2027", "size": 76.6, "icon": "./icons/SP Football Life 2027.ico"}, {"name": "Spec Ops - The Line", "size": 7.0, "icon": "./icons/spec_ops__the_line__v3_by_saif96_dh2vszw-pre.ico"}, {"name": "Spider Man Marvels 2", "size": 107.0, "icon": "./icons/The Amazing Spider Man 2.ico"}, {"name": "Spider-Man Miles Morales", "size": 48.3, "icon": "./icons/marvel_s_spider_man_miles_morales_folder_icon_by_w_by_hassaneloll_dgacs5p-375w-2x.ico"}, {"name": "Spider-man Remastered", "size": 66.4, "icon": "./icons/marvel_s_spider_man_remastered_icon_ico_by_hatemtiger_dfih8sb-375w-2x.ico"}, {"name": "Star Wars - Battlefront 2", "size": 76.6, "icon": "./icons/star wars battlefront 2.ico"}, {"name": "STAR WARS - Galactic Racer", "size": 38.5, "icon": "./icons/star_wars_galactic_racer_by_pooterman_dmz3mgw-375w-2x.ico"}, {"name": "STAR WARS Jedi - Survivor", "size": 121.0, "icon": "./icons/star was jedi survivor.ico"}, {"name": "Star Wars Jedi Fallen Order", "size": 55.8, "icon": "./icons/star wars jedi fallen order.ico"}, {"name": "Star Wars Outlaws", "size": 71.9, "icon": "./icons/star wars outlaws.ico"}, {"name": "StellarBlade", "size": 60.5, "icon": "./icons/stellar_blade_icon_by_andonovmarko_djxh1do-375w-2x.ico"}, {"name": "Stray", "size": 7.11, "icon": "./icons/Stray [256].ico"}, {"name": "Stronghold - Definitive Edition", "size": 3.7, "icon": "./icons/Stronghold Crusader Definitive Edition.ico"}, {"name": "Stronghold - Warlords", "size": 9.3, "icon": "./icons/Stronghold Warlords.ico"}, {"name": "Stronghold Crusader - Definitive Edition", "size": 5.8, "icon": "./icons/Stronghold Crusader Definitive Edition.ico"}, {"name": "Stronghold Crusader 2 - The Jackal and The Khan", "size": 3.4, "icon": "./icons/stronghold_crusader_definitive_edition_icon__by_hatemtiger_dk5ca1p-375w-2x.ico"}, {"name": "TEKKEN 7", "size": 79.5, "icon": "./icons/tekken 7.ico"}, {"name": "TEKKEN 8", "size": 88.0, "icon": "./icons/tekken_8_icon_by_andonovmarko_dgae8j1-375w-2x.ico"}, {"name": "The Evil Within", "size": 36.1, "icon": "./icons/The Evil Within.ico"}, {"name": "The Evil Within 2", "size": 26.7, "icon": "./icons/the_evil_within_2_icon_by_andonovmarko_dbnq3uw-375w-2x.ico"}, {"name": "The Forest", "size": 8.9, "icon": "./icons/the forest.ico"}, {"name": "The House of The Dead - Remake", "size": 8.0, "icon": "./icons/dead_space_remake_ico_by_nc831_by_darknc831_dliwzbm-pre.ico"}, {"name": "The Last of Us - Part II Remastered", "size": 86.0, "icon": "./icons/the_last_of_us_part_ii_remastered__v3_by_saif96_dgkv6nu-pre.ico"}, {"name": "The Last of Us 1", "size": 85.0, "icon": "./icons/the_last_of_us_part_i_icon_by_hatemtiger_dfszinn.ico"}, {"name": "The Legend of Zelda Breath of the Wild", "size": 15.2, "icon": "./icons/The Legend of Zelda Breath of the Wild.ico"}, {"name": "The Tomb Raider - Rise", "size": 19.5, "icon": "./icons/rise_of_the_tomb_raider_icon_by_cedry2kio_dadggw8-375w-2x.ico"}, {"name": "The Tomb Raider - Shadow", "size": 35.8, "icon": "./icons/shadow_of_the_tomb_raider_icon_by_andonovmarko_dcccw75-375w-2x.ico"}, {"name": "Tomb Raider - Definitive Edition", "size": 16.2, "icon": "./icons/tomb_raider_goty_edition_icon_v2_by_hatemtiger_dfsumtq.ico"}, {"name": "UNRAVEL 1", "size": 3.0, "icon": "./icons/unravel_icon_by_andonovmarko_db2s3m3-375w-2x.ico"}, {"name": "UNRAVEL 2", "size": 5.0, "icon": "./icons/unravel_2_icon_ico_by_hatemtiger_dfnoupm-375w-2x.ico"}, {"name": "Watch Dogs 1", "size": 16.5, "icon": "./icons/watch dogs 1.ico"}, {"name": "Watch Dogs 2", "size": 47.4, "icon": "./icons/watch dogs 2.ico"}, {"name": "Watch Dogs Legion", "size": 54.8, "icon": "./icons/watch dogs legion.ico"}, {"name": "World War Z", "size": 72.4, "icon": "./icons/world war z.ico"}, {"name": "Wuchang Fallen Feathers", "size": 46.4, "icon": "./icons/Wuchang Fallen Feathers.ico"}, {"name": "WWE 2k16", "size": 43.4, "icon": "./icons/wwe_2k16_v1_by_saif96_d9e6kne-375w-2x.ico"}, {"name": "WWE 2K17 Digital Deluxe Edition", "size": 51.8, "icon": "./icons/WWE2K17_x64_0.ico"}, {"name": "WWE 2K19", "size": 49.2, "icon": "./icons/wwe 2k 19.ico"}, {"name": "WWE 2K20", "size": 50.8, "icon": "./icons/wwe_2k20_icon_by_xalexbossx_dehre1g-375w-2x.ico"}, {"name": "WWE 2K22", "size": 49.0, "icon": "./icons/wwe_2k22_by_msx2p_df71n5j-375w-2x.ico"}, {"name": "WWE 2K23", "size": 73.2, "icon": "./icons/wwe 2k 23.ico"}, {"name": "WWE 2K24", "size": 94.5, "icon": "./icons/wwe 2k 24.ico"}, {"name": "WWE 2K25", "size": 98.5, "icon": "./icons/wwe 2k 25.ico"}, {"name": "WWE 2K26", "size": 109.0, "icon": "./icons/wwe_2k26_icon_folder_by_ahmed2052002_dlglg78-pre.ico"}, {"name": "A Quiet Place - The Road Ahead", "size": 37.6, "icon": "./icons/A Quiet Place The Road Ahead.ico"}, {"name": "A Total War Saga ToB", "size": 12.5, "icon": "./icons/a total war saga.ico"}, {"name": "A Way Out", "size": 21.0, "icon": "./icons/a_way_out_icon_by_andonovmarko_dbnrcma-375w-2x.ico"}, {"name": "AEW - Fight Forever", "size": 17.1, "icon": "./icons/AEW Fight Forever.ico"}, {"name": "Age of Empires - Definitive Edition", "size": 11.6, "icon": "./icons/Age of Empires Definitive Edition.ico"}, {"name": "Age of Empires II - Definitive Edition", "size": 20.8, "icon": "./icons/age of empires 2 defintive edition.ico"}, {"name": "Age of Empires III - Definitive Edition", "size": 45.0, "icon": "./icons/Age of Empires III - Definitive Edition.ico"}, {"name": "Age of Empires IV", "size": 40.0, "icon": "./icons/Age of Empires IV.ico"}, {"name": "Age of Mythology - Retold", "size": 28.8, "icon": "./icons/Age of Mythology Retold.ico"}, {"name": "Age.of.EmpiresII.HD", "size": 5.0, "icon": "./icons/Age of Empires Definitive Edition.ico"}, {"name": "Alien - Isolation", "size": 28.1, "icon": "./icons/alien_isolation_icon_by_ru_devlin_d8z2n4h-375w-2x.ico"}, {"name": "Alien - Rogue Incursion EE", "size": 19.8, "icon": "./icons/Alien Rogue Incursion EE.ico"}, {"name": "Aliens - Dark Descent", "size": 55.3, "icon": "./icons/Aliens Dark Descent.ico"}, {"name": "Aliens - Fireteam Elite 2", "size": 29.5, "icon": "./icons/aliens_fireteam_elite_2_by_pooterman_dmphadv-375w-2x.ico"}, {"name": "Amnesia - The Bunker", "size": 16.3, "icon": "./icons/Amnesia The Bunker ICO by NC831.ico"}, {"name": "Arma 3", "size": 151.0, "icon": "./icons/arma 3.ico"}, {"name": "Atomfall", "size": 73.5, "icon": "./icons/atomfall_ico_by_nc831_by_darknc831_dji5md9-pre.ico"}, {"name": "Attack on Titan 2", "size": 24.3, "icon": "./icons/Attack on Titan 2.ico"}, {"name": "Attack on Titan Wings of Freedom", "size": 17.5, "icon": "./icons/Attack on Titan Wings of Freedom.ico"}, {"name": "Avatar Frontiers of Pandora", "size": 126.0, "icon": "./icons/Avatar Frontiers of Pandora.ico"}, {"name": "Back 4 Blood", "size": 46.3, "icon": "./icons/back 4 blood.ico"}, {"name": "Backrooms - Realm of Shadows", "size": 17.0, "icon": "./icons/Backrooms Realm of Shadows.ico"}, {"name": "Baldur's Gate 3", "size": 143.0, "icon": "./icons/Baldur's Gate 3.ico"}, {"name": "Beast of Reincarnation", "size": 30.3, "icon": "./icons/beast_of_reincarnation_by_nc831_reworked__by_darknc831_dnfc8s5-pre.ico"}, {"name": "Beyond Two Souls", "size": 43.3, "icon": "./icons/Beyond Two Souls.ico"}, {"name": "BioShock Infinite", "size": 17.1, "icon": "./icons/BioShock Infinite.ico"}, {"name": "BioShock", "size": 5.36, "icon": "./icons/BioShock.ico"}, {"name": "BLACKWOOD", "size": 24.5, "icon": "./icons/BLACKWOOD.ico"}, {"name": "Bloodborne PC", "size": 31.5, "icon": "./icons/bloodborne_icon__by_kellinquinno_dl9qkr0.ico"}, {"name": "blur", "size": 7.3, "icon": "./icons/blur_icon_by_thatoe_d4gswo0-375w-2x (1).ico"}, {"name": "Borderlands 2 - Remastered", "size": 23.6, "icon": "./icons/Borderlands 2 Remastered.ico"}, {"name": "Borderlands 3 58.1 GB", "size": 58.1, "icon": "./icons/Borderlands 3.ico"}, {"name": "Borderlands 4", "size": 128.0, "icon": "./icons/borderlands_4_icon_by_hatemtiger_dkn42d2-375w-2x.ico"}, {"name": "Brothers A Tale of Two Sons Remake", "size": 28.4, "icon": "./icons/Brothers A Tale of Two Sons Remake.ico"}, {"name": "Bully", "size": 9.6, "icon": "./icons/Bully.ico"}, {"name": "Bus Simulator 16", "size": 4.0, "icon": "./icons/bus-simulator-16--449843.8.ico"}, {"name": "Chivalry 2", "size": 23.5, "icon": "./icons/Chivalry 2.ico"}, {"name": "Clive Barker Hellraiser", "size": 72.3, "icon": "./icons/clive_barker_s_hellraiser_revival_ico_by_nc831_by_darknc831_dmzdvfv-pre.ico"}, {"name": "Code Vein 2", "size": 74.8, "icon": "./icons/code_vein 2_by_darkdreammare_djwvs8n-pre.ico"}, {"name": "Commandos - Origins", "size": 30.5, "icon": "./icons/commandos origins.ico"}, {"name": "Company of Heroes 2 Master Collection", "size": 34.0, "icon": "./icons/Company of Heroes 2 Master Collection.ico"}, {"name": "Company of Heroes 3", "size": 27.6, "icon": "./icons/Company of Heroes 3.ico"}, {"name": "Control Chronos", "size": 42.0, "icon": "./icons/Control Chronos.ico"}, {"name": "Control Resonant", "size": 98.5, "icon": "./icons/Control Resonant.ico"}, {"name": "Crime Boss Rockay City", "size": 90.5, "icon": "./icons/Crime Boss Rockay City.ico"}, {"name": "Crimson Desert", "size": 130.0, "icon": "./icons/Crimson Desert.ico"}, {"name": "Cronos - The New Dawn", "size": 22.8, "icon": "./icons/Cronos The New Dawn.ico"}, {"name": "Crusader Kings III", "size": 10.0, "icon": "./icons/Crusader Kings III.ico"}, {"name": "Crysis 2", "size": 7.6, "icon": "./icons/Crysis 2.ico"}, {"name": "Crysis 3 Remastered", "size": 16.2, "icon": "./icons/Crysis 3 Remastered.ico"}, {"name": "Crysis Remastered", "size": 22.2, "icon": "./icons/Crysis Remastered.ico"}, {"name": "Darksiders", "size": 9.76, "icon": "./icons/Darksiders.ico"}, {"name": "Darksiders - Genesis", "size": 10.3, "icon": "./icons/Darksiders Genesis.ico"}, {"name": "Darksiders 2 - Deathinitive Edition", "size": 12.4, "icon": "./icons/Darksiders 2 Deathinitive Edition.ico"}, {"name": "Darksiders III The Crucible", "size": 22.3, "icon": "./icons/Darksiders III The Crucible.ico"}, {"name": "Days Gone", "size": 60.0, "icon": "./icons/Days Gone.ico"}, {"name": "Days Gone Broken Road DLC Remastered", "size": 45.4, "icon": "./icons/Days Gone.ico"}, {"name": "Dead Rising 3 - Apocalypse Edition", "size": 23.2, "icon": "./icons/Dead Rising 3 Apocalypse Edition.ico"}, {"name": "Dead Rising 4", "size": 61.1, "icon": "./icons/Dead Rising 4.ico"}, {"name": "Dead Rising Deluxe Remaster", "size": 66.0, "icon": "./icons/dead_rising_deluxe_remaster_ico_by_nc831_by_darknc831_dkgcvd3-pre.ico"}, {"name": "Deliver Us Mars", "size": 12.5, "icon": "./icons/deliver us mars.ico"}, {"name": "Devil May Cry 4 Special Edition", "size": 24.8, "icon": "./icons/Devil May Cry 4 Special Edition.ico"}, {"name": "Devil May Cry 5", "size": 34.0, "icon": "./icons/devil may cry 5.ico"}, {"name": "Diablo II - Resurrected", "size": 37.7, "icon": "./icons/Diablo II Resurrected.ico"}, {"name": "DRAGON BALL - Sparking! ZERO", "size": 27.6, "icon": "./icons/DRAGON BALL Sparking! ZERO.ico"}, {"name": "Dragon Ball Z Kakarot", "size": 40.2, "icon": "./icons/Dragon Ball Z Kakarot.ico"}, {"name": "Dragon Dogma 2", "size": 90.3, "icon": "./icons/dragon_s_dogma_2_dark_arisen_icon__by_kellinquinno_dmlvh3o.ico"}, {"name": "Dying Light - The Beast", "size": 65.0, "icon": "./icons/Dying Light The Beast.ico"}, {"name": "Dying Light 2 Stay Human", "size": 46.1, "icon": "./icons/Dying Light 2 Stay Human.ico"}, {"name": "Dying Light Platinum Edition", "size": 36.2, "icon": "./icons/Dying Light Platinum Edition .ico"}, {"name": "Easy Red 2", "size": 14.2, "icon": "./icons/Easy Red 2.ico"}, {"name": "Echoes of the End", "size": 42.9, "icon": "./icons/Echoes of the End.ico"}, {"name": "Erica", "size": 27.2, "icon": "./icons/erica.ico"}, {"name": "Evil West", "size": 33.2, "icon": "./icons/Evil West.ico"}, {"name": "Expedition 33", "size": 42.2, "icon": "./icons/Expedition 33.ico"}, {"name": "F1 2021", "size": 80.7, "icon": "./icons/f1_2021_by_pooterman_deqrc5n-375w-2x.ico"}, {"name": "Fallout - London", "size": 67.3, "icon": "./icons/Fallout London.ico"}, {"name": "Fallout - New Vegas", "size": 9.2, "icon": "./icons/Fallout New Vegas.ico"}, {"name": "Fallout 4", "size": 42.3, "icon": "./icons/Fallout 4.ico"}, {"name": "Farming Simulator 25", "size": 35.8, "icon": "./icons/Farming Simulator 25.ico"}, {"name": "FEROCIOUS", "size": 52.2, "icon": "./icons/FEROCIOUS.ico"}, {"name": "Final Fantasy VII Remake Intergrade", "size": 86.6, "icon": "./icons/final fantasy vii.ico"}, {"name": "FINAL FANTASY XVI", "size": 122.0, "icon": "./icons/final fantasy xvi.ico"}, {"name": "Friday the 13th - The Game", "size": 8.2, "icon": "./icons/fridy the 13.ico"}, {"name": "Gears 5", "size": 68.6, "icon": "./icons/Gears 5.ico"}, {"name": "Gears of War - Reloaded", "size": 71.3, "icon": "./icons/Gears of War Reloaded.ico"}, {"name": "Gears of War E Day", "size": 109.0, "icon": "./icons/gears of war e day.ico"}, {"name": "Ghostwire - Tokyo", "size": 23.4, "icon": "./icons/Ghostwire Tokyo.ico"}, {"name": "Goat Simulator 3", "size": 11.5, "icon": "./icons/Goat Simulator 3.ico"}, {"name": "Gotham Knights", "size": 40.9, "icon": "./icons/gotham_knights_icon_ico_by_hatemtiger_dfh8urv.ico"}, {"name": "Grand Theft Auto IV", "size": 26.0, "icon": "./icons/gta_iv_a_by_dj_fahr_d4e0z70-375w-2x.ico"}, {"name": "Grand Theft Auto San Andreas", "size": 4.5, "icon": "./icons/Grand Theft Auto San Andreas.ico"}, {"name": "Grand Theft Auto V Enhanced", "size": 91.5, "icon": "./icons/grand_theft_auto_v enhanced_by_alexcpu_djf8823-fullview.ico"}, {"name": "Grand Theft Auto V Natural Vision Evolved Mode", "size": 142.0, "icon": "./icons/grand_theft_auto_v_natural vision mode icon_ico_by_hatemtiger_dfj9mvq.ico"}, {"name": "Grand Theft Auto V", "size": 109.0, "icon": "./icons/gta_v_icon__by_andonovmarko_d8jgb6a-375w-2x.ico"}, {"name": "GTA - The Trilogy - DE", "size": 31.1, "icon": "./icons/GTA The Trilogy DE.ico"}, {"name": "Grand Theft Auto VI", "size": 208.0, "icon": "./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico"}, {"name": "Halo Campaign Evolved", "size": 74.1, "icon": "./icons/halo campaigen evolved.ico"}, {"name": "Halo Infinite", "size": 35.2, "icon": "./icons/halo infinte.ico"}, {"name": "Heavy Rain", "size": 34.4, "icon": "./icons/Heavy Rain.ico"}, {"name": "Hell is Us", "size": 21.0, "icon": "./icons/Hell is Us.ico"}, {"name": "Hellblade - Senua's Sacrifice", "size": 18.8, "icon": "./icons/Hellblade - Senua's Sacrifice.ico"}, {"name": "Hellblade II", "size": 53.8, "icon": "./icons/Hellblade II.ico"}, {"name": "High on Life 2", "size": 87.2, "icon": "./icons/high in life 2.ico"}, {"name": "Hogwarts Legacy", "size": 73.1, "icon": "./icons/Hogwarts Legacy.ico"}, {"name": "Hollow Knight", "size": 7.7, "icon": "./icons/Hollow Knight.ico"}, {"name": "Hollow Knight - Silksong", "size": 7.7, "icon": "./icons/Hollow Knight Silksong.ico"}, {"name": "Homefront The Revolution", "size": 60.3, "icon": "./icons/Homefront The Revolution.ico"}, {"name": "Immortals - Fenyx Rising", "size": 49.4, "icon": "./icons/Immortals Fenyx Rising.ico"}, {"name": "Immortals of Aveum", "size": 56.4, "icon": "./icons/immortals_of_aveum_icon_by_hatemtiger_dg4foom-375w-2x.ico"}, {"name": "Indiana Jones and the Great Circle", "size": 85.2, "icon": "./icons/indiana jones.ico"}, {"name": "inFAMOUS Second Son PC", "size": 30.0, "icon": "./icons/infamous__second_son__by_rajivmessi-d7dqaju.ico"}, {"name": "Injustice 2 Legendary Edition", "size": 38.9, "icon": "./icons/injustice_2_l_e_1_game_icon_512x512__by_m_1618_dcm7030-375w-2x.ico"}, {"name": "Injustice Gods Among Us", "size": 19.9, "icon": "./icons/injustice_gods_among_us_icon_1_by_cedry2kio_d6uajnz-375w-2x.ico"}, {"name": "Invincible VS", "size": 11.3, "icon": "./icons/Invincible VS.ico"}, {"name": "It Takes Two", "size": 43.6, "icon": "./icons/It Takes Two.ico"}, {"name": "Just Cause 3", "size": 52.8, "icon": "./icons/Just Cause 3.ico"}, {"name": "Just Cause 4", "size": 53.8, "icon": "./icons/Just Cause 4.ico"}, {"name": "Killing Floor 3", "size": 17.4, "icon": "./icons/Killing Floor 3.ico"}, {"name": "Kingdom Come - Deliverance II", "size": 86.0, "icon": "./icons/Kingdom Come Deliverance II.ico"}, {"name": "Left 4 Dead 2", "size": 13.7, "icon": "./icons/left_4_dead_2_dock_icon_by_lexiloo826_dkxt1c4-pre.ico"}, {"name": "LEGO 2K Drive", "size": 10.4, "icon": "./icons/LEGO 2K Drive.ico"}, {"name": "LEGO Batman - Legacy of the Dark Knight", "size": 39.5, "icon": "./icons/LEGO Batman Legacy of the Dark Knight.ico"}, {"name": "LEGO City Undercover 2013", "size": 15.2, "icon": "./icons/LEGO City Undercover 2013 .ico"}, {"name": "LEGO DC Super-Villains 2018", "size": 26.2, "icon": "./icons/LEGO DC Super-Villains 2018 .ico"}, {"name": "Lego Horizon Adventures", "size": 13.6, "icon": "./icons/Lego Horizon Adventures .ico"}, {"name": "LEGO Jurassic World 2015", "size": 5.0, "icon": "./icons/LEGO Jurassic World 2015.ico"}, {"name": "LEGO Marvel Super Heroes 2 2017", "size": 7.4, "icon": "./icons/LEGO Marvel Super Heroes 2 2017 .ico"}, {"name": "LEGO Marvel's Avengers 2016", "size": 5.9, "icon": "./icons/LEGO Marvel's Avengers 2016 .ico"}, {"name": "LEGO Movie 2 Videogame 2019", "size": 3.4, "icon": "./icons/LEGO Movie 2 Videogame 2019 .ico"}, {"name": "LEGO NINJAGO Movie - Video Game 2017", "size": 6.2, "icon": "./icons/LEGO NINJAGO Movie - Video Game 2017 .ico"}, {"name": "LEGO Star Wars - The Force Awakens 2016", "size": 7.7, "icon": "./icons/LEGO Star Wars - The Force Awakens 2016 .ico"}, {"name": "LEGO Star Wars - The Skywalker Saga 2022", "size": 19.6, "icon": "./icons/LEGO Star Wars - The Skywalker Saga 2022 .ico"}, {"name": "LEGO The Incredibles 2018", "size": 4.5, "icon": "./icons/LEGO The Incredibles 2018 .ico"}, {"name": "Life is Strange - True Colors", "size": 21.3, "icon": "./icons/Life is Strange True Colors.ico"}, {"name": "Life is Strange Double Exposure", "size": 23.0, "icon": "./icons/Life is Strange Double Exposure .ico"}, {"name": "Life is Strange Remastered", "size": 41.7, "icon": "./icons/Life is Strange Remastered.ico"}, {"name": "Life is Strange Reunion", "size": 22.5, "icon": "./icons/life_is_strange_reunion_icon__by_kellinquinno_dldrc4g-fullview.ico"}, {"name": "Liminal Exit", "size": 4.3, "icon": "./icons/Liminal Exit.ico"}, {"name": "Little Nightmares II - Enhanced Edition", "size": 12.5, "icon": "./icons/Little Nightmares II [512].ico"}, {"name": "Little Nightmares III", "size": 13.0, "icon": "./icons/Little Nightmares III.ico"}, {"name": "Little Nightmares", "size": 9.23, "icon": "./icons/Little Nightmares.ico"}, {"name": "Lords of the Fallen", "size": 33.2, "icon": "./icons/lords of the fallen.ico"}, {"name": "Lost Records - Bloom & Rage", "size": 54.0, "icon": "./icons/Lost Records Bloom & Rage.ico"}, {"name": "Lost Soul Aside", "size": 61.7, "icon": "./icons/Lost Soul Aside.ico"}, {"name": "Mad Max", "size": 33.0, "icon": "./icons/mad_max_icon_by_ryangl80_dhvsp0w-375w-2x.ico"}, {"name": "Maneater", "size": 17.5, "icon": "./icons/Maneater 001 512 x 512 ICO.ico"}, {"name": "Manor Lords", "size": 12.8, "icon": "./icons/Manor Lords.ico"}, {"name": "Mass Effect 3", "size": 9.7, "icon": "./icons/Mass Effect 3.ico"}, {"name": "Mass Effect Andromeda", "size": 51.1, "icon": "./icons/Mass Effect Andromeda.ico"}, {"name": "Mass Effect Legendary Edition", "size": 80.4, "icon": "./icons/Mass Effect Andromeda.ico"}, {"name": "Max Payne 3 - Complete Edition", "size": 32.0, "icon": "./icons/max payne 3.ico"}, {"name": "Max Payne duology", "size": 2.6, "icon": "./icons/Max Payne duology.ico"}, {"name": "Medal of Honor -2010", "size": 4.8, "icon": "./icons/Medal of Honor 2010.ico"}, {"name": "Metal Gear Rising - Revengeance", "size": 24.6, "icon": "./icons/Metal Gear Rising Revengeance.ico"}, {"name": "METAL GEAR SOLID DELTA", "size": 93.8, "icon": "./icons/METAL GEAR SOLID DELTA.ico"}, {"name": "Metal Gear Solid V The Phantom Pain", "size": 22.7, "icon": "./icons/Metal Gear Solid V The Phantom Pain.ico"}, {"name": "Metro Exodus Gold Edition", "size": 78.0, "icon": "./icons/metro exodus.ico"}, {"name": "Metro Redux", "size": 17.0, "icon": "./icons/metro_redux_icon_s7_by_sidyseven_d7ucug3.ico"}, {"name": "Middle Earth Shadow of War Definitive Edition", "size": 92.8, "icon": "./icons/Middle Earth Shadow of War Definitive Edition.ico"}, {"name": "Middle-Earth - Shadow of Mordor", "size": 39.3, "icon": "./icons/Middle Earth Shadow of Mordor.ico"}, {"name": "MindsEye", "size": 49.4, "icon": "./icons/mindseye_icon__by_hatemtiger_djvvzpe-fullview.ico"}, {"name": "Monster Hunter Stories 3 TwisteD", "size": 32.4, "icon": "./icons/MONSter hunter.ico"}, {"name": "Mortal Shell 2", "size": 68.0, "icon": "./icons/mortal shell 2 .ico"}, {"name": "MotoGP 24", "size": 24.4, "icon": "./icons/MotoGP 24.ico"}, {"name": "Mount and Blade II Bannerlord", "size": 88.8, "icon": "./icons/mount__blade_ii_bannerlord_by_darkdreammare_ddtpo79.ico"}, {"name": "Mount.Blade.Warband.v1.174.Inclu.ALL.DLC", "size": 4.6, "icon": "./icons/Mount.Blade.Warband.v1.174.Inclu.ALL.DLC.ico"}, {"name": "NBA 2K23", "size": 130.0, "icon": "./icons/nba 2k 23.ico"}, {"name": "NINJA GAIDEN 4", "size": 54.6, "icon": "./icons/NINJA GAIDEN 4.ico"}, {"name": "Nioh 3", "size": 113.0, "icon": "./icons/nioh_3_icon__by_kellinquinno_dlgoqvc.ico"}, {"name": "No Man's Sky", "size": 26.6, "icon": "./icons/no_mans_sky_icon_ico_by_hatemtiger_dfhjay7-375w-2x.ico"}, {"name": "Nobody Wants to Die", "size": 26.5, "icon": "./icons/Nobody Wants to Die.ico"}, {"name": "One Piece - Pirate Warriors 4", "size": 26.4, "icon": "./icons/One Piece Pirate Warriors 4.ico"}, {"name": "ONE PIECE - World Seeker", "size": 17.5, "icon": "./icons/ONE PIECE World Seeker.ico"}, {"name": "Onimusha Way of the Sword", "size": 55.7, "icon": "./icons/onimusha.ico"}, {"name": "Overcooked! 2", "size": 7.5, "icon": "./icons/Overcooked! 2.ico"}, {"name": "OVERKILL's The Walking Dead", "size": 37.4, "icon": "./icons/The Walking Dead - Destinies.ico"}, {"name": "Pacific Drive", "size": 18.1, "icon": "./icons/Pacific Drive.ico"}, {"name": "PAYDAY 2", "size": 18.3, "icon": "./icons/Payday_2.ico"}, {"name": "Phantom Blade Zero", "size": 140.0, "icon": "./icons/phantom_blade_zero_icon_by_painkh_dn5mpj4-pre.ico"}, {"name": "Planet Zoo", "size": 9.14, "icon": "./icons/Planet Zoo.ico"}, {"name": "Police Simulator - Patrol Officers", "size": 11.4, "icon": "./icons/Police Simulator Patrol Officers.ico"}, {"name": "Poppy.Playtime.Chapter.5.", "size": 68.0, "icon": "./icons/Poppy.Playtime.Chapter.5..ico"}, {"name": "Pragmata", "size": 34.6, "icon": "./icons/Pragmata.ico"}, {"name": "Prince of Persia - The Lost Crown", "size": 27.1, "icon": "./icons/prince of persia.ico"}, {"name": "Prince of Persia The Forgotten Sands", "size": 6.1, "icon": "./icons/Prince of Persia The Forgotten Sands.ico"}, {"name": "Quantum Break", "size": 66.9, "icon": "./icons/quantum_break_icon_by_troublem4ker_daoqv74.ico"}, {"name": "Ratchet & Clank - Rift Apart", "size": 39.6, "icon": "./icons/Ratchet & Clank Rift Apart.ico"}, {"name": "Ready or Not", "size": 38.5, "icon": "./icons/Ready or Not.ico"}, {"name": "Red Alert 2", "size": 1.2, "icon": "./icons/Red Alert 2.ico"}, {"name": "Returnal", "size": 57.3, "icon": "./icons/returnal_icon_ico_by_hatemtiger_dfpbdhu.ico"}, {"name": "RIDE 5", "size": 48.6, "icon": "./icons/RIDE 5.ico"}, {"name": "RIDE 6", "size": 52.6, "icon": "./icons/ride 6.ico"}, {"name": "Rise of the Ronin", "size": 150.0, "icon": "./icons/Rise of the Ronin.ico"}, {"name": "Rocket League", "size": 12.1, "icon": "./icons/Rocket League.ico"}, {"name": "Saints Row", "size": 44.1, "icon": "./icons/saints_row_2022_icon_ico_by_hatemtiger_dfbvrsl.ico"}, {"name": "Sekiro - Shadows Die Twice", "size": 14.0, "icon": "./icons/sekiro_shadows_die_twice___desktop_icon_by_jolu42_dgjo3sj-375w-2x.ico"}, {"name": "SILENT HILL f", "size": 47.0, "icon": "./icons/SILENT HILL f.ico"}, {"name": "Silent Hill Homecoming - New Edition", "size": 8.7, "icon": "./icons/Silent Hill Homecoming New Edition.ico"}, {"name": "Sim Microsoft Flight 2020", "size": 95.5, "icon": "./icons/Sim Microsoft Flight 2020.ico"}, {"name": "Sleeping Dogs", "size": 9.9, "icon": "./icons/Sleeping Dogs.ico"}, {"name": "Sniper - Ghost Warrior 3", "size": 57.4, "icon": "./icons/Sniper Ghost Warrior 3.ico"}, {"name": "Sniper Ghost Warrior Contracts 2", "size": 10.0, "icon": "./icons/Sniper Ghost Warrior - Contracts 2 002 512 x 512 ICO.ico"}, {"name": "Sniper Ghost Warrior Contracts 2019", "size": 12.0, "icon": "./icons/Sniper Ghost Warrior Contracts 2019.ico"}, {"name": "SnowRunner", "size": 12.0, "icon": "./icons/snowrunner_icon_by_alfianart_by_alfian963_ddxpz0l-375w-2x.ico"}, {"name": "Sonic Racing CrossWorlds", "size": 15.8, "icon": "./icons/sonic racing.ico"}, {"name": "Splinter Cell - Blacklist", "size": 18.1, "icon": "./icons/Splinter Cell Blacklist.ico"}, {"name": "Split Fiction", "size": 87.6, "icon": "./icons/split fiction.ico"}, {"name": "STALKER 2", "size": 194.0, "icon": "./icons/s_t_a_l_k_e_r_2_heart_of_chornobyl_v3_by_saif96_djy3emm-pre.ico"}, {"name": "Stalker Anomaly", "size": 16.1, "icon": "./icons/Stalker Anomaly.ico"}, {"name": "Stalker Call of Pripyat", "size": 4.09, "icon": "./icons/Stalker Call of Pripyat.ico"}, {"name": "Stalker Clear Sky", "size": 5.12, "icon": "./icons/Stalker Clear Sky.ico"}, {"name": "STALKER Legends of the Zone Trilogy Enhanced Edition", "size": 29.0, "icon": "./icons/STALKER Legends of the Zone Trilogy Enhanced Edition.ico"}, {"name": "Stalker Shadow of Chernoby", "size": 10.0, "icon": "./icons/Stalker Shadow of Chernoby.ico"}, {"name": "Starfield", "size": 155.0, "icon": "./icons/Starfield.ico"}, {"name": "Stray Blade", "size": 27.9, "icon": "./icons/stray_blade_desktop_icon_by_jolu42_dfutmui-375w-2x.ico"}, {"name": "Street Fighter V Champion Edition", "size": 48.3, "icon": "./icons/street fighter v.ico"}, {"name": "Taxi Life - A City Driving Simulator", "size": 5.1, "icon": "./icons/Taxi Life A City Driving Simulator.ico"}, {"name": "The Amazing Spider Man 2", "size": 8.0, "icon": "./icons/The Amazing Spider Man 2.ico"}, {"name": "The Blood of Dawnwalker [60GB}", "size": 60.0, "icon": "./icons/the_blood_of_dawnwalker_v1_folder_icon_by_jalalelhaj13_dmrkdz5-375w-2x.ico"}, {"name": "The Callisto Protocol", "size": 76.1, "icon": "./icons/The Callisto Protocol.ico"}, {"name": "The Crew", "size": 24.4, "icon": "./icons/The Crew.ico"}, {"name": "The Crew 2", "size": 35.3, "icon": "./icons/The Crew 2.ico"}, {"name": "The Elder Scrolls IV - Oblivion Remastered", "size": 124.0, "icon": "./icons/The Elder Scrolls IV Oblivion Remastered.ico"}, {"name": "The First Berserker Khazan", "size": 52.7, "icon": "./icons/the_first_berserker__khazan_by_darkdreammare_dkvvzpn.ico"}, {"name": "THE HOUSE OF THE DEAD 2 Remake", "size": 5.11, "icon": "./icons/THE HOUSE OF THE DEAD 2 Remake.ico"}, {"name": "The Midnight Walk - GoldBerg", "size": 17.3, "icon": "./icons/the midnight walk.ico"}, {"name": "The Outer Worlds 2", "size": 77.0, "icon": "./icons/the_outer_worlds_2_by_darkdreammare_djxecwe-pre.ico"}, {"name": "The Precinct", "size": 7.4, "icon": "./icons/The Precinct.ico"}, {"name": "The Quarry", "size": 48.8, "icon": "./icons/the quarry.ico"}, {"name": "The Sims 4", "size": 53.6, "icon": "./icons/the_sims_4___icon_by_blagoicons_da405md.ico"}, {"name": "The Sinking City 2", "size": 48.7, "icon": "./icons/the_sinking_city_2_ico_by_nc831_by_darknc831_dmnhk5w-pre.ico"}, {"name": "The Walking Dead - Definitive Series", "size": 46.1, "icon": "./icons/The Walking Dead Definitive Series.ico"}, {"name": "The Walking Dead - Destinies", "size": 57.1, "icon": "./icons/The Walking Dead - Destinies.ico"}, {"name": "The Witcher 2 - Enhanced Edition", "size": 19.6, "icon": "./icons/the_witcher_2___desktop_icon_by_jolu42_dhl03mm-375w-2x.ico"}, {"name": "The Witcher 3 Wild Hunt Remastered", "size": 60.0, "icon": "./icons/The Witcher 3 Wild Hunt Remastered.ico"}, {"name": "The Witcher 3 Wild Hunt- Complete Edition", "size": 56.6, "icon": "./icons/The Witcher 3 Wild Hunt Remastered.ico"}, {"name": "TMNT - Out of the Shadows", "size": 2.8, "icon": "./icons/TMNT Out of the Shadows.ico"}, {"name": "Tom Clancy's Ghost Recon - Wildlands", "size": 81.0, "icon": "./icons/tom_clancy_s_ghost_recon__wildlands_icon_ico_by_hatemtiger_dfnirkk-fullview.ico"}, {"name": "Total Overdose", "size": 1.45, "icon": "./icons/Total Overdose.ico"}, {"name": "Total War - PHARAOH DYNASTIES", "size": 77.2, "icon": "./icons/total_war_pharaoh_icon_by_hatemtiger_dgk84ty-375w-2x.ico"}, {"name": "Total War - Rome 2", "size": 33.1, "icon": "./icons/Total War Rome 2.ico"}, {"name": "Total War ATTILA", "size": 21.2, "icon": "./icons/total_war_attila_by_da_gamecovers_dfu7sn6.ico"}, {"name": "Total War Three Kingdoms", "size": 29.0, "icon": "./icons/Total War Three Kingdoms.ico"}, {"name": "Tropico 6", "size": 23.7, "icon": "./icons/Tropico 6.ico"}, {"name": "UNCHARTED - Legacy of Thieves Collection", "size": 99.5, "icon": "./icons/uncharted_legacy_of_thieves_collection_folder_icon_by_ans0sama_dfhe8wc-375w-2x.ico"}, {"name": "Until Dawn", "size": 58.6, "icon": "./icons/Until Dawn.ico"}, {"name": "Vampire - The Masquerade - Bloodlines 2", "size": 24.6, "icon": "./icons/Vampire The Masquerade Bloodlines 2.ico"}, {"name": "Vampyr", "size": 14.2, "icon": "./icons/Vampyr.ico"}, {"name": "Wolfenstein - Youngblood", "size": 36.9, "icon": "./icons/wolfenstein_youngblood_icon_ico_by_hatemtiger_dfkv0hw-375w-2x.ico"}, {"name": "Wolfenstein II", "size": 58.7, "icon": "./icons/Wolfenstein II.ico"}, {"name": "Wolfenstein The New Order", "size": 43.2, "icon": "./icons/wolfenstein_the_new_order_desktop_icon_by_jolu42_dhj8oir-375w-2x.ico"}, {"name": "Wolfenstein The Old Blood", "size": 36.4, "icon": "./icons/Wolfenstein The Old Blood.ico"}, {"name": "Yakuza Kiwami 2 2025", "size": 25.3, "icon": "./icons/yakuza kiwimi 2.ico"}, {"name": "Zombie Army 4 Dead War", "size": 62.4, "icon": "./icons/Zombie Army 4 Dead War.ico"}, {"name": "Anno 1800", "size": 92.1, "icon": "./icons/anno_1800_png_icon_s7_by_sidyseven_ddsj5le-375w-2x.ico"}, {"name": "Automobilista 2", "size": 116.0, "icon": "./icons/automobilista 2.ico"}, {"name": "Broken Arrow", "size": 89.2, "icon": "./icons/broken_arrow_vanguard_icon__by_hatemtiger_dk0xzdl-fullview.ico"}, {"name": "Call to Arms - GoH - Ostfront", "size": 75.2, "icon": "./icons/Call to Arms - GoH - Ostfront.ico"}, {"name": "CarX Street", "size": 19.2, "icon": "./icons/carx_street_pc_ico_by_nc831_by_darknc831_dltscrz-pre.ico"}, {"name": "Chaos on Wheels", "size": 27.1, "icon": "./icons/Chaos on Wheels.ico"}, {"name": "CityDriver", "size": 22.8, "icon": "./icons/CityDriver.ico"}, {"name": "CODE VEIN", "size": 31.0, "icon": "./icons/CODE VEIN .ico"}, {"name": "Contraband Police", "size": 12.0, "icon": "./icons/contraband_police_icon_by_hatemtiger_dfrsynu-375w-2x.ico"}, {"name": "DIRT 5", "size": 38.8, "icon": "./icons/dirt_5_icon_ico_by_hatemtiger_dfq2ua3-375w-2x.ico"}, {"name": "Disney Infinity - Gold Collection", "size": 24.8, "icon": "./icons/Disney Infinity - Gold Collection.ico"}, {"name": "Ebola Village", "size": 24.5, "icon": "./icons/ebola village.ico"}, {"name": "Echoes of Yi - Samsara", "size": 23.4, "icon": "./icons/Echoes of Yi - Samsara .ico"}, {"name": "Empire of the Ants", "size": 39.5, "icon": "./icons/empire_of_the_ants__by_r3djok3r1_dj86ctq-375w-2x.ico"}, {"name": "Enemy Front", "size": 8.2, "icon": "./icons/enemy_front_icon_by_hatemtiger_dh7np3w-fullview.ico"}, {"name": "F.E.A.R. 2", "size": 14.7, "icon": "./icons/f_e_a_r_2_project_origin_icon_by_dudekpro_d7etl91-375w-2x.ico"}, {"name": "F.E.A.R. 3", "size": 4.1, "icon": "./icons/f_e_a_r_3_by_lexiloo826_dktsrrd-pre.ico"}, {"name": "F.E.A.R. Platinum Collection", "size": 14.6, "icon": "./icons/f_e_a_r_2005_game_icon_by_jolu42_dby1wu1-375w-2x.ico"}, {"name": "Fast and Furious Crossroads", "size": 83.5, "icon": "./icons/Fast and Furious Crossroads.ico"}, {"name": "Frostpunk 2", "size": 13.0, "icon": "./icons/frostpunk 2.ico"}, {"name": "GreedFall", "size": 19.8, "icon": "./icons/greedfall_the_dying_world_icon_by_hatemtiger_dlo0ldc-375w-2x.ico"}, {"name": "Highway Police Simulator", "size": 23.5, "icon": "./icons/highway_police_simulator_icon__by_hatemtiger_diqmbb9-375w-2x.ico"}, {"name": "INDIKA", "size": 48.4, "icon": "./icons/indika.ico"}, {"name": "Insurgency - Sandstorm", "size": 40.6, "icon": "./icons/Insurgency - Sandstorm.ico"}, {"name": "Kona II - Brume", "size": 28.4, "icon": "./icons/kona brume.ico"}, {"name": "MOUSE - P.I. For Hire", "size": 9.8, "icon": "./icons/mouse_p_i_for_hire_icon_by_coldgloom_dlw0np0-375w-2x.ico"}, {"name": "Remnant 2", "size": 70.0, "icon": "./icons/remnant 2 .ico"}, {"name": "Remnant From the Ashes Subject", "size": 35.3, "icon": "./icons/remnan from the ashes.ico"}, {"name": "Satisfactory", "size": 25.2, "icon": "./icons/satisfactory___icon_by_baiiker_dfpa54f-fullview.ico"}, {"name": "SpongeBob SquarePants - Titans of the Tide", "size": 9.8, "icon": "./icons/spongebob_squarepants_titans_of_the_tide_icon_by_hatemtiger_dlxtjyf-375w-2x.ico"}, {"name": "Streamer Life Simulator", "size": 5.2, "icon": "./icons/streamer life .ico"}, {"name": "Street Fighter 6", "size": 93.7, "icon": "./icons/Street Fighter 6.ico"}, {"name": "Terminator - Resistance", "size": 28.1, "icon": "./icons/Terminator.ico"}, {"name": "The Alters", "size": 48.0, "icon": "./icons/the_alters_icon_by_sergeywind_djyv3hu-fullview.ico"}, {"name": "The Beast Inside", "size": 25.2, "icon": "./icons/the_beast_inside_1_game_icon_512x512__by_m_1618_dcyg4bv-375w-2x.ico"}, {"name": "The Lord of the Rings Gollum", "size": 44.7, "icon": "./icons/the_lord_of_the_rings_gollumg_by_hatemtiger_dg0sl4a.ico"}, {"name": "The Park", "size": 9.22, "icon": "./icons/The Park.ico"}, {"name": "Transformers - Rise of the Dark Spark", "size": 9.2, "icon": "./icons/transformers_rise_of_the_dark_spark___icon_by_blagoicons_d9xop2c.ico"}, {"name": "Way of the Hunter", "size": 23.1, "icon": "./icons/Way of the Hunter.ico"}, {"name": "Winter Survival", "size": 11.1, "icon": "./icons/ark_survival_evolved_by_alchemist10_d8w51jo-375w-2x.ico"}];
-    const PRICE_PER_GB_EGP = 0.40; // 40 قرش = 0.40 جنيه
+    const GAMES = [{"name": "007 First Light", "size": 53.4, "icon": "./icons/007 first light_ico by_nc831_by_darknc831_dlzy457-pre.ico"}, {"name": "A Plague Tale - Requiem", "size": 47.2, "icon": "./icons/a plague tale requiem.ico"}, {"name": "A Plague Tale - Resonance Legacy", "size": 76.0, "icon": "./icons/A Plague Tale - Resonance Legacy.ico"}, {"name": "A Plague Tale Innocence", "size": 41.5, "icon": "./icons/a plague tale innonace.ico"}, {"name": "Alan Wake 2", "size": 110.0, "icon": "./icons/alan wake 2.ico"}, {"name": "Alan Wake Remastered", "size": 37.8, "icon": "./icons/alan_wake_icon_v2_by_andonovmarko_da8ftgh.ico"}, {"name": "Alan Wake", "size": 8.75, "icon": "./icons/alan_wake_icon_v2_by_andonovmarko_da8ftgh.ico"}, {"name": "Alone in the Dark", "size": 28.0, "icon": "./icons/alone in the dark.ico"}, {"name": "ARK - Survival Evolved", "size": 48.0, "icon": "./icons/ark_survival_evolved_by_alchemist10_d8w51jo-375w-2x.ico"}, {"name": "Assassin Creed Black Flag Resynced", "size": 66.2, "icon": "./icons/Assassin Creed Black Flag Resynced.ico"}, {"name": "Assassin's Creed", "size": 6.5, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassin's Creed 3 - Remastered", "size": 39.3, "icon": "./icons/assassin_s_creed_3___remastered_icon_by_kiramaru_kun_dd503tz-fullview.ico"}, {"name": "Assassin's Creed IV Black Flag", "size": 14.0, "icon": "./icons/assassin_s_creed_iv_black_flag_game_icon_by_moka07fbi_di3a300-375w-2x.ico"}, {"name": "Assassin's Creed Rogue", "size": 11.6, "icon": "./icons/Assassin's Creed Rogue.ico"}, {"name": "Assassin's Creed Syndicate", "size": 62.1, "icon": "./icons/Assassin's Creed Syndicate .ico"}, {"name": "Assassin's Creed Unity", "size": 42.5, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassins Creed Brotherhood", "size": 5.8, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassins Creed Chronicles", "size": 6.72, "icon": "./icons/assassins creed chronicles.ico"}, {"name": "Assassins Creed Origins", "size": 69.0, "icon": "./icons/assissans creed origins .ico"}, {"name": "Assassins Creed Revelations", "size": 6.3, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassins Creed Valhalla - Ultimate Edition", "size": 144.0, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assassin’s Creed Mirage – Master Assassin Edition", "size": 62.4, "icon": "./icons/Assassin’s Creed Mirage Master Assassin Edition.ico"}, {"name": "Assassin’s Creed Odyssey – Ultimate Edition", "size": 90.0, "icon": "./icons/Assassin’s Creed Odyssey Ultimate Edition.ico"}, {"name": "Assassin’s Creed Shadows", "size": 175.0, "icon": "./icons/Assassin's Creed.ico"}, {"name": "Assetto Corsa Competizione", "size": 14.1, "icon": "./icons/assetto_corsa_competizione_icon_ico_by_hatemtiger_dfq944a.ico"}, {"name": "Atomic-Heart", "size": 79.9, "icon": "./icons/Atomic Heart.ico"}, {"name": "Batman - Arkham Asylum", "size": 8.0, "icon": "./icons/batman_arkham_asylum_ico_by_nc831_by_darknc831_dkbat5v-pre.ico"}, {"name": "Batman - Arkham City", "size": 17.0, "icon": "./icons/Batman Arkham City.ico"}, {"name": "Batman - Arkham Knight Batman Arkham Knigh 2015", "size": 52.2, "icon": "./icons/batman___arkham_knight_icon_v1_by_andonovmarko_datf6ep-375w-2x.ico"}, {"name": "Batman - TEW - TTS - Shadows", "size": 32.5, "icon": "./icons/Batman - TEW - TTS - Shadows .ico"}, {"name": "Batman - The Telltale Series", "size": 12.5, "icon": "./icons/batman_the_telltale_series_icon_by_andonovmarko_daf685g-375w-2x.ico"}, {"name": "Batman Arkham Origins Complete Edition", "size": 17.4, "icon": "./icons/batman-arkham-origins-image.ico"}, {"name": "Battlefield 1 [EA files online]", "size": 83.0, "icon": "./icons/Battlefield 1.ico"}, {"name": "Battlefield 1", "size": 30.6, "icon": "./icons/Battlefield 1.ico"}, {"name": "Battlefield 6", "size": 50.6, "icon": "./icons/Battlefield 6.ico"}, {"name": "Battlefield Bad Company 2", "size": 6.3, "icon": "./icons/Battlefield Bad Company 2.ico"}, {"name": "Battlefield Hardline", "size": 50.0, "icon": "./icons/battlefield hardline.ico"}, {"name": "Battlefield IIII", "size": 35.0, "icon": "./icons/battlefield_4_2_by_icomaniac97_dj7r5p3-375w-2x.ico"}, {"name": "Battlefield V", "size": 50.0, "icon": "./icons/battlefield_v_dock_icon_by_outlawninja_dccixn0-375w-2x.ico"}, {"name": "Battlefield-3", "size": 16.1, "icon": "./icons/battlefield_3_by_da_gamecovers_dhp6juq-375w-2x.ico"}, {"name": "Black Myth Wukong", "size": 140.0, "icon": "./icons/Black Myth Wukong.ico"}, {"name": "Call of Duty World at War", "size": 8.03, "icon": "./icons/Call of Duty World at War.ico"}, {"name": "Call of Duty - Black Ops 3", "size": 124.0, "icon": "./icons/call_of_duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico"}, {"name": "Call of Duty - Black Ops 6", "size": 50.0, "icon": "./icons/call of duty black ops 6.ico"}, {"name": "Call of Duty - Black Ops Cold War", "size": 158.0, "icon": "./icons/call_of_duty_black_ops_cold_war_icon_by_hatemtiger_dgdps1z-375w-2x.ico"}, {"name": "Call Of Duty - Black Ops II", "size": 22.1, "icon": "./icons/call of duty black ops 2.ico"}, {"name": "Call of Duty - Ghosts", "size": 29.0, "icon": "./icons/call of duty ghosts.ico"}, {"name": "Call of Duty - Infinite Warfare", "size": 61.6, "icon": "./icons/call of duty infinite warfare.ico"}, {"name": "Call of Duty - Modern Warfare 2019", "size": 94.0, "icon": "./icons/Call of Duty - Modern Warfare 2019.ico"}, {"name": "Call OF Duty - Modern Warfare 2", "size": 5.8, "icon": "./icons/call_of_duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico"}, {"name": "Call of Duty - Modern Warfare 2 CR", "size": 65.0, "icon": "./icons/CoD_Modern_Warfare_2_Remastered_256px.ico"}, {"name": "Call of Duty - Modern Warfare 3", "size": 17.1, "icon": "./icons/Call of Duty - Modern Warfare 3.ico"}, {"name": "Call of Duty - Modern Warfare II", "size": 34.5, "icon": "./icons/call of duty modern warfare II.ico"}, {"name": "Call of Duty - Modern Warfare III 2023", "size": 57.0, "icon": "./icons/modern_warfare_3__2023__icon_by_hatemtiger_dgex647-375w-2x.ico"}, {"name": "Call of Duty - Modern Warfare IIII", "size": 75.0, "icon": "./icons/Call of Duty - Modern Warfare IIII.ico"}, {"name": "Call of Duty - MW Remastered", "size": 43.0, "icon": "./icons/call of duty modern warfare remastered.ico"}, {"name": "Call of Duty - Vanguard", "size": 59.0, "icon": "./icons/call_of_duty__vanguard_by_darkdreammare_djtv54s-pre.ico"}, {"name": "Call of Duty - WWII", "size": 70.0, "icon": "./icons/Call of Duty WWI.ico"}, {"name": "Call Of Duty 1 Full Game", "size": 3.0, "icon": "./icons/call_of_duty_1___icon_by_vincendre_d9h5066.ico"}, {"name": "Call of Duty 4 Modern Warfare", "size": 6.45, "icon": "./icons/call_of_duty_4.ico"}, {"name": "Call of Duty Advanced Warfare", "size": 43.5, "icon": "./icons/call of duty advanced warfare.ico"}, {"name": "Cities - Skylines", "size": 17.4, "icon": "./icons/cities__skylines___icon_by_blagoicons_d8m1bdf.ico"}, {"name": "Cities - Skylines II", "size": 82.5, "icon": "./icons/citiesskylines 2_icon_by_eldiablo_by_deviant5762_dgeg9wh-375w-2x.ico"}, {"name": "Crash Bandicoot 4", "size": 23.5, "icon": "./icons/crash bandicort 4.ico"}, {"name": "Crash Bandicoot N. Sane Trilogy", "size": 29.5, "icon": "./icons/crash bandicort sane trilogy.ico"}, {"name": "Crash Team Racing Nitro-Fueled", "size": 15.0, "icon": "./icons/crash team racing.ico"}, {"name": "Cyberpunk 2077", "size": 85.0, "icon": "./icons/cyberpunk_2077_folder_icon256.ico"}, {"name": "Dark Souls III", "size": 18.6, "icon": "./icons/dark souls 3.ico"}, {"name": "Dark Souls Remastered", "size": 6.9, "icon": "./icons/dark souls remasterd.ico"}, {"name": "Dead Island 2", "size": 45.6, "icon": "./icons/dead_island_2_icon_by_hatemtiger_dg2okj4.ico"}, {"name": "Dead Space 1", "size": 9.25, "icon": "./icons/dead_space_2023_v2_icon_ico_by_hatemtiger_dfk92fq.ico"}, {"name": "Dead Space 2", "size": 9.3, "icon": "./icons/Dead space 2.ico"}, {"name": "Dead Space 3", "size": 12.2, "icon": "./icons/Dead Space 3.ico"}, {"name": "Dead Space Remake (2023} [37.7GB}", "size": 37.7, "icon": "./icons/dead_space_remake_ico_by_nc831_by_darknc831_dliwzbm-pre.ico"}, {"name": "DEATH STRANDING 2", "size": 122.0, "icon": "./icons/DEATH STRANDING 2.ico"}, {"name": "Death Stranding", "size": 57.4, "icon": "./icons/death_stranding_icon_ico_by_momen221_ddu8gbu.ico"}, {"name": "DeathLoop", "size": 26.2, "icon": "./icons/deathloop_icon_by_xalexbossx_df3gv5s-375w-2x.ico"}, {"name": "Detroit - Become Human", "size": 60.0, "icon": "./icons/detroit_become_human___icon_by_blagoicons_ddf85v7.ico"}, {"name": "Directive 8020", "size": 35.5, "icon": "./icons/Directive 8020.ico"}, {"name": "Dirt Rally 2015 SETUP", "size": 44.0, "icon": "./icons/Dirt Rally 2015 SETUP.ico"}, {"name": "DOOM", "size": 46.5, "icon": "./icons/doom.ico"}, {"name": "DOOM Eternal", "size": 90.4, "icon": "./icons/doom eternal.ico"}, {"name": "DOOM The Dark Ages", "size": 99.0, "icon": "./icons/doom dark ages.ico"}, {"name": "EA SPORTS FC 25 }", "size": 55.0, "icon": "./icons/ea_fc_25_icon_folder_by_ahmed2052002_by_ahmed2052002_dhsma3e-pre.ico"}, {"name": "EA Sports FC 26", "size": 59.0, "icon": "./icons/ea_fc_26_icon_folder_by_ahmed2052002_dk5v12y-pre.ico"}, {"name": "EA Sports FC 27", "size": 70.8, "icon": "./icons/ea_fc_27_icon_folder_by_ahmed2052002_dmu8oui-pre.ico"}, {"name": "ELDEN RING", "size": 70.0, "icon": "./icons/elden_ring_icon_by_xalexbossx_df0n6gb-fullview.ico"}, {"name": "ELDEN RING NIGHTREIGN", "size": 26.7, "icon": "./icons/ELDEN RING NIGHTREIGN.ico"}, {"name": "Euro Truck Simulator 2", "size": 31.0, "icon": "./icons/euro truck simulator.ico"}, {"name": "Far Cry - New Dawn", "size": 19.4, "icon": "./icons/Cronos The New Dawn.ico"}, {"name": "Far Cry 2", "size": 3.17, "icon": "./icons/Far Cry 2.ico"}, {"name": "Far Cry 3", "size": 7.76, "icon": "./icons/farcry3_icon_by_sidyseven-d51vmd7.ico"}, {"name": "Far Cry 4", "size": 27.0, "icon": "./icons/far_cry_4___icon_by_blagoicons_d9sqgbo.ico"}, {"name": "Far Cry 5 Gold Edition", "size": 72.5, "icon": "./icons/Far Cry 5 Gold Edition.ico"}, {"name": "Far Cry 6 – Ultimate Edition", "size": 130.0, "icon": "./icons/Far Cry 6 Ultimate Edition.ico"}, {"name": "Far Cry Primal Apex Edition", "size": 19.6, "icon": "./icons/far_cry_primal_icon_ico_by_hatemtiger_dfcm5x2-375w-2x.ico"}, {"name": "FIFA 14", "size": 7.5, "icon": "./icons/fifa_14_icon_by_moka07fbi_dhuzidl-375w-2x (1).ico"}, {"name": "FIFA 16", "size": 14.4, "icon": "./icons/FIFA 16.ico"}, {"name": "FIFA 17", "size": 28.6, "icon": "./icons/fifa_17_icon___marco_reus_by_mocmn_dalp5nl-375w-2x.ico"}, {"name": "FIFA 18", "size": 34.1, "icon": "./icons/fifa 18.ico"}, {"name": "FIFA 19", "size": 35.0, "icon": "./icons/fifa_19___icon_by_blagoicons_dce2z9b.ico"}, {"name": "FIFA 20", "size": 10.0, "icon": "./icons/FIFA 20.ico"}, {"name": "FIFA 21", "size": 41.4, "icon": "./icons/FIFA 21.ico"}, {"name": "FIFA 22", "size": 45.0, "icon": "./icons/FIFA 22.ico"}, {"name": "FIFA 23", "size": 50.0, "icon": "./icons/fifa 23.ico"}, {"name": "FlatOut 4 - Total Insanity", "size": 6.66, "icon": "./icons/flatout_4_total_insanity_by_pooterman_daxpmgn-375w-2x.ico"}, {"name": "Forza Horizon 4", "size": 88.0, "icon": "./icons/forza horizon 4.ico"}, {"name": "Forza Horizon 5", "size": 145.0, "icon": "./icons/forza_horizon_5_v2_icon_ico_by_hatemtiger_dfdkwm4-375w-2x.ico"}, {"name": "Forza Horizon 6", "size": 155.0, "icon": "./icons/forza_horizon_6_icon_by_hatemtiger_dlcqsgk-375w-2x.ico"}, {"name": "Forza Motorsport", "size": 117.0, "icon": "./icons/forza_motorsport_8_icon_by_hatemtiger_dgc0gx5.ico"}, {"name": "Ghost of Tsushima", "size": 52.1, "icon": "./icons/ghost_of_tsushima_icon_by_xalexbossx_dh0h8wn-fullview.ico"}, {"name": "Ghostrunner", "size": 34.0, "icon": "./icons/ghostrunner.ico"}, {"name": "Ghostrunner 2", "size": 69.0, "icon": "./icons/ghost runner 2.ico"}, {"name": "God of War 2018", "size": 61.0, "icon": "./icons/God of War 2018.ico"}, {"name": "God of War III Remastered", "size": 45.7, "icon": "./icons/god of war 3.ico"}, {"name": "God of War Ragnarok", "size": 160.0, "icon": "./icons/God of War Ragnarok.ico"}, {"name": "Grounded", "size": 9.6, "icon": "./icons/grounded_pc_game_icon_by_jikooxie_de8f6we.ico"}, {"name": "Grounded2", "size": 30.0, "icon": "./icons/Grounded_2_cover.ico"}, {"name": "GTAV ONLINE EPIC GAMES FILES", "size": 120.0, "icon": "./icons/gta_v_icon__by_andonovmarko_d8jgb6a-375w-2x.ico"}, {"name": "Hello Neighbor 2", "size": 14.2, "icon": "./icons/hello_neighbor_2_icon_ico_by_hatemtiger_dfjputt-fullview.ico"}, {"name": "HITMAN - World of Assassination", "size": 75.5, "icon": "./icons/hitman_2016_dock_icon_by_outlawninja_da4slp8-375w-2x.ico"}, {"name": "Hitman Blood Money 3", "size": 4.1, "icon": "./icons/hitman 3.ico"}, {"name": "Hitman III", "size": 55.0, "icon": "./icons/hitman 3.ico"}, {"name": "Horizon - Forbidden West CE", "size": 126.0, "icon": "./icons/horizon forbbidan west.ico"}, {"name": "Horizon - Zero Dawn Remastered", "size": 99.0, "icon": "./icons/horizon__zero_dawn___remastered_icon__by_hatemtiger_digxylb-fullview.ico"}, {"name": "Human - Fall Flat", "size": 5.0, "icon": "./icons/human fall flat.ico"}, {"name": "JUMP FORCE", "size": 14.7, "icon": "./icons/jump_force_icon_ico_by_momen221_ddre5oc.ico"}, {"name": "Lies of P", "size": 59.6, "icon": "./icons/lies_of_p_icon_by_xalexbossx_dg56fop-fullview.ico"}, {"name": "Mafia 3 - Definitive Edition", "size": 46.0, "icon": "./icons/Mafia 3 Definitive Edition.ico"}, {"name": "Mafia II", "size": 5.8, "icon": "./icons/Mafia II Definitive Edition.ico"}, {"name": "Mafia II - Definitive Edition", "size": 33.3, "icon": "./icons/Mafia II Definitive Edition.ico"}, {"name": "Mafia The Old Country", "size": 45.5, "icon": "./icons/Mafia The Old Country.ico"}, {"name": "Mafia.Definitive.Edition", "size": 39.0, "icon": "./icons/Mafia Definitive Edition.ico"}, {"name": "Marvels Avengers The Definitive Edition", "size": 147.0, "icon": "./icons/Marvels Avengers The Definitive Edition.ico"}, {"name": "Marvels Guardians of the Galaxy", "size": 67.8, "icon": "./icons/Marvel's Guardians of the Galaxy [512].ico"}, {"name": "Medal of Honor Warfighter", "size": 19.0, "icon": "./icons/Medal of Honor Warfighter.ico"}, {"name": "Medal Of Honor", "size": 7.6, "icon": "./icons/Medal of Honor Warfighter.ico"}, {"name": "Mortal Kombat 1", "size": 162.0, "icon": "./icons/Mortal Kombat 1.ico"}, {"name": "Mortal Kombat 11", "size": 101.0, "icon": "./icons/mortal kombat 11.ico"}, {"name": "Mortal Kombat XL", "size": 37.1, "icon": "./icons/mortal_kombat_xl_icon_by_andonovmarko_db2s3pr-375w-2x.ico"}, {"name": "Need for Speed - Hot Pursuit Remastered", "size": 27.7, "icon": "./icons/Need for Speed Hot Pursuit Remastered.ico"}, {"name": "Need for Speed - Most Wanted", "size": 5.38, "icon": "./icons/Need For Speed Rivals.ico"}, {"name": "Need for Speed Heat", "size": 30.6, "icon": "./icons/need_for_speed___heat_icon_by_andonovmarko_de08sh4-375w-2x.ico"}, {"name": "Need For Speed Payback", "size": 27.7, "icon": "./icons/need_for_speed_payback_icon_by_andonovmarko_ddc3iq5-375w-2x.ico"}, {"name": "Need For Speed Rivals", "size": 10.0, "icon": "./icons/Need For Speed Rivals.ico"}, {"name": "Need For Speed The Run", "size": 15.3, "icon": "./icons/need_for_speed_the_run_icon_by_mohitg_d4inswu-375w-2x.ico"}, {"name": "Need for Speed Underground 2", "size": 1.7, "icon": "./icons/need_for_speed_underground_2_icon_by_hatemtiger_dgy25tr-375w-2x.ico"}, {"name": "NFS Unbound", "size": 30.4, "icon": "./icons/NFS Unbound.ico"}, {"name": "Outlast 2", "size": 24.9, "icon": "./icons/outlast_2_dock_icon_by_lexiloo826_dl2hrnh-pre.ico"}, {"name": "Outlast", "size": 5.57, "icon": "./icons/outlast___icon_by_blagoicons_d6katx7.ico"}, {"name": "Pro Evolution Soccer 2013", "size": 9.0, "icon": "./icons/pes_2013_icon__2__by_pup73_d5fysyl-375w-2x.ico"}, {"name": "Pro Evolution Soccer 2016", "size": 6.8, "icon": "./icons/pro_evolution_soccer_2016_icon_by_ezevig_d9a7bsm-414w-2x.ico"}, {"name": "Pro Evolution Soccer 2017", "size": 6.1, "icon": "./icons/pro_evolution_soccer_2017_icon_by_ezevig_dahoeqb-pre.ico"}, {"name": "Pro Evolution Soccer 2018", "size": 21.0, "icon": "./icons/pro_evolution_soccer_2018_by_pooterman_dbob7hl-375w-2x.ico"}, {"name": "Pro Evolution Soccer 2019 ZAZIX", "size": 24.0, "icon": "./icons/pes_2019_dock_icon_by_kiramaru_kun_dcldh1m-375w-2x.ico"}, {"name": "Pro Evolution Soccer 2020", "size": 31.0, "icon": "./icons/efootball_pes_2020_icon_by_kiramaru_kun_ddg3fms-375w-2x.ico"}, {"name": "Pro Evolution Soccer 2021", "size": 33.8, "icon": "./icons/Pro Evolution Soccer 2021.ico"}, {"name": "Prototype", "size": 7.8, "icon": "./icons/prototype 1.ico"}, {"name": "Prototype 2", "size": 9.8, "icon": "./icons/prototype 2.ico"}, {"name": "REANIMAL", "size": 14.5, "icon": "./icons/REANIMAL.ico"}, {"name": "Red Dead Redemption 1", "size": 9.7, "icon": "./icons/red_dead_redemption_icon_by_hatemtiger_dha4q7n-300w.ico"}, {"name": "Red Dead Redemption 2", "size": 117.0, "icon": "./icons/Red Dead Redemption 2.ico"}, {"name": "Resident Evil - Operation Raccoon City", "size": 9.36, "icon": "./icons/Resident Evil Operation Raccoon City.ico"}, {"name": "Resident Evil - Revelations", "size": 7.1, "icon": "./icons/Resident Evil Revelations.ico"}, {"name": "Resident Evil 2", "size": 25.0, "icon": "./icons/resident_evil_2_remake_icon_v2_by_andonovmarko_dcitfum-375w-2x.ico"}, {"name": "Resident Evil 3", "size": 24.0, "icon": "./icons/resident_evil_3_remake_icon_by_andonovmarko_ddmqcre-375w-2x.ico"}, {"name": "Resident Evil 4 Remake Gold Edition", "size": 69.5, "icon": "./icons/Resident Evil 4 Remake Gold Edition.ico"}, {"name": "Resident Evil 5 - Gold Edition", "size": 20.2, "icon": "./icons/resident_evil_5_gold_edition_icon_2_by_residentevil2023_djr7aey-pre.ico"}, {"name": "Resident Evil 6", "size": 14.0, "icon": "./icons/resident evil 6.ico"}, {"name": "Resident Evil 7 - Biohazard Gold Edition", "size": 37.5, "icon": "./icons/resident_evil_7__biohazard_icon_ico_by_hatemtiger_dflef4z.ico"}, {"name": "Resident Evil 8 Village", "size": 37.0, "icon": "./icons/Resident Evil 8 Village.ico"}, {"name": "RESIDENT EVIL 9 Requiem", "size": 77.0, "icon": "./icons/RESIDENT EVIL 9 Requiem.ico"}, {"name": "Resident Evil HD", "size": 12.2, "icon": "./icons/resident evil hd.ico"}, {"name": "Resident Evil Revelations 2", "size": 16.4, "icon": "./icons/Resident Evil Revelations 2.ico"}, {"name": "RoboCop Rogue City Unfinished Business", "size": 35.8, "icon": "./icons/RoboCop Rogue City Unfinished Business.ico"}, {"name": "Ryse - Son of Rome", "size": 24.1, "icon": "./icons/ryse son of rome.ico"}, {"name": "Samson", "size": 13.0, "icon": "./icons/Samson.ico"}, {"name": "Sid Meier's Civilization 6", "size": 15.0, "icon": "./icons/Sid Meier's Civilization 6.ico"}, {"name": "SIFU", "size": 19.1, "icon": "./icons/sifu.ico"}, {"name": "Silent Hill 2", "size": 34.2, "icon": "./icons/silent hill 2.ico"}, {"name": "Silent Hill Townfall", "size": 69.6, "icon": "./icons/Silent Hill. Townfall [256].ico"}, {"name": "Sim American Truck 2016", "size": 10.6, "icon": "./icons/sim american truck.ico"}, {"name": "Sniper Elite 3", "size": 25.3, "icon": "./icons/Sniper Ghost Warrior 3.ico"}, {"name": "Sniper Elite 4", "size": 61.1, "icon": "./icons/Sniper Elite 4.ico"}, {"name": "Sniper Elite 5", "size": 65.0, "icon": "./icons/Sniper Elite 5 [512].ico"}, {"name": "Sniper Elite Resistance", "size": 70.0, "icon": "./icons/sniper_elite_resistance_ico_by_nc831_by_darknc831_dlpqopi-pre.ico"}, {"name": "Sniper Elite V2 Remastered 2019", "size": 6.0, "icon": "./icons/Sniper Elite V2 Remastered 2019.ico"}, {"name": "Sons Of The Forest", "size": 13.4, "icon": "./icons/the forest.ico"}, {"name": "South of Midnight", "size": 66.2, "icon": "./icons/south_of_midnight_ico_by_nc831__logo_updated__by_darknc831_djirx8o-pre.ico"}, {"name": "SP Football Life 2026", "size": 115.0, "icon": "./icons/SP Football Life 2026.ico"}, {"name": "SP Football Life 2027", "size": 76.6, "icon": "./icons/SP Football Life 2027.ico"}, {"name": "Spec Ops - The Line", "size": 7.0, "icon": "./icons/spec_ops__the_line__v3_by_saif96_dh2vszw-pre.ico"}, {"name": "Spider Man Marvels 2", "size": 107.0, "icon": "./icons/The Amazing Spider Man 2.ico"}, {"name": "Spider-Man Miles Morales", "size": 48.3, "icon": "./icons/marvel_s_spider_man_miles_morales_folder_icon_by_w_by_hassaneloll_dgacs5p-375w-2x.ico"}, {"name": "Spider-man Remastered", "size": 66.4, "icon": "./icons/marvel_s_spider_man_remastered_icon_ico_by_hatemtiger_dfih8sb-375w-2x.ico"}, {"name": "Star Wars - Battlefront 2", "size": 76.6, "icon": "./icons/star wars battlefront 2.ico"}, {"name": "STAR WARS - Galactic Racer", "size": 38.5, "icon": "./icons/star_wars_galactic_racer_by_pooterman_dmz3mgw-375w-2x.ico"}, {"name": "STAR WARS Jedi - Survivor", "size": 121.0, "icon": "./icons/star was jedi survivor.ico"}, {"name": "Star Wars Jedi Fallen Order", "size": 55.8, "icon": "./icons/star wars jedi fallen order.ico"}, {"name": "Star Wars Outlaws", "size": 71.9, "icon": "./icons/star wars outlaws.ico"}, {"name": "StellarBlade", "size": 60.5, "icon": "./icons/stellar_blade_icon_by_andonovmarko_djxh1do-375w-2x.ico"}, {"name": "Stray", "size": 7.11, "icon": "./icons/Stray [256].ico"}, {"name": "Stronghold - Definitive Edition", "size": 3.7, "icon": "./icons/Stronghold Crusader Definitive Edition.ico"}, {"name": "Stronghold - Warlords", "size": 9.3, "icon": "./icons/Stronghold Warlords.ico"}, {"name": "Stronghold Crusader - Definitive Edition", "size": 5.8, "icon": "./icons/Stronghold Crusader Definitive Edition.ico"}, {"name": "Stronghold Crusader 2 - The Jackal and The Khan", "size": 3.4, "icon": "./icons/stronghold_crusader_definitive_edition_icon__by_hatemtiger_dk5ca1p-375w-2x.ico"}, {"name": "TEKKEN 7", "size": 79.5, "icon": "./icons/tekken 7.ico"}, {"name": "TEKKEN 8", "size": 88.0, "icon": "./icons/tekken_8_icon_by_andonovmarko_dgae8j1-375w-2x.ico"}, {"name": "The Evil Within", "size": 36.1, "icon": "./icons/The Evil Within.ico"}, {"name": "The Evil Within 2", "size": 26.7, "icon": "./icons/the_evil_within_2_icon_by_andonovmarko_dbnq3uw-375w-2x.ico"}, {"name": "The Forest", "size": 8.9, "icon": "./icons/the forest.ico"}, {"name": "The House of The Dead - Remake", "size": 8.0, "icon": "./icons/dead_space_remake_ico_by_nc831_by_darknc831_dliwzbm-pre.ico"}, {"name": "The Last of Us - Part II Remastered", "size": 86.0, "icon": "./icons/the_last_of_us_part_ii_remastered__v3_by_saif96_dgkv6nu-pre.ico"}, {"name": "The Last of Us 1", "size": 85.0, "icon": "./icons/the_last_of_us_part_i_icon_by_hatemtiger_dfszinn.ico"}, {"name": "The Legend of Zelda Breath of the Wild", "size": 15.2, "icon": "./icons/The Legend of Zelda Breath of the Wild.ico"}, {"name": "The Tomb Raider - Rise", "size": 19.5, "icon": "./icons/rise_of_the_tomb_raider_icon_by_cedry2kio_dadggw8-375w-2x.ico"}, {"name": "The Tomb Raider - Shadow", "size": 35.8, "icon": "./icons/shadow_of_the_tomb_raider_icon_by_andonovmarko_dcccw75-375w-2x.ico"}, {"name": "Tomb Raider - Definitive Edition", "size": 16.2, "icon": "./icons/tomb_raider_goty_edition_icon_v2_by_hatemtiger_dfsumtq.ico"}, {"name": "UNRAVEL 1", "size": 3.0, "icon": "./icons/unravel_icon_by_andonovmarko_db2s3m3-375w-2x.ico"}, {"name": "UNRAVEL 2", "size": 5.0, "icon": "./icons/unravel_2_icon_ico_by_hatemtiger_dfnoupm-375w-2x.ico"}, {"name": "Watch Dogs 1", "size": 16.5, "icon": "./icons/watch dogs 1.ico"}, {"name": "Watch Dogs 2", "size": 47.4, "icon": "./icons/watch dogs 2.ico"}, {"name": "Watch Dogs Legion", "size": 54.8, "icon": "./icons/watch dogs legion.ico"}, {"name": "World War Z", "size": 72.4, "icon": "./icons/world war z.ico"}, {"name": "Wuchang Fallen Feathers", "size": 46.4, "icon": "./icons/Wuchang Fallen Feathers.ico"}, {"name": "WWE 2k16", "size": 43.4, "icon": "./icons/wwe_2k16_v1_by_saif96_d9e6kne-375w-2x.ico"}, {"name": "WWE 2K17 Digital Deluxe Edition", "size": 51.8, "icon": "./icons/WWE2K17_x64_0.ico"}, {"name": "WWE 2K19", "size": 49.2, "icon": "./icons/wwe 2k 19.ico"}, {"name": "WWE 2K20", "size": 50.8, "icon": "./icons/wwe_2k20_icon_by_xalexbossx_dehre1g-375w-2x.ico"}, {"name": "WWE 2K22", "size": 49.0, "icon": "./icons/wwe_2k22_by_msx2p_df71n5j-375w-2x.ico"}, {"name": "WWE 2K23", "size": 73.2, "icon": "./icons/wwe 2k 23.ico"}, {"name": "WWE 2K24", "size": 94.5, "icon": "./icons/wwe 2k 24.ico"}, {"name": "WWE 2K25", "size": 98.5, "icon": "./icons/wwe 2k 25.ico"}, {"name": "WWE 2K26", "size": 109.0, "icon": "./icons/wwe_2k26_icon_folder_by_ahmed2052002_dlglg78-pre.ico"}, {"name": "A Quiet Place - The Road Ahead", "size": 37.6, "icon": "./icons/A Quiet Place The Road Ahead.ico"}, {"name": "A Total War Saga ToB", "size": 12.5, "icon": "./icons/a total war saga.ico"}, {"name": "A Way Out", "size": 21.0, "icon": "./icons/a_way_out_icon_by_andonovmarko_dbnrcma-375w-2x.ico"}, {"name": "AEW - Fight Forever", "size": 17.1, "icon": "./icons/AEW Fight Forever.ico"}, {"name": "Age of Empires - Definitive Edition", "size": 11.6, "icon": "./icons/Age of Empires Definitive Edition.ico"}, {"name": "Age of Empires II - Definitive Edition", "size": 20.8, "icon": "./icons/age of empires 2 defintive edition.ico"}, {"name": "Age of Empires III - Definitive Edition", "size": 45.0, "icon": "./icons/Age of Empires III - Definitive Edition.ico"}, {"name": "Age of Empires IV", "size": 40.0, "icon": "./icons/Age of Empires IV.ico"}, {"name": "Age of Mythology - Retold", "size": 28.8, "icon": "./icons/Age of Mythology Retold.ico"}, {"name": "Age.of.EmpiresII.HD", "size": 5.0, "icon": "./icons/Age of Empires Definitive Edition.ico"}, {"name": "Alien - Isolation", "size": 28.1, "icon": "./icons/alien_isolation_icon_by_ru_devlin_d8z2n4h-375w-2x.ico"}, {"name": "Alien - Rogue Incursion EE", "size": 19.8, "icon": "./icons/Alien Rogue Incursion EE.ico"}, {"name": "Aliens - Dark Descent", "size": 55.3, "icon": "./icons/Aliens Dark Descent.ico"}, {"name": "Aliens - Fireteam Elite 2", "size": 29.5, "icon": "./icons/aliens_fireteam_elite_2_by_pooterman_dmphadv-375w-2x.ico"}, {"name": "Amnesia - The Bunker", "size": 16.3, "icon": "./icons/Amnesia The Bunker ICO by NC831.ico"}, {"name": "Arma 3", "size": 151.0, "icon": "./icons/arma 3.ico"}, {"name": "Atomfall", "size": 73.5, "icon": "./icons/atomfall_ico_by_nc831_by_darknc831_dji5md9-pre.ico"}, {"name": "Attack on Titan 2", "size": 24.3, "icon": "./icons/Attack on Titan 2.ico"}, {"name": "Attack on Titan Wings of Freedom", "size": 17.5, "icon": "./icons/Attack on Titan Wings of Freedom.ico"}, {"name": "Avatar Frontiers of Pandora", "size": 126.0, "icon": "./icons/Avatar Frontiers of Pandora.ico"}, {"name": "Back 4 Blood", "size": 46.3, "icon": "./icons/back 4 blood.ico"}, {"name": "Backrooms - Realm of Shadows", "size": 17.0, "icon": "./icons/Backrooms Realm of Shadows.ico"}, {"name": "Baldur's Gate 3", "size": 143.0, "icon": "./icons/Baldur's Gate 3.ico"}, {"name": "Beast of Reincarnation", "size": 30.3, "icon": "./icons/beast_of_reincarnation_by_nc831_reworked__by_darknc831_dnfc8s5-pre.ico"}, {"name": "Beyond Two Souls", "size": 43.3, "icon": "./icons/Beyond Two Souls.ico"}, {"name": "BioShock Infinite", "size": 17.1, "icon": "./icons/BioShock Infinite.ico"}, {"name": "BioShock", "size": 5.36, "icon": "./icons/BioShock.ico"}, {"name": "BLACKWOOD", "size": 24.5, "icon": "./icons/BLACKWOOD.ico"}, {"name": "Bloodborne PC", "size": 31.5, "icon": "./icons/bloodborne_icon__by_kellinquinno_dl9qkr0.ico"}, {"name": "blur", "size": 7.3, "icon": "./icons/blur_icon_by_thatoe_d4gswo0-375w-2x (1).ico"}, {"name": "Borderlands 2 - Remastered", "size": 23.6, "icon": "./icons/Borderlands 2 Remastered.ico"}, {"name": "Borderlands 3 58.1 GB", "size": 58.1, "icon": "./icons/Borderlands 3.ico"}, {"name": "Borderlands 4", "size": 128.0, "icon": "./icons/borderlands_4_icon_by_hatemtiger_dkn42d2-375w-2x.ico"}, {"name": "Brothers A Tale of Two Sons Remake", "size": 28.4, "icon": "./icons/Brothers A Tale of Two Sons Remake.ico"}, {"name": "Bully", "size": 9.6, "icon": "./icons/Bully.ico"}, {"name": "Bus Simulator 16", "size": 4.0, "icon": "./icons/bus-simulator-16--449843.8.ico"}, {"name": "Chivalry 2", "size": 23.5, "icon": "./icons/Chivalry 2.ico"}, {"name": "Clive Barker Hellraiser", "size": 72.3, "icon": "./icons/clive_barker_s_hellraiser_revival_ico_by_nc831_by_darknc831_dmzdvfv-pre.ico"}, {"name": "Code Vein 2", "size": 74.8, "icon": "./icons/code_vein 2_by_darkdreammare_djwvs8n-pre.ico"}, {"name": "Commandos - Origins", "size": 30.5, "icon": "./icons/commandos origins.ico"}, {"name": "Company of Heroes 2 Master Collection", "size": 34.0, "icon": "./icons/Company of Heroes 2 Master Collection.ico"}, {"name": "Company of Heroes 3", "size": 27.6, "icon": "./icons/Company of Heroes 3.ico"}, {"name": "Control Chronos", "size": 42.0, "icon": "./icons/Control Chronos.ico"}, {"name": "Control Resonant", "size": 98.5, "icon": "./icons/Control Resonant.ico"}, {"name": "Crime Boss Rockay City", "size": 90.5, "icon": "./icons/Crime Boss Rockay City.ico"}, {"name": "Crimson Desert", "size": 130.0, "icon": "./icons/Crimson Desert.ico"}, {"name": "Cronos - The New Dawn", "size": 22.8, "icon": "./icons/Cronos The New Dawn.ico"}, {"name": "Crusader Kings III", "size": 10.0, "icon": "./icons/Crusader Kings III.ico"}, {"name": "Crysis 2", "size": 7.6, "icon": "./icons/Crysis 2.ico"}, {"name": "Crysis 3 Remastered", "size": 16.2, "icon": "./icons/Crysis 3 Remastered.ico"}, {"name": "Crysis Remastered", "size": 22.2, "icon": "./icons/Crysis Remastered.ico"}, {"name": "Darksiders", "size": 9.76, "icon": "./icons/Darksiders.ico"}, {"name": "Darksiders - Genesis", "size": 10.3, "icon": "./icons/Darksiders Genesis.ico"}, {"name": "Darksiders 2 - Deathinitive Edition", "size": 12.4, "icon": "./icons/Darksiders 2 Deathinitive Edition.ico"}, {"name": "Darksiders III The Crucible", "size": 22.3, "icon": "./icons/Darksiders III The Crucible.ico"}, {"name": "Days Gone", "size": 60.0, "icon": "./icons/Days Gone.ico"}, {"name": "Days Gone Broken Road DLC Remastered", "size": 45.4, "icon": "./icons/Days Gone.ico"}, {"name": "Dead Rising 3 - Apocalypse Edition", "size": 23.2, "icon": "./icons/Dead Rising 3 Apocalypse Edition.ico"}, {"name": "Dead Rising 4", "size": 61.1, "icon": "./icons/Dead Rising 4.ico"}, {"name": "Dead Rising Deluxe Remaster", "size": 66.0, "icon": "./icons/dead_rising_deluxe_remaster_ico_by_nc831_by_darknc831_dkgcvd3-pre.ico"}, {"name": "Deliver Us Mars", "size": 12.5, "icon": "./icons/deliver us mars.ico"}, {"name": "Devil May Cry 4 Special Edition", "size": 24.8, "icon": "./icons/Devil May Cry 4 Special Edition.ico"}, {"name": "Devil May Cry 5", "size": 34.0, "icon": "./icons/devil may cry 5.ico"}, {"name": "Diablo II - Resurrected", "size": 37.7, "icon": "./icons/Diablo II Resurrected.ico"}, {"name": "DRAGON BALL - Sparking! ZERO", "size": 27.6, "icon": "./icons/DRAGON BALL Sparking! ZERO.ico"}, {"name": "Dragon Ball Z Kakarot", "size": 40.2, "icon": "./icons/Dragon Ball Z Kakarot.ico"}, {"name": "Dragon Dogma 2", "size": 90.3, "icon": "./icons/dragon_s_dogma_2_dark_arisen_icon__by_kellinquinno_dmlvh3o.ico"}, {"name": "Dying Light - The Beast", "size": 65.0, "icon": "./icons/Dying Light The Beast.ico"}, {"name": "Dying Light 2 Stay Human", "size": 46.1, "icon": "./icons/Dying Light 2 Stay Human.ico"}, {"name": "Dying Light Platinum Edition", "size": 36.2, "icon": "./icons/Dying Light Platinum Edition .ico"}, {"name": "Easy Red 2", "size": 14.2, "icon": "./icons/Easy Red 2.ico"}, {"name": "Echoes of the End", "size": 42.9, "icon": "./icons/Echoes of the End.ico"}, {"name": "Erica", "size": 27.2, "icon": "./icons/erica.ico"}, {"name": "Evil West", "size": 33.2, "icon": "./icons/Evil West.ico"}, {"name": "Expedition 33", "size": 42.2, "icon": "./icons/Expedition 33.ico"}, {"name": "F1 2021", "size": 80.7, "icon": "./icons/f1_2021_by_pooterman_deqrc5n-375w-2x.ico"}, {"name": "Fallout - London", "size": 67.3, "icon": "./icons/Fallout London.ico"}, {"name": "Fallout - New Vegas", "size": 9.2, "icon": "./icons/Fallout New Vegas.ico"}, {"name": "Fallout 4", "size": 42.3, "icon": "./icons/Fallout 4.ico"}, {"name": "Farming Simulator 25", "size": 35.8, "icon": "./icons/Farming Simulator 25.ico"}, {"name": "FEROCIOUS", "size": 52.2, "icon": "./icons/FEROCIOUS.ico"}, {"name": "Final Fantasy VII Remake Intergrade", "size": 86.6, "icon": "./icons/final fantasy vii.ico"}, {"name": "FINAL FANTASY XVI", "size": 122.0, "icon": "./icons/final fantasy xvi.ico"}, {"name": "Friday the 13th - The Game", "size": 8.2, "icon": "./icons/fridy the 13.ico"}, {"name": "Gears 5", "size": 68.6, "icon": "./icons/Gears 5.ico"}, {"name": "Gears of War - Reloaded", "size": 71.3, "icon": "./icons/Gears of War Reloaded.ico"}, {"name": "Gears of War E Day", "size": 109.0, "icon": "./icons/gears of war e day.ico"}, {"name": "Ghostwire - Tokyo", "size": 23.4, "icon": "./icons/Ghostwire Tokyo.ico"}, {"name": "Goat Simulator 3", "size": 11.5, "icon": "./icons/Goat Simulator 3.ico"}, {"name": "Gotham Knights", "size": 40.9, "icon": "./icons/gotham_knights_icon_ico_by_hatemtiger_dfh8urv.ico"}, {"name": "Grand Theft Auto IV", "size": 26.0, "icon": "./icons/gta_iv_a_by_dj_fahr_d4e0z70-375w-2x.ico"}, {"name": "Grand Theft Auto San Andreas", "size": 4.5, "icon": "./icons/Grand Theft Auto San Andreas.ico"}, {"name": "Grand Theft Auto V Enhanced", "size": 91.5, "icon": "./icons/grand_theft_auto_v enhanced_by_alexcpu_djf8823-fullview.ico"}, {"name": "Grand Theft Auto V Natural Vision Evolved Mode", "size": 142.0, "icon": "./icons/grand_theft_auto_v_natural vision mode icon_ico_by_hatemtiger_dfj9mvq.ico"}, {"name": "Grand Theft Auto V", "size": 109.0, "icon": "./icons/gta_v_icon__by_andonovmarko_d8jgb6a-375w-2x.ico"}, {"name": "GTA - The Trilogy - DE", "size": 31.1, "icon": "./icons/GTA The Trilogy DE.ico"}, {"name": "Grand Theft Auto VI", "size": 208.0, "icon": "./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico"}, {"name": "Halo Campaign Evolved", "size": 74.1, "icon": "./icons/halo campaigen evolved.ico"}, {"name": "Halo Infinite", "size": 35.2, "icon": "./icons/halo infinte.ico"}, {"name": "Heavy Rain", "size": 34.4, "icon": "./icons/Heavy Rain.ico"}, {"name": "Hell is Us", "size": 21.0, "icon": "./icons/Hell is Us.ico"}, {"name": "Hellblade - Senua's Sacrifice", "size": 18.8, "icon": "./icons/Hellblade - Senua's Sacrifice.ico"}, {"name": "Hellblade II", "size": 53.8, "icon": "./icons/Hellblade II.ico"}, {"name": "High on Life 2", "size": 87.2, "icon": "./icons/high in life 2.ico"}, {"name": "Hogwarts Legacy", "size": 73.1, "icon": "./icons/Hogwarts Legacy.ico"}, {"name": "Hollow Knight", "size": 7.7, "icon": "./icons/Hollow Knight.ico"}, {"name": "Hollow Knight - Silksong", "size": 7.7, "icon": "./icons/Hollow Knight Silksong.ico"}, {"name": "Homefront The Revolution", "size": 60.3, "icon": "./icons/Homefront The Revolution.ico"}, {"name": "Immortals - Fenyx Rising", "size": 49.4, "icon": "./icons/Immortals Fenyx Rising.ico"}, {"name": "Immortals of Aveum", "size": 56.4, "icon": "./icons/immortals_of_aveum_icon_by_hatemtiger_dg4foom-375w-2x.ico"}, {"name": "Indiana Jones and the Great Circle", "size": 85.2, "icon": "./icons/indiana jones.ico"}, {"name": "inFAMOUS Second Son PC", "size": 30.0, "icon": "./icons/infamous__second_son__by_rajivmessi-d7dqaju.ico"}, {"name": "Injustice 2 Legendary Edition", "size": 38.9, "icon": "./icons/injustice_2_l_e_1_game_icon_512x512__by_m_1618_dcm7030-375w-2x.ico"}, {"name": "Injustice Gods Among Us", "size": 19.9, "icon": "./icons/injustice_gods_among_us_icon_1_by_cedry2kio_d6uajnz-375w-2x.ico"}, {"name": "Invincible VS", "size": 11.3, "icon": "./icons/Invincible VS.ico"}, {"name": "It Takes Two", "size": 43.6, "icon": "./icons/It Takes Two.ico"}, {"name": "Just Cause 3", "size": 52.8, "icon": "./icons/Just Cause 3.ico"}, {"name": "Just Cause 4", "size": 53.8, "icon": "./icons/Just Cause 4.ico"}, {"name": "Killing Floor 3", "size": 17.4, "icon": "./icons/Killing Floor 3.ico"}, {"name": "Kingdom Come - Deliverance II", "size": 86.0, "icon": "./icons/Kingdom Come Deliverance II.ico"}, {"name": "Left 4 Dead 2", "size": 13.7, "icon": "./icons/left_4_dead_2_dock_icon_by_lexiloo826_dkxt1c4-pre.ico"}, {"name": "LEGO 2K Drive", "size": 10.4, "icon": "./icons/LEGO 2K Drive.ico"}, {"name": "LEGO Batman - Legacy of the Dark Knight", "size": 39.5, "icon": "./icons/LEGO Batman Legacy of the Dark Knight.ico"}, {"name": "LEGO City Undercover 2013", "size": 15.2, "icon": "./icons/LEGO City Undercover 2013 .ico"}, {"name": "LEGO DC Super-Villains 2018", "size": 26.2, "icon": "./icons/LEGO DC Super-Villains 2018 .ico"}, {"name": "Lego Horizon Adventures", "size": 13.6, "icon": "./icons/Lego Horizon Adventures .ico"}, {"name": "LEGO Jurassic World 2015", "size": 5.0, "icon": "./icons/LEGO Jurassic World 2015.ico"}, {"name": "LEGO Marvel Super Heroes 2 2017", "size": 7.4, "icon": "./icons/LEGO Marvel Super Heroes 2 2017 .ico"}, {"name": "LEGO Marvel's Avengers 2016", "size": 5.9, "icon": "./icons/LEGO Marvel's Avengers 2016 .ico"}, {"name": "LEGO Movie 2 Videogame 2019", "size": 3.4, "icon": "./icons/LEGO Movie 2 Videogame 2019 .ico"}, {"name": "LEGO NINJAGO Movie - Video Game 2017", "size": 6.2, "icon": "./icons/LEGO NINJAGO Movie - Video Game 2017 .ico"}, {"name": "LEGO Star Wars - The Force Awakens 2016", "size": 7.7, "icon": "./icons/LEGO Star Wars - The Force Awakens 2016 .ico"}, {"name": "LEGO Star Wars - The Skywalker Saga 2022", "size": 19.6, "icon": "./icons/LEGO Star Wars - The Skywalker Saga 2022 .ico"}, {"name": "LEGO The Incredibles 2018", "size": 4.5, "icon": "./icons/LEGO The Incredibles 2018 .ico"}, {"name": "Life is Strange - True Colors", "size": 21.3, "icon": "./icons/Life is Strange True Colors.ico"}, {"name": "Life is Strange Double Exposure", "size": 23.0, "icon": "./icons/Life is Strange Double Exposure .ico"}, {"name": "Life is Strange Remastered", "size": 41.7, "icon": "./icons/Life is Strange Remastered.ico"}, {"name": "Life is Strange Reunion", "size": 22.5, "icon": "./icons/life_is_strange_reunion_icon__by_kellinquinno_dldrc4g-fullview.ico"}, {"name": "Liminal Exit", "size": 4.3, "icon": "./icons/Liminal Exit.ico"}, {"name": "Little Nightmares II - Enhanced Edition", "size": 12.5, "icon": "./icons/Little Nightmares II [512].ico"}, {"name": "Little Nightmares III", "size": 13.0, "icon": "./icons/Little Nightmares III.ico"}, {"name": "Little Nightmares", "size": 9.23, "icon": "./icons/Little Nightmares.ico"}, {"name": "Lords of the Fallen", "size": 33.2, "icon": "./icons/lords of the fallen.ico"}, {"name": "Lost Records - Bloom & Rage", "size": 54.0, "icon": "./icons/Lost Records Bloom & Rage.ico"}, {"name": "Lost Soul Aside", "size": 61.7, "icon": "./icons/Lost Soul Aside.ico"}, {"name": "Mad Max", "size": 33.0, "icon": "./icons/mad_max_icon_by_ryangl80_dhvsp0w-375w-2x.ico"}, {"name": "Maneater", "size": 17.5, "icon": "./icons/Maneater 001 512 x 512 ICO.ico"}, {"name": "Manor Lords", "size": 12.8, "icon": "./icons/Manor Lords.ico"}, {"name": "Mass Effect 3", "size": 9.7, "icon": "./icons/Mass Effect 3.ico"}, {"name": "Mass Effect Andromeda", "size": 51.1, "icon": "./icons/Mass Effect Andromeda.ico"}, {"name": "Mass Effect Legendary Edition", "size": 80.4, "icon": "./icons/Mass Effect Andromeda.ico"}, {"name": "Max Payne 3 - Complete Edition", "size": 32.0, "icon": "./icons/max payne 3.ico"}, {"name": "Max Payne duology", "size": 2.6, "icon": "./icons/Max Payne duology.ico"}, {"name": "Medal of Honor -2010", "size": 4.8, "icon": "./icons/Medal of Honor 2010.ico"}, {"name": "Metal Gear Rising - Revengeance", "size": 24.6, "icon": "./icons/Metal Gear Rising Revengeance.ico"}, {"name": "METAL GEAR SOLID DELTA", "size": 93.8, "icon": "./icons/METAL GEAR SOLID DELTA.ico"}, {"name": "Metal Gear Solid V The Phantom Pain", "size": 22.7, "icon": "./icons/Metal Gear Solid V The Phantom Pain.ico"}, {"name": "Metro Exodus Gold Edition", "size": 78.0, "icon": "./icons/metro exodus.ico"}, {"name": "Metro Redux", "size": 17.0, "icon": "./icons/metro_redux_icon_s7_by_sidyseven_d7ucug3.ico"}, {"name": "Middle Earth Shadow of War Definitive Edition", "size": 92.8, "icon": "./icons/Middle Earth Shadow of War Definitive Edition.ico"}, {"name": "Middle-Earth - Shadow of Mordor", "size": 39.3, "icon": "./icons/Middle Earth Shadow of Mordor.ico"}, {"name": "MindsEye", "size": 49.4, "icon": "./icons/mindseye_icon__by_hatemtiger_djvvzpe-fullview.ico"}, {"name": "Monster Hunter Stories 3 TwisteD", "size": 32.4, "icon": "./icons/MONSter hunter.ico"}, {"name": "Mortal Shell 2", "size": 68.0, "icon": "./icons/mortal shell 2 .ico"}, {"name": "MotoGP 24", "size": 24.4, "icon": "./icons/MotoGP 24.ico"}, {"name": "Mount and Blade II Bannerlord", "size": 88.8, "icon": "./icons/mount__blade_ii_bannerlord_by_darkdreammare_ddtpo79.ico"}, {"name": "Mount.Blade.Warband.v1.174.Inclu.ALL.DLC", "size": 4.6, "icon": "./icons/Mount.Blade.Warband.v1.174.Inclu.ALL.DLC.ico"}, {"name": "NBA 2K23", "size": 130.0, "icon": "./icons/nba 2k 23.ico"}, {"name": "NINJA GAIDEN 4", "size": 54.6, "icon": "./icons/NINJA GAIDEN 4.ico"}, {"name": "Nioh 3", "size": 113.0, "icon": "./icons/nioh_3_icon__by_kellinquinno_dlgoqvc.ico"}, {"name": "No Man's Sky", "size": 26.6, "icon": "./icons/no_mans_sky_icon_ico_by_hatemtiger_dfhjay7-375w-2x.ico"}, {"name": "Nobody Wants to Die", "size": 26.5, "icon": "./icons/Nobody Wants to Die.ico"}, {"name": "One Piece - Pirate Warriors 4", "size": 26.4, "icon": "./icons/One Piece Pirate Warriors 4.ico"}, {"name": "ONE PIECE - World Seeker", "size": 17.5, "icon": "./icons/ONE PIECE World Seeker.ico"}, {"name": "Onimusha Way of the Sword", "size": 55.7, "icon": "./icons/onimusha.ico"}, {"name": "Overcooked! 2", "size": 7.5, "icon": "./icons/Overcooked! 2.ico"}, {"name": "OVERKILL's The Walking Dead", "size": 37.4, "icon": "./icons/The Walking Dead - Destinies.ico"}, {"name": "Pacific Drive", "size": 18.1, "icon": "./icons/Pacific Drive.ico"}, {"name": "PAYDAY 2", "size": 18.3, "icon": "./icons/Payday_2.ico"}, {"name": "Phantom Blade Zero", "size": 140.0, "icon": "./icons/phantom_blade_zero_icon_by_painkh_dn5mpj4-pre.ico"}, {"name": "Planet Zoo", "size": 9.14, "icon": "./icons/Planet Zoo.ico"}, {"name": "Police Simulator - Patrol Officers", "size": 11.4, "icon": "./icons/Police Simulator Patrol Officers.ico"}, {"name": "Poppy.Playtime.Chapter.5.", "size": 68.0, "icon": "./icons/Poppy.Playtime.Chapter.5..ico"}, {"name": "Pragmata", "size": 34.6, "icon": "./icons/Pragmata.ico"}, {"name": "Prince of Persia - The Lost Crown", "size": 27.1, "icon": "./icons/prince of persia.ico"}, {"name": "Prince of Persia The Forgotten Sands", "size": 6.1, "icon": "./icons/Prince of Persia The Forgotten Sands.ico"}, {"name": "Quantum Break", "size": 66.9, "icon": "./icons/quantum_break_icon_by_troublem4ker_daoqv74.ico"}, {"name": "Ratchet & Clank - Rift Apart", "size": 39.6, "icon": "./icons/Ratchet & Clank Rift Apart.ico"}, {"name": "Ready or Not", "size": 38.5, "icon": "./icons/Ready or Not.ico"}, {"name": "Red Alert 2", "size": 1.2, "icon": "./icons/Red Alert 2.ico"}, {"name": "Returnal", "size": 57.3, "icon": "./icons/returnal_icon_ico_by_hatemtiger_dfpbdhu.ico"}, {"name": "RIDE 5", "size": 48.6, "icon": "./icons/RIDE 5.ico"}, {"name": "RIDE 6", "size": 52.6, "icon": "./icons/ride 6.ico"}, {"name": "Rise of the Ronin", "size": 150.0, "icon": "./icons/Rise of the Ronin.ico"}, {"name": "Rocket League", "size": 12.1, "icon": "./icons/Rocket League.ico"}, {"name": "Saints Row", "size": 44.1, "icon": "./icons/saints_row_2022_icon_ico_by_hatemtiger_dfbvrsl.ico"}, {"name": "Sekiro - Shadows Die Twice", "size": 14.0, "icon": "./icons/sekiro_shadows_die_twice___desktop_icon_by_jolu42_dgjo3sj-375w-2x.ico"}, {"name": "SILENT HILL f", "size": 47.0, "icon": "./icons/SILENT HILL f.ico"}, {"name": "Silent Hill Homecoming - New Edition", "size": 8.7, "icon": "./icons/Silent Hill Homecoming New Edition.ico"}, {"name": "Sim Microsoft Flight 2020", "size": 95.5, "icon": "./icons/Sim Microsoft Flight 2020.ico"}, {"name": "Sleeping Dogs", "size": 9.9, "icon": "./icons/Sleeping Dogs.ico"}, {"name": "Sniper - Ghost Warrior 3", "size": 57.4, "icon": "./icons/Sniper Ghost Warrior 3.ico"}, {"name": "Sniper Ghost Warrior Contracts 2", "size": 10.0, "icon": "./icons/Sniper Ghost Warrior - Contracts 2 002 512 x 512 ICO.ico"}, {"name": "Sniper Ghost Warrior Contracts 2019", "size": 12.0, "icon": "./icons/Sniper Ghost Warrior Contracts 2019.ico"}, {"name": "SnowRunner", "size": 12.0, "icon": "./icons/snowrunner_icon_by_alfianart_by_alfian963_ddxpz0l-375w-2x.ico"}, {"name": "Sonic Racing CrossWorlds", "size": 15.8, "icon": "./icons/sonic racing.ico"}, {"name": "Splinter Cell - Blacklist", "size": 18.1, "icon": "./icons/Splinter Cell Blacklist.ico"}, {"name": "Split Fiction", "size": 87.6, "icon": "./icons/split fiction.ico"}, {"name": "STALKER 2", "size": 194.0, "icon": "./icons/s_t_a_l_k_e_r_2_heart_of_chornobyl_v3_by_saif96_djy3emm-pre.ico"}, {"name": "Stalker Anomaly", "size": 16.1, "icon": "./icons/Stalker Anomaly.ico"}, {"name": "Stalker Call of Pripyat", "size": 4.09, "icon": "./icons/Stalker Call of Pripyat.ico"}, {"name": "Stalker Clear Sky", "size": 5.12, "icon": "./icons/Stalker Clear Sky.ico"}, {"name": "STALKER Legends of the Zone Trilogy Enhanced Edition", "size": 29.0, "icon": "./icons/STALKER Legends of the Zone Trilogy Enhanced Edition.ico"}, {"name": "Stalker Shadow of Chernoby", "size": 10.0, "icon": "./icons/Stalker Shadow of Chernoby.ico"}, {"name": "Starfield", "size": 155.0, "icon": "./icons/Starfield.ico"}, {"name": "Stray Blade", "size": 27.9, "icon": "./icons/stray_blade_desktop_icon_by_jolu42_dfutmui-375w-2x.ico"}, {"name": "Street Fighter V Champion Edition", "size": 48.3, "icon": "./icons/street fighter v.ico"}, {"name": "Taxi Life - A City Driving Simulator", "size": 5.1, "icon": "./icons/Taxi Life A City Driving Simulator.ico"}, {"name": "The Amazing Spider Man 2", "size": 8.0, "icon": "./icons/The Amazing Spider Man 2.ico"}, {"name": "The Blood of Dawnwalker [60GB}", "size": 60.0, "icon": "./icons/the_blood_of_dawnwalker_v1_folder_icon_by_jalalelhaj13_dmrkdz5-375w-2x.ico"}, {"name": "The Callisto Protocol", "size": 76.1, "icon": "./icons/The Callisto Protocol.ico"}, {"name": "The Crew", "size": 24.4, "icon": "./icons/The Crew.ico"}, {"name": "The Crew 2", "size": 35.3, "icon": "./icons/The Crew 2.ico"}, {"name": "The Elder Scrolls IV - Oblivion Remastered", "size": 124.0, "icon": "./icons/The Elder Scrolls IV Oblivion Remastered.ico"}, {"name": "The First Berserker Khazan", "size": 52.7, "icon": "./icons/the_first_berserker__khazan_by_darkdreammare_dkvvzpn.ico"}, {"name": "THE HOUSE OF THE DEAD 2 Remake", "size": 5.11, "icon": "./icons/THE HOUSE OF THE DEAD 2 Remake.ico"}, {"name": "The Midnight Walk - GoldBerg", "size": 17.3, "icon": "./icons/the midnight walk.ico"}, {"name": "The Outer Worlds 2", "size": 77.0, "icon": "./icons/the_outer_worlds_2_by_darkdreammare_djxecwe-pre.ico"}, {"name": "The Precinct", "size": 7.4, "icon": "./icons/The Precinct.ico"}, {"name": "The Quarry", "size": 48.8, "icon": "./icons/the quarry.ico"}, {"name": "The Sims 4", "size": 53.6, "icon": "./icons/the_sims_4___icon_by_blagoicons_da405md.ico"}, {"name": "The Sinking City 2", "size": 48.7, "icon": "./icons/the_sinking_city_2_ico_by_nc831_by_darknc831_dmnhk5w-pre.ico"}, {"name": "The Walking Dead - Definitive Series", "size": 46.1, "icon": "./icons/The Walking Dead Definitive Series.ico"}, {"name": "The Walking Dead - Destinies", "size": 57.1, "icon": "./icons/The Walking Dead - Destinies.ico"}, {"name": "The Witcher 2 - Enhanced Edition", "size": 19.6, "icon": "./icons/the_witcher_2___desktop_icon_by_jolu42_dhl03mm-375w-2x.ico"}, {"name": "The Witcher 3 Wild Hunt Remastered", "size": 60.0, "icon": "./icons/The Witcher 3 Wild Hunt Remastered.ico"}, {"name": "The Witcher 3 Wild Hunt- Complete Edition", "size": 56.6, "icon": "./icons/The Witcher 3 Wild Hunt Remastered.ico"}, {"name": "TMNT - Out of the Shadows", "size": 2.8, "icon": "./icons/TMNT Out of the Shadows.ico"}, {"name": "Tom Clancy's Ghost Recon - Wildlands", "size": 81.0, "icon": "./icons/tom_clancy_s_ghost_recon__wildlands_icon_ico_by_hatemtiger_dfnirkk-fullview.ico"}, {"name": "Total Overdose", "size": 1.45, "icon": "./icons/Total Overdose.ico"}, {"name": "Total War - PHARAOH DYNASTIES", "size": 77.2, "icon": "./icons/total_war_pharaoh_icon_by_hatemtiger_dgk84ty-375w-2x.ico"}, {"name": "Total War - Rome 2", "size": 33.1, "icon": "./icons/Total War Rome 2.ico"}, {"name": "Total War ATTILA", "size": 21.2, "icon": "./icons/total_war_attila_by_da_gamecovers_dfu7sn6.ico"}, {"name": "Total War Three Kingdoms", "size": 29.0, "icon": "./icons/Total War Three Kingdoms.ico"}, {"name": "Tropico 6", "size": 23.7, "icon": "./icons/Tropico 6.ico"}, {"name": "UNCHARTED - Legacy of Thieves Collection", "size": 99.5, "icon": "./icons/uncharted_legacy_of_thieves_collection_folder_icon_by_ans0sama_dfhe8wc-375w-2x.ico"}, {"name": "Until Dawn", "size": 58.6, "icon": "./icons/Until Dawn.ico"}, {"name": "Vampire - The Masquerade - Bloodlines 2", "size": 24.6, "icon": "./icons/Vampire The Masquerade Bloodlines 2.ico"}, {"name": "Vampyr", "size": 14.2, "icon": "./icons/Vampyr.ico"}, {"name": "Wolfenstein - Youngblood", "size": 36.9, "icon": "./icons/wolfenstein_youngblood_icon_ico_by_hatemtiger_dfkv0hw-375w-2x.ico"}, {"name": "Wolfenstein II", "size": 58.7, "icon": "./icons/Wolfenstein II.ico"}, {"name": "Wolfenstein The New Order", "size": 43.2, "icon": "./icons/wolfenstein_the_new_order_desktop_icon_by_jolu42_dhj8oir-375w-2x.ico"}, {"name": "Wolfenstein The Old Blood", "size": 36.4, "icon": "./icons/Wolfenstein The Old Blood.ico"}, {"name": "Yakuza Kiwami 2 2025", "size": 25.3, "icon": "./icons/yakuza kiwimi 2.ico"}, {"name": "Zombie Army 4 Dead War", "size": 62.4, "icon": "./icons/Zombie Army 4 Dead War.ico"}, {"name": "Anno 1800", "size": 92.1, "icon": "./icons/anno_1800_png_icon_s7_by_sidyseven_ddsj5le-375w-2x.ico"}, {"name": "Automobilista 2", "size": 116.0, "icon": "./icons/automobilista 2.ico"}, {"name": "Broken Arrow", "size": 89.2, "icon": "./icons/broken_arrow_vanguard_icon__by_hatemtiger_dk0xzdl-fullview.ico"}, {"name": "Call to Arms - GoH - Ostfront", "size": 75.2, "icon": "./icons/Call to Arms - GoH - Ostfront.ico"}, {"name": "CarX Street", "size": 19.2, "icon": "./icons/carx_street_pc_ico_by_nc831_by_darknc831_dltscrz-pre.ico"}, {"name": "Chaos on Wheels", "size": 27.1, "icon": "./icons/Chaos on Wheels.ico"}, {"name": "CityDriver", "size": 22.8, "icon": "./icons/CityDriver.ico"}, {"name": "CODE VEIN", "size": 31.0, "icon": "./icons/CODE VEIN .ico"}, {"name": "Contraband Police", "size": 12.0, "icon": "./icons/contraband_police_icon_by_hatemtiger_dfrsynu-375w-2x.ico"}, {"name": "DIRT 5", "size": 38.8, "icon": "./icons/dirt_5_icon_ico_by_hatemtiger_dfq2ua3-375w-2x.ico"}, {"name": "Disney Infinity - Gold Collection", "size": 24.8, "icon": "./icons/Disney Infinity - Gold Collection.ico"}, {"name": "Ebola Village", "size": 24.5, "icon": "./icons/ebola village.ico"}, {"name": "Echoes of Yi - Samsara", "size": 23.4, "icon": "./icons/Echoes of Yi - Samsara .ico"}, {"name": "Empire of the Ants", "size": 39.5, "icon": "./icons/empire_of_the_ants__by_r3djok3r1_dj86ctq-375w-2x.ico"}, {"name": "Enemy Front", "size": 8.2, "icon": "./icons/enemy_front_icon_by_hatemtiger_dh7np3w-fullview.ico"}, {"name": "F.E.A.R. 2", "size": 14.7, "icon": "./icons/f_e_a_r_2_project_origin_icon_by_dudekpro_d7etl91-375w-2x.ico"}, {"name": "F.E.A.R. 3", "size": 4.1, "icon": "./icons/f_e_a_r_3_by_lexiloo826_dktsrrd-pre.ico"}, {"name": "F.E.A.R. Platinum Collection", "size": 14.6, "icon": "./icons/f_e_a_r_2005_game_icon_by_jolu42_dby1wu1-375w-2x.ico"}, {"name": "Fast and Furious Crossroads", "size": 83.5, "icon": "./icons/Fast and Furious Crossroads.ico"}, {"name": "Frostpunk 2", "size": 13.0, "icon": "./icons/frostpunk 2.ico"}, {"name": "GreedFall", "size": 19.8, "icon": "./icons/greedfall_the_dying_world_icon_by_hatemtiger_dlo0ldc-375w-2x.ico"}, {"name": "Highway Police Simulator", "size": 23.5, "icon": "./icons/highway_police_simulator_icon__by_hatemtiger_diqmbb9-375w-2x.ico"}, {"name": "INDIKA", "size": 48.4, "icon": "./icons/indika.ico"}, {"name": "Insurgency - Sandstorm", "size": 40.6, "icon": "./icons/Insurgency - Sandstorm.ico"}, {"name": "Kona II - Brume", "size": 28.4, "icon": "./icons/kona brume.ico"}, {"name": "MOUSE - P.I. For Hire", "size": 9.8, "icon": "./icons/mouse_p_i_for_hire_icon_by_coldgloom_dlw0np0-375w-2x.ico"}, {"name": "Remnant 2", "size": 70.0, "icon": "./icons/remnant 2 .ico"}, {"name": "Remnant From the Ashes Subject", "size": 35.3, "icon": "./icons/remnan from the ashes.ico"}, {"name": "Satisfactory", "size": 25.2, "icon": "./icons/satisfactory___icon_by_baiiker_dfpa54f-fullview.ico"}, {"name": "SpongeBob SquarePants - Titans of the Tide", "size": 9.8, "icon": "./icons/spongebob_squarepants_titans_of_the_tide_icon_by_hatemtiger_dlxtjyf-375w-2x.ico"}, {"name": "Streamer Life Simulator", "size": 5.2, "icon": "./icons/streamer life .ico"}, {"name": "Street Fighter 6", "size": 93.7, "icon": "./icons/Street Fighter 6.ico"}, {"name": "Terminator - Resistance", "size": 28.1, "icon": "./icons/Terminator.ico"}, {"name": "The Alters", "size": 48.0, "icon": "./icons/the_alters_icon_by_sergeywind_djyv3hu-fullview.ico"}, {"name": "The Beast Inside", "size": 25.2, "icon": "./icons/the_beast_inside_1_game_icon_512x512__by_m_1618_dcyg4bv-375w-2x.ico"}, {"name": "The Lord of the Rings Gollum", "size": 44.7, "icon": "./icons/the_lord_of_the_rings_gollumg_by_hatemtiger_dg0sl4a.ico"}, {"name": "The Park", "size": 9.22, "icon": "./icons/The Park.ico"}, {"name": "Transformers - Rise of the Dark Spark", "size": 9.2, "icon": "./icons/transformers_rise_of_the_dark_spark___icon_by_blagoicons_d9xop2c.ico"}, {"name": "Way of the Hunter", "size": 23.1, "icon": "./icons/Way of the Hunter.ico"}, {"name": "Winter Survival", "size": 11.1, "icon": "./icons/ark_survival_evolved_by_alchemist10_d8w51jo-375w-2x.ico"}];
+    const PRICE_PER_GB = 0.40; // 40 قرش = 0.40 جنيه
 
-    const STORAGE_KEYS = {
-      selected: "dolly_store_selected_games_v1",
-      hddCapacity: "dolly_store_hdd_capacity_v1"
-    };
-
-    let selectedIndices = new Set();
-    let hddCapacity = 931;
-    let searchQuery = "";
+    let hddCapacityGb = 931;
+    let selectedSet = new Set();
+    let activeFilter = "all";
+    let activeSort = "az";
+    let searchText = "";
 
     const gamesGrid = document.getElementById("gamesGrid");
-    const emptyState = document.getElementById("emptyState");
     const searchInput = document.getElementById("searchInput");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
-    const hddCapacityInput = document.getElementById("hddCapacityInput");
-    const remainingSpaceText = document.getElementById("remainingSpaceText");
-    const totalPriceText = document.getElementById("totalPriceText");
-    const selectedGamesCountText = document.getElementById("selectedGamesCountText");
-    const visibleCountLabel = document.getElementById("visibleCountLabel");
-    const resetSelectionBtn = document.getElementById("resetSelectionBtn");
+    const sortSelect = document.getElementById("sortSelect");
+    const customHddInput = document.getElementById("customHddInput");
+    const reviewModal = document.getElementById("reviewModal");
 
-    function formatNumber(num) {
-      if (Number.isInteger(num)) return String(num);
-      return Number(num.toFixed(2)).toString();
+    function fmtNum(n) {
+      if (Number.isInteger(n)) return String(n);
+      return Number(n.toFixed(2)).toString();
     }
 
-    function formatEgp(amount) {
-      const rounded = Math.round(amount * 100) / 100;
-      return Number.isInteger(rounded) ? `${rounded} جنيه مصري` : `${rounded.toFixed(2)} جنيه مصري`;
+    function fmtPrice(gb) {
+      const total = Math.round((Number(gb) || 0) * PRICE_PER_GB * 100) / 100;
+      return `${fmtNum(total)} ج.م`;
     }
 
-    function loadSavedState() {
-      try {
-        const savedSelected = JSON.parse(localStorage.getItem(STORAGE_KEYS.selected) || "[]");
-        if (Array.isArray(savedSelected)) {
-          savedSelected.forEach((idx) => {
-            if (typeof idx === "number" && idx >= 0 && idx < GAMES_DATA.length) {
-              selectedIndices.add(idx);
-            }
-          });
-        }
-      } catch (e) {}
-
-      try {
-        const savedHdd = parseFloat(localStorage.getItem(STORAGE_KEYS.hddCapacity));
-        if (!isNaN(savedHdd) && savedHdd > 0) {
-          hddCapacity = savedHdd;
-          hddCapacityInput.value = savedHdd;
-        }
-      } catch (e) {}
+    function getUsedGb() {
+      let sum = 0;
+      selectedSet.forEach((idx) => {
+        if (GAMES[idx]) sum += Number(GAMES[idx].size) || 0;
+      });
+      return sum;
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.selected, JSON.stringify([...selectedIndices]));
-        localStorage.setItem(STORAGE_KEYS.hddCapacity, String(hddCapacity));
-      } catch (e) {}
+    function updateDashboard() {
+      const usedGb = getUsedGb();
+      const remainingGb = hddCapacityGb - usedGb;
+      const totalEgp = Math.round(usedGb * PRICE_PER_GB * 100) / 100;
+      const pct = hddCapacityGb > 0 ? Math.min(100, (usedGb / hddCapacityGb) * 100) : 0;
+      const isOver = remainingGb < 0;
+
+      document.getElementById("topUsedText").textContent = `${fmtNum(usedGb)} GB / ${fmtNum(hddCapacityGb)} GB`;
+      document.getElementById("topRemainingText").textContent = `${fmtNum(remainingGb)} GB`;
+      document.getElementById("topRemainingText").className = isOver ? "remaining-val over" : "remaining-val";
+
+      const bar = document.getElementById("usageProgressBar");
+      bar.style.width = `${pct}%`;
+      bar.className = isOver ? "progress-fill over" : "progress-fill";
+
+      document.getElementById("bottomRemaining").textContent = `${fmtNum(remainingGb)} GB`;
+      document.getElementById("bottomRemaining").className = isOver ? "b-stat-val over" : "b-stat-val green";
+      document.getElementById("bottomSpace").textContent = `${fmtNum(usedGb)} / ${fmtNum(hddCapacityGb)} GB`;
+      document.getElementById("bottomPrice").textContent = `${fmtNum(totalEgp)} ج.م`;
+      document.getElementById("bottomCount").textContent = String(selectedSet.size);
+      document.getElementById("topPillCount").textContent = String(selectedSet.size);
+      document.getElementById("filterSelectedBtn").textContent = `المختارة فقط (${selectedSet.size})`;
     }
 
-    function updateSummary() {
-      let usedGb = 0;
-      selectedIndices.forEach((idx) => {
-        usedGb += Number(GAMES_DATA[idx].size) || 0;
+    function renderGrid() {
+      const q = searchText.trim().toLowerCase();
+      const usedGb = getUsedGb();
+      const remainingGb = hddCapacityGb - usedGb;
+
+      const indices = GAMES.map((_, i) => i).filter((idx) => {
+        const g = GAMES[idx];
+        const sz = Number(g.size) || 0;
+        if (q && !g.name.toLowerCase().includes(q)) return false;
+        if (activeFilter === "selected" && !selectedSet.has(idx)) return false;
+        if (activeFilter === "fit" && sz > remainingGb) return false;
+        if (activeFilter === "under30" && sz >= 30) return false;
+        if (activeFilter === "30to80" && (sz < 30 || sz > 80)) return false;
+        if (activeFilter === "over80" && sz <= 80) return false;
+        return true;
       });
 
-      const remainingGb = hddCapacity - usedGb;
-      const totalPrice = usedGb * PRICE_PER_GB_EGP;
+      indices.sort((a, b) => {
+        const ga = GAMES[a];
+        const gb = GAMES[b];
+        if (activeSort === "az") return ga.name.localeCompare(gb.name, "en", { sensitivity: "base" });
+        if (activeSort === "za") return gb.name.localeCompare(ga.name, "en", { sensitivity: "base" });
+        if (activeSort === "size-desc") return (Number(gb.size) || 0) - (Number(ga.size) || 0);
+        if (activeSort === "size-asc") return (Number(ga.size) || 0) - (Number(gb.size) || 0);
+        return 0;
+      });
 
-      const usedNode = document.getElementById("usedSpaceText").firstChild;
-      if (usedNode) {
-        usedNode.textContent = `المساحة المستخدمة: ${formatNumber(usedGb)} جيجا من `;
+      document.getElementById("shownGamesCount").textContent = `عرض ${indices.length} لعبة`;
+      gamesGrid.innerHTML = "";
+
+      if (indices.length === 0) {
+        gamesGrid.innerHTML = `<div class="empty-msg">لا توجد ألعاب مطابقة للبحث أو الفلتر الحالي.</div>`;
+        return;
       }
 
-      if (remainingGb >= 0) {
-        remainingSpaceText.textContent = `المتبقي: ${formatNumber(remainingGb)} جيجا`;
-        remainingSpaceText.style.color = "#6ee7b7";
-      } else {
-        remainingSpaceText.textContent = `تجاوزت المساحة بمقدار: ${formatNumber(Math.abs(remainingGb))} جيجا`;
-        remainingSpaceText.style.color = "#f87171";
-      }
+      const frag = document.createDocumentFragment();
+      indices.forEach((idx) => {
+        const g = GAMES[idx];
+        const sz = Number(g.size) || 0;
+        const isSel = selectedSet.has(idx);
 
-      totalPriceText.textContent = `إجمالي المبلغ: ${formatEgp(totalPrice)}`;
-      selectedGamesCountText.textContent = `الألعاب المضافة: ${selectedIndices.size}`;
-    }
+        const item = document.createElement("div");
+        item.className = "game-item" + (isSel ? " selected" : "");
 
-    function toggleGame(idx, cardEl, btnEl) {
-      if (selectedIndices.has(idx)) {
-        selectedIndices.delete(idx);
-        cardEl.classList.remove("selected");
-        btnEl.textContent = "إضافة للهارد";
-      } else {
-        selectedIndices.add(idx);
-        cardEl.classList.add("selected");
-        btnEl.textContent = "تمت الإضافة للهارد ✓";
-      }
-      saveState();
-      updateSummary();
-    }
+        const ring = document.createElement("div");
+        ring.className = "circle-ring";
 
-    function buildCards() {
-      const fragment = document.createDocumentFragment();
+        const check = document.createElement("div");
+        check.className = "selected-check";
+        check.textContent = "✓";
 
-      GAMES_DATA.forEach((game, idx) => {
-        const sizeNum = Number(game.size) || 0;
-        const gamePrice = sizeNum * PRICE_PER_GB_EGP;
-        const isSelected = selectedIndices.has(idx);
-
-        const card = document.createElement("article");
-        card.className = "game-card" + (isSelected ? " selected" : "");
-        card.dataset.name = game.name.toLowerCase();
-
-        const iconFrame = document.createElement("div");
-        iconFrame.className = "icon-frame";
+        const inner = document.createElement("div");
+        inner.className = "circle-inner";
 
         const img = document.createElement("img");
-        img.className = "game-icon";
-        img.src = game.icon;
-        img.alt = game.name;
+        img.className = "game-icon-img";
+        img.src = g.icon;
+        img.alt = g.name;
         img.loading = "lazy";
         img.onerror = function () {
-          const fallback = document.createElement("div");
-          fallback.className = "icon-fallback";
-          fallback.textContent = game.name.trim().slice(0, 2).toUpperCase() || "PC";
-          img.replaceWith(fallback);
+          const fb = document.createElement("div");
+          fb.className = "icon-fallback-text";
+          fb.textContent = g.name.trim().slice(0, 2).toUpperCase() || "PC";
+          img.replaceWith(fb);
         };
-        iconFrame.appendChild(img);
 
-        const title = document.createElement("h2");
-        title.className = "game-title";
-        title.title = game.name;
-        title.textContent = game.name;
+        const pill = document.createElement("div");
+        pill.className = "circle-size-pill";
+        pill.textContent = `${fmtNum(sz)} GB`;
 
-        const meta = document.createElement("div");
-        meta.className = "game-meta";
+        inner.appendChild(img);
+        inner.appendChild(pill);
+        ring.appendChild(check);
+        ring.appendChild(inner);
 
-        const sizeSpan = document.createElement("span");
-        sizeSpan.className = "game-size";
-        sizeSpan.textContent = `${formatNumber(sizeNum)} جيجا`;
+        const nameEl = document.createElement("div");
+        nameEl.className = "game-name-below";
+        nameEl.textContent = g.name;
 
-        const sepSpan = document.createElement("span");
-        sepSpan.className = "dot-sep";
-        sepSpan.textContent = "•";
+        const subEl = document.createElement("div");
+        subEl.className = "game-price-size-below";
+        subEl.innerHTML = `<span class="price-span">${fmtPrice(sz)}</span> · ${fmtNum(sz)} GB`;
 
-        const priceSpan = document.createElement("span");
-        priceSpan.className = "game-price";
-        priceSpan.textContent = formatEgp(gamePrice);
+        item.appendChild(ring);
+        item.appendChild(nameEl);
+        item.appendChild(subEl);
 
-        meta.appendChild(sizeSpan);
-        meta.appendChild(sepSpan);
-        meta.appendChild(priceSpan);
+        item.addEventListener("click", () => {
+          if (selectedSet.has(idx)) {
+            selectedSet.delete(idx);
+          } else {
+            selectedSet.add(idx);
+          }
+          updateDashboard();
+          if (activeFilter === "selected" || activeFilter === "fit") {
+            renderGrid();
+          } else {
+            item.classList.toggle("selected", selectedSet.has(idx));
+          }
+        });
 
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "action-btn";
-        btn.textContent = isSelected ? "تمت الإضافة للهارد ✓" : "إضافة للهارد";
-        btn.addEventListener("click", () => toggleGame(idx, card, btn));
-
-        card.appendChild(iconFrame);
-        card.appendChild(title);
-        card.appendChild(meta);
-        card.appendChild(btn);
-
-        fragment.appendChild(card);
+        frag.appendChild(item);
       });
 
-      gamesGrid.appendChild(fragment);
+      gamesGrid.appendChild(frag);
     }
 
-    function filterGames() {
-      const q = searchQuery.trim().toLowerCase();
-      clearSearchBtn.classList.toggle("visible", q.length > 0);
-
-      let visibleCount = 0;
-      const cards = gamesGrid.children;
-      for (let i = 0; i < cards.length; i++) {
-        const card = cards[i];
-        const match = !q || card.dataset.name.includes(q);
-        card.style.display = match ? "" : "none";
-        if (match) visibleCount++;
-      }
-
-      visibleCountLabel.textContent = `${visibleCount} لعبة`;
-      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    function setHddCapacity(gb, sourceBtn) {
+      const val = parseFloat(gb);
+      if (isNaN(val) || val <= 0) return;
+      hddCapacityGb = val;
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      if (sourceBtn) sourceBtn.classList.add("active");
+      updateDashboard();
+      if (activeFilter === "fit") renderGrid();
     }
 
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      filterGames();
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        customHddInput.value = "";
+        setHddCapacity(btn.dataset.gb, btn);
+      });
     });
 
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      searchQuery = "";
-      filterGames();
-      searchInput.focus();
-    });
-
-    hddCapacityInput.addEventListener("input", (e) => {
+    customHddInput.addEventListener("input", (e) => {
       const val = parseFloat(e.target.value);
       if (!isNaN(val) && val > 0) {
-        hddCapacity = val;
-        saveState();
-        updateSummary();
+        hddCapacityGb = val;
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        updateDashboard();
+        if (activeFilter === "fit") renderGrid();
       }
     });
 
-    resetSelectionBtn.addEventListener("click", () => {
-      selectedIndices.clear();
-      saveState();
-      updateSummary();
-      const cards = gamesGrid.children;
-      for (let i = 0; i < cards.length; i++) {
-        cards[i].classList.remove("selected");
-        const btn = cards[i].querySelector(".action-btn");
-        if (btn) btn.textContent = "إضافة للهارد";
-      }
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        renderGrid();
+      });
     });
 
-    loadSavedState();
-    buildCards();
-    updateSummary();
-    filterGames();
+    sortSelect.addEventListener("change", (e) => {
+      activeSort = e.target.value;
+      renderGrid();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchText = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("modePersonalBtn").addEventListener("click", function () {
+      this.classList.add("active");
+      document.getElementById("modeStoreBtn").classList.remove("active");
+    });
+
+    document.getElementById("modeStoreBtn").addEventListener("click", function () {
+      this.classList.add("active");
+      document.getElementById("modePersonalBtn").classList.remove("active");
+    });
+
+    function openModal() {
+      const list = document.getElementById("modalList");
+      list.innerHTML = "";
+      if (selectedSet.size === 0) {
+        list.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:24px;">لم تختر أي ألعاب بعد.</div>`;
+      } else {
+        [...selectedSet].forEach((idx) => {
+          const g = GAMES[idx];
+          const sz = Number(g.size) || 0;
+          const row = document.createElement("div");
+          row.className = "modal-row";
+          row.innerHTML = `
+            <div>
+              <div style="font-weight:700;">${g.name}</div>
+              <div style="font-size:0.78rem;color:#94a3b8;direction:ltr;">${fmtNum(sz)} GB · ${fmtPrice(sz)}</div>
+            </div>
+          `;
+          const rm = document.createElement("button");
+          rm.className = "remove-item-btn";
+          rm.textContent = "إزالة";
+          rm.onclick = () => {
+            selectedSet.delete(idx);
+            updateDashboard();
+            renderGrid();
+            openModal();
+          };
+          row.appendChild(rm);
+          list.appendChild(row);
+        });
+      }
+      const used = getUsedGb();
+      const total = Math.round(used * PRICE_PER_GB * 100) / 100;
+      document.getElementById("modalSummaryText").textContent =
+        `المساحة: ${fmtNum(used)} GB | الإجمالي: ${fmtNum(total)} ج.م`;
+      reviewModal.classList.add("open");
+    }
+
+    document.getElementById("openModalBtn").addEventListener("click", openModal);
+    document.getElementById("openListTopBtn").addEventListener("click", openModal);
+    document.getElementById("closeModalBtn").addEventListener("click", () => reviewModal.classList.remove("open"));
+    reviewModal.addEventListener("click", (e) => {
+      if (e.target === reviewModal) reviewModal.classList.remove("open");
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      selectedSet.clear();
+      updateDashboard();
+      renderGrid();
+      openModal();
+    });
+
+    function copyOrderText(btnEl) {
+      if (selectedSet.size === 0) return;
+      const lines = ["دولي ستور - قائمة الألعاب:", ""];
+      let used = 0;
+      [...selectedSet].forEach((idx, i) => {
+        const g = GAMES[idx];
+        const sz = Number(g.size) || 0;
+        used += sz;
+        lines.push(`${i + 1}. ${g.name} (${fmtNum(sz)} GB - ${fmtPrice(sz)})`);
+      });
+      const total = Math.round(used * PRICE_PER_GB * 100) / 100;
+      lines.push("", `إجمالي المساحة: ${fmtNum(used)} GB`, `إجمالي السعر: ${fmtNum(total)} ج.م`);
+      navigator.clipboard?.writeText(lines.join("\n")).then(() => {
+        const old = btnEl.textContent;
+        btnEl.textContent = "تم النسخ ✓";
+        setTimeout(() => (btnEl.textContent = old), 1400);
+      });
+    }
+
+    document.getElementById("copyOrderBtn").addEventListener("click", function () { copyOrderText(this); });
+    document.getElementById("modalCopyBtn").addEventListener("click", function () { copyOrderText(this); });
+
+    updateDashboard();
+    renderGrid();
   </script>
 </body>
 </html>
