@@ -183,322 +183,277 @@
                         </div>
 
                         <div id="buy-drive-controls" class="hidden flex-wrap items-center gap-2 flex-1 sm:flex-initial">
-                            <select id="store-drive-select" onchange="selectStoreDrive(this.value)" class="bg-slate-950 border border-cyan-500/50 text-white text-xs sm:text-sm font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyan-400 min-w-[230px]"></select>
-                            <span id="selected-drive-badge" class="text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 rounded-lg">
-                                لا توجد هاردات مضافة حالياً
+                            <select id="store-drive-select" onchange="selectStoreDrive(this.value)" class="bg-slate-950 border border-cyan-500/50 text-white text-xs sm:text-sm font-bold rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-400 min-w-[210px]">
+                            </select>
+                            <span id="selected-drive-badge" class="text-[11px] font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 rounded-lg">
                             </span>
                         </div>
                     </div>
 
-                    <!-- إجمالي المساحة فقط في الهيدر بدون أسعار أو حد أدنى -->
-                    <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-4 text-xs border-t xl:border-t-0 border-slate-800 pt-2.5 xl:pt-0">
-                        <div class="flex items-center gap-1.5 bg-slate-950/90 px-3 py-1.5 rounded-xl border border-slate-800">
-                            <span class="text-slate-400">المستخدم:</span>
+                    <div class="flex items-center justify-between xl:justify-end gap-3 sm:gap-4 text-xs sm:text-sm">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-slate-400">المساحة:</span>
                             <span id="stat-used-gb" class="font-extrabold text-white">0 GB</span>
+                            <span class="text-slate-500">/</span>
+                            <span id="stat-total-gb" class="font-bold text-emerald-400">465 GB</span>
                         </div>
-                        <div class="flex items-center gap-1.5 bg-slate-950/90 px-3 py-1.5 rounded-xl border border-slate-800">
-                            <span class="text-slate-400">المتبقي:</span>
+
+                        <div class="h-4 w-px bg-slate-700"></div>
+
+                        <div class="flex items-center gap-1.5 bg-slate-950 px-3 py-1 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 text-xs">المتبقي:</span>
                             <span id="stat-remaining-gb" class="font-extrabold text-emerald-400">465 GB</span>
-                        </div>
-                        <div id="stat-total-box" class="flex items-center gap-1.5 bg-emerald-950/50 px-3.5 py-1.5 rounded-xl border border-emerald-500/40 transition">
-                            <span class="text-emerald-200 font-bold">إجمالي المساحة:</span>
-                            <span id="stat-total-gb" class="font-black text-sm sm:text-base text-emerald-400" dir="ltr">465 GB</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800 p-0.5">
-                    <div id="capacity-progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300 ease-out" style="width: 0%;"></div>
+                <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden p-0.5 border border-slate-800">
+                    <div id="capacity-progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300 ease-out" style="width: 0%"></div>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 pt-5">
-        <section class="mb-4">
-            <div class="flex items-center gap-2 mb-2">
-                <i class="fa-solid fa-layer-group text-emerald-400 text-xs"></i>
-                <span class="text-xs font-bold text-slate-400">تصنيفات الألعاب:</span>
-            </div>
-            <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-2"></div>
-        </section>
-
-        <section class="mb-6 space-y-3">
-            <div class="flex flex-col md:flex-row gap-3">
-                <div class="relative flex-1">
-                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="search-input" oninput="syncSearchInputs(this.value)" placeholder="ابحث باسم اللعبة أو التصنيف (مثال: GTA, FIFA, WWE 2K26, Elden Ring)..." class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-2xl py-3 pr-11 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none transition">
-                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <label for="sort-select" class="text-xs text-slate-400 whitespace-nowrap font-bold">ترتيب حسب:</label>
-                    <select id="sort-select" onchange="filterAndRenderGames()" class="w-full md:w-52 bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-2xl py-3 px-3 text-sm text-slate-200 focus:outline-none">
-                        <option value="name-asc">الحروف الأبجدية (A - Z)</option>
-                        <option value="size-asc">المساحة: من الأصغر للأكبر</option>
-                        <option value="size-desc">المساحة: من الأكبر للأصغر</option>
-                    </select>
-                </div>
+    <!-- المحتوى الرئيسي والفلاتر -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-4">
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="search-input" oninput="syncSearchInputs(this.value)" placeholder="ابحث باسم اللعبة أو التصنيف..." class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-2xl py-3 pr-11 pl-10 text-sm text-white placeholder-slate-400 focus:outline-none transition">
+                <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
 
-            <div class="flex items-center justify-between flex-wrap gap-3">
-                <div class="flex items-center gap-2 overflow-x-auto pb-1 w-full sm:w-auto" id="filter-buttons">
-                    <button onclick="setSizeFilter('all')" data-filter="all" class="size-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white border border-emerald-500/60 transition whitespace-nowrap">
-                        كل المساحات
-                    </button>
-                    <button onclick="setSizeFilter('fits')" data-filter="fits" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-cyan-400 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
-                        <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> تكفي المساحة المتبقية
-                    </button>
-                    <button onclick="setSizeFilter('small')" data-filter="small" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
-                        أقل من 30 GB
-                    </button>
-                    <button onclick="setSizeFilter('medium')" data-filter="medium" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
-                        30 - 80 GB
-                    </button>
-                    <button onclick="setSizeFilter('large')" data-filter="large" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
-                        أكبر من 80 GB
-                    </button>
-                    <button onclick="setSizeFilter('selected')" data-filter="selected" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-emerald-400 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
-                        المختارة فقط (<span id="count-selected-tab">0</span>)
-                    </button>
-                </div>
-
-                <div class="text-xs text-slate-400">
-                    عرض <span id="visible-games-count" class="font-bold text-white">0</span> من <span id="count-all" class="font-bold text-slate-300">0</span> لعبة
-                </div>
+            <div class="flex items-center gap-2">
+                <label for="sort-select" class="text-xs text-slate-400 font-bold whitespace-nowrap">ترتيب حسب:</label>
+                <select id="sort-select" onchange="filterAndRenderGames()" class="bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-white focus:outline-none cursor-pointer">
+                    <option value="name-asc">الاسم (أ - ي / A - Z)</option>
+                    <option value="size-asc">الحجم (الأصغر ← الأكبر)</option>
+                    <option value="size-desc">الحجم (الأكبر ← الأصغر)</option>
+                </select>
             </div>
-        </section>
+        </div>
 
-        <!-- شبكة كروت الألعاب الدائرية -->
-        <section id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center"></section>
+        <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-2 mb-3"></div>
 
-        <div id="empty-state" class="hidden text-center py-16 bg-slate-900/50 rounded-3xl border border-slate-800/80 my-6">
-            <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-500 flex items-center justify-center text-3xl mx-auto mb-4">
+        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-5 border-b border-slate-800/70">
+            <button onclick="setSizeFilter('all')" data-filter="all" class="size-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white border border-emerald-500/60 transition whitespace-nowrap">
+                كل الأحجام (<span id="count-all">0</span>)
+            </button>
+            <button onclick="setSizeFilter('small')" data-filter="small" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                أقل من 30 GB
+            </button>
+            <button onclick="setSizeFilter('medium')" data-filter="medium" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                30 GB – 80 GB
+            </button>
+            <button onclick="setSizeFilter('large')" data-filter="large" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                أكبر من 80 GB
+            </button>
+            <button onclick="setSizeFilter('fits')" data-filter="fits" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-emerald-400 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                <i class="fa-solid fa-check-double ml-1"></i> تناسب المساحة المتبقية
+            </button>
+            <button onclick="setSizeFilter('selected')" data-filter="selected" class="size-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-cyan-400 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                <i class="fa-solid fa-hard-drive ml-1"></i> المختارة (<span id="count-selected-tab">0</span>)
+            </button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+            <div>عرض <span id="visible-games-count" class="text-white font-bold">0</span> لعبة</div>
+            <div class="hidden sm:block text-[11px] text-slate-500">اضغط على اللعبة أو الزر لإضافتها إلى الهارد</div>
+        </div>
+
+        <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-8 justify-items-center"></div>
+
+        <div id="empty-state" class="hidden flex-col items-center justify-center text-center py-16 px-4 bg-slate-900/40 border border-slate-800/80 rounded-3xl mt-4">
+            <div class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-500 text-2xl mb-4">
                 <i class="fa-solid fa-ghost"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-1">مفيش ألعاب مطابقة لبحثك</h3>
-            <p class="text-sm text-slate-400 mb-4">جرب تبحث باسم تاني أو تلغي الفلتر الحالي</p>
-            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition">
-                عرض كل الألعاب
+            <h3 class="text-lg font-extrabold text-white mb-1">لا توجد ألعاب مطابقة للبحث</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mb-5 max-w-md">جرب كلمة بحث مختلفة أو اختر تصنيفاً آخر أو اضغط لإعادة ضبط الفلاتر.</p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition">
+                إعادة ضبط الفلاتر
             </button>
         </div>
     </main>
 
-    <div id="floating-checkout-bar" class="fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-slate-800 p-3 transform translate-y-full transition-transform duration-300">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="toggleCartDrawer(true)">
-                <div id="float-badge" class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-black transition">
-                    <span id="float-count">0</span>
+    <!-- الشريط السفلي العائم -->
+    <div id="floating-checkout-bar" class="fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-emerald-500/30 shadow-2xl transform translate-y-full transition-transform duration-300">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 sm:gap-5">
+                <div class="bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded-xl">
+                    <span class="text-[11px] text-emerald-300 block">الألعاب المختارة</span>
+                    <span id="float-count" class="text-sm sm:text-base font-extrabold text-white">0</span>
                 </div>
                 <div>
-                    <div class="text-xs text-slate-400">المساحة: <span id="float-size" class="text-white font-bold">0 / 465 GB</span></div>
-                    <div class="text-xs font-extrabold text-emerald-400">المتبقي: <span id="float-remaining" dir="ltr">465 GB</span></div>
+                    <span class="text-[11px] text-slate-400 block">المساحة المستخدمة</span>
+                    <span id="float-size" class="text-xs sm:text-sm font-extrabold text-cyan-400">0 / 465 GB</span>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="text-[11px] text-slate-400 block">المتبقي</span>
+                    <span id="float-remaining" class="text-xs sm:text-sm font-extrabold text-emerald-400">465 GB</span>
                 </div>
             </div>
+
             <div class="flex items-center gap-2">
-                <button onclick="toggleCartDrawer(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold transition">
-                    الحساب والمراجعة
+                <button onclick="toggleCartDrawer(true)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold border border-slate-700 transition flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-emerald-400"></i>
+                    <span>مراجعة القائمة</span>
                 </button>
-                <button id="float-wa-btn" onclick="sendWhatsAppOrder()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                <button onclick="sendWhatsAppOrder()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-600/25 transition flex items-center gap-2">
                     <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>اطلب واتساب</span>
+                    <span>إرسال الطلب</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
-    <aside id="cart-drawer" class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-slate-900 border-r border-slate-800 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
-        <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+    <!-- درج السلة والفاتورة -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-full max-w-md bg-slate-900 border-r border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 border-b border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-hard-drive text-emerald-400 text-lg"></i>
-                <h2 class="text-lg font-extrabold text-white">تفاصيل الطلب والحساب</h2>
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <i class="fa-solid fa-hard-drive"></i>
+                </div>
+                <div>
+                    <h2 class="text-base font-extrabold text-white">قائمة ألعاب الهارد</h2>
+                    <p id="drawer-drive-label" class="text-[11px] text-slate-400">هاردك الشخصي (500 GB • صافي 465 GB)</p>
+                </div>
             </div>
-            <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+            <div class="flex items-center gap-1.5">
+                <button onclick="clearCart()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-400 hover:bg-rose-500/10 transition" title="تفريغ القائمة">
+                    تفريغ
+                </button>
+                <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
         </div>
 
-        <div class="p-4 bg-slate-850 border-b border-slate-800 space-y-2.5">
-            <div id="drawer-drive-info-card" class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between text-xs">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-hard-drive text-cyan-400"></i>
-                    <span id="drawer-drive-label" class="font-bold text-slate-200">هاردك الشخصي (صافي 465 GB)</span>
-                </div>
-                <span id="drawer-drive-cost-badge" class="font-extrabold text-emerald-400">هارد العميل</span>
+        <div class="p-4 bg-slate-950/60 border-b border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs">
+                <span class="text-slate-400">وضع الهارد:</span>
+                <span id="drawer-drive-cost-badge" class="font-bold text-slate-300">هارد العميل</span>
             </div>
-
-            <div>
-                <div class="flex justify-between text-xs font-bold mb-1.5">
-                    <span class="text-slate-400">المساحة الممتلئة: <span id="drawer-used" class="text-white">0 GB</span> / <span id="drawer-cap">465 GB</span></span>
-                    <span id="drawer-rem" class="text-emerald-400">متبقي 465 GB</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden">
-                    <div id="drawer-progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
-                </div>
+            <div class="flex justify-between text-xs">
+                <span class="text-slate-400">المساحة المحجوزة:</span>
+                <span class="font-bold text-white"><span id="drawer-used">0 GB</span> / <span id="drawer-cap" class="text-emerald-400">465 GB</span></span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="drawer-progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between text-[11px]">
+                <span id="drawer-rem" class="text-emerald-400 font-bold">متبقي 465 GB</span>
+                <span id="drawer-package-badge" class="text-cyan-400 font-bold">40 قرش / جيجا</span>
             </div>
         </div>
 
         <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
 
-        <div class="p-4 border-t border-slate-800 bg-slate-950 space-y-3">
-            <div id="drawer-pricing-note" class="bg-slate-900/90 border border-slate-800 text-slate-300 px-3 py-2 rounded-xl text-[11px] font-bold flex items-center justify-between">
-                <span>حساب الجيجا: 40 قرش</span>
-                <span id="drawer-package-badge" class="text-emerald-400">حسب المساحة والباقات</span>
-            </div>
-
-            <div id="drawer-drive-subtotal-row" class="hidden justify-between text-xs text-cyan-400 border-b border-slate-800/80 pb-2">
+        <div class="p-4 bg-slate-950 border-t border-slate-800 space-y-3">
+            <div id="drawer-drive-subtotal-row" class="hidden justify-between items-center text-xs text-slate-300">
                 <span>سعر الهارد المختار:</span>
-                <span id="drawer-drive-subtotal" class="font-bold">0 ج.م</span>
+                <span id="drawer-drive-subtotal" class="font-bold text-cyan-400">0 ج.م</span>
             </div>
-
             <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-white">الإجمالي المستحق</span>
-                <span id="drawer-total-price" class="text-xl font-black text-emerald-400">0 ج.م</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-300">الإجمالي التقديري:</span>
+                <span id="drawer-total-price" class="text-lg sm:text-xl font-black text-emerald-400">0 ج.م</span>
             </div>
 
-            <div class="grid grid-cols-1 gap-2">
-                <button id="drawer-wa-btn" onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition">
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    <span>إرسال الطلب عبر واتساب</span>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="copyOrderToClipboard()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition flex items-center justify-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ القائمة</span>
                 </button>
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="copyOrderToClipboard()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-                        <i class="fa-regular fa-copy"></i>
-                        <span>نسخ قائمة الطلب</span>
-                    </button>
-                    <button onclick="clearCart()" class="py-2.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-                        <i class="fa-solid fa-trash-can"></i>
-                        <span>تفريغ الألعاب</span>
-                    </button>
-                </div>
+                <button onclick="sendWhatsAppOrder()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>إرسال واتساب</span>
+                </button>
             </div>
         </div>
     </aside>
 
-    <div id="admin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+    <!-- نافذة إدارة المتجر والداتا -->
+    <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                         <i class="fa-solid fa-sliders"></i>
                     </div>
                     <div>
-                        <h3 class="text-base sm:text-lg font-extrabold text-white">لوحة إدارة المتجر والبيانات</h3>
-                        <p class="text-xs text-slate-400">إدارة الهاردات المعروضة للبيع، التصنيفات، واستيراد الألعاب والأيقونات</p>
+                        <h2 class="text-base sm:text-lg font-extrabold text-white">إدارة المتجر والداتا</h2>
+                        <p class="text-[11px] text-slate-400">إجمالي الألعاب الحالية: <span id="admin-total-games" class="text-emerald-400 font-bold">0</span></p>
                     </div>
                 </div>
-                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div class="flex border-b border-slate-800 bg-slate-950/60 px-4 pt-2 gap-2 overflow-x-auto">
-                <button onclick="switchAdminTab('games')" data-admintab="games" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-slate-900 text-emerald-400 border-t border-x border-slate-800 whitespace-nowrap">
-                    <i class="fa-solid fa-gamepad ml-1"></i> الألعاب والأيقونات
+            <div class="flex items-center gap-1 px-4 pt-3 bg-slate-950/50 border-b border-slate-800 overflow-x-auto">
+                <button onclick="switchAdminTab('settings')" data-admintab="settings" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-slate-900 text-emerald-400 border-t border-x border-slate-800 whitespace-nowrap">
+                    إعدادات المتجر
                 </button>
                 <button onclick="switchAdminTab('drives')" data-admintab="drives" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap">
-                    <i class="fa-solid fa-hard-drive ml-1"></i> الهاردات المعروضة للبيع
+                    هاردات للبيع
                 </button>
-                <button onclick="switchAdminTab('settings')" data-admintab="settings" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap">
-                    <i class="fa-brands fa-whatsapp ml-1"></i> إعدادات المتجر والواتساب
+                <button onclick="switchAdminTab('import')" data-admintab="import" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap">
+                    استيراد وتصدير الألعاب
                 </button>
             </div>
 
-            <div class="p-5 overflow-y-auto flex-1 text-sm">
-                <div id="admin-tab-games" class="admin-tab-content space-y-4">
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label class="text-xs font-bold text-slate-300">
-                                <i class="fa-solid fa-file-import text-cyan-400 ml-1"></i>
-                                استيراد قائمة الألعاب (CSV أو JSON):
-                            </label>
-                            <button onclick="downloadSampleCSV()" class="text-xs text-cyan-400 hover:underline font-bold">
-                                <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> وضع نموذج CSV مع مسار أيقونة (.ico)
-                            </button>
-                        </div>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            الصيغة: <code class="text-emerald-400 bg-slate-900 px-2 py-0.5 rounded font-mono text-[11px]" dir="ltr">Name,Size_GB,Price(اختياري),Category,Note,Icon_Path(.ico)</code>
-                        </p>
-                        <textarea id="import-data-textarea" rows="6" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs font-mono text-slate-200 focus:border-cyan-500 focus:outline-none"></textarea>
-                        
-                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                            <div class="flex flex-wrap gap-2">
-                                <button onclick="importGamesData(false)" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition">
-                                    استبدال القائمة الحالية
-                                </button>
-                                <button onclick="importGamesData(true)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition">
-                                    إضافة للقائمة الحالية
-                                </button>
-                            </div>
-                            <button onclick="exportCurrentJSON()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold text-xs transition">
-                                <i class="fa-solid fa-file-export ml-1"></i> تصدير الحالي JSON
-                            </button>
-                        </div>
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+                <div id="admin-tab-settings" class="admin-tab-content space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المتجر</label>
+                        <input type="text" id="admin-storename-input" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
                     </div>
-
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-800">
-                        <span class="text-xs text-slate-400">إجمالي الألعاب المسجلة حالياً: <strong id="admin-total-games" class="text-white">0</strong> لعبة</span>
-                        <button onclick="resetToDefaultGames()" class="text-xs text-rose-400 hover:text-rose-300 font-bold underline">
-                            استعادة قائمة الألعاب الكاملة
-                        </button>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الواتساب لاستقبال الطلبات (بالكود الدولي)</label>
+                        <input type="text" id="admin-whatsapp-input" dir="ltr" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white text-left focus:outline-none">
                     </div>
+                    <button onclick="saveStoreSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition">
+                        حفظ الإعدادات
+                    </button>
                 </div>
 
                 <div id="admin-tab-drives" class="admin-tab-content hidden space-y-4">
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
-                        <h4 class="text-xs font-extrabold text-cyan-400 flex items-center gap-1.5">
-                            <i class="fa-solid fa-plus-circle"></i> إضافة هارد جديد لقائمة البيع
-                        </h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">اسم الهارد / الموديل</label>
-                                <input type="text" id="new-drive-name" placeholder="هارد 500 جيجا WD / Seagate" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">الحالة / ملاحظات</label>
-                                <input type="text" id="new-drive-condition" placeholder="استيراد فرز أول - هيلث 100%" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">المساحة الصافية المتاحة (GB)</label>
-                                <input type="number" id="new-drive-usable" placeholder="465" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" dir="ltr">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">سعر الهارد (ج.م)</label>
-                                <input type="number" id="new-drive-price" placeholder="750" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" dir="ltr">
-                            </div>
-                        </div>
-                        <button onclick="addNewStoreDrive()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-plus"></i> إضافة الهارد للمتجر
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800">
+                        <input type="text" id="new-drive-name" placeholder="اسم الهارد (مثال: Seagate 1TB)" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+                        <input type="text" id="new-drive-condition" placeholder="الحالة (مثال: فرز أول / زيرو)" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+                        <input type="number" id="new-drive-usable" placeholder="المساحة الصافية بالـ GB" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+                        <input type="number" id="new-drive-price" placeholder="السعر بالجنيه" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+                        <button onclick="addNewStoreDrive()" class="sm:col-span-2 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-extrabold transition">
+                            + إضافة هارد للقائمة
                         </button>
                     </div>
 
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-bold text-slate-300">الهاردات المتاحة حالياً للزبائن:</h4>
-                            <button onclick="resetDefaultDrives()" class="text-[11px] text-cyan-400 hover:underline font-bold">تفريغ قائمة الهاردات</button>
-                        </div>
-                        <div id="admin-drives-list" class="space-y-2"></div>
-                    </div>
+                    <div id="admin-drives-list" class="space-y-2"></div>
+
+                    <button onclick="resetDefaultDrives()" class="text-xs font-bold text-rose-400 hover:underline">
+                        تفريغ قائمة الهاردات
+                    </button>
                 </div>
 
-                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-4">
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المتجر:</label>
-                            <input type="text" id="admin-storename-input" placeholder="دولي ستور" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:border-emerald-500 focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1.5">
-                                <i class="fa-brands fa-whatsapp text-emerald-400 ml-1"></i>
-                                رقم الواتساب (بالكود الدولي بدون +، مثال: 201022082681):
-                            </label>
-                            <input type="text" id="admin-whatsapp-input" placeholder="201022082681" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-left font-mono text-xs focus:border-emerald-500 focus:outline-none" dir="ltr">
-                        </div>
-                        <button onclick="saveStoreSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
-                            حفظ الإعدادات
+                <div id="admin-tab-import" class="admin-tab-content hidden space-y-3">
+                    <textarea id="import-data-textarea" rows="6" placeholder="الصق بيانات JSON أو CSV هنا..." class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl p-3 text-xs text-white font-mono focus:outline-none"></textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="importGamesData(false)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                            استبدال القائمة
+                        </button>
+                        <button onclick="importGamesData(true)" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition">
+                            إضافة للقائمة الحالية
+                        </button>
+                        <button onclick="exportCurrentJSON()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">
+                            تصدير JSON
+                        </button>
+                        <button onclick="downloadSampleCSV()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">
+                            نموذج CSV
+                        </button>
+                        <button onclick="resetToDefaultGames()" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold transition">
+                            استعادة القائمة الافتراضية
                         </button>
                     </div>
                 </div>
@@ -507,105 +462,60 @@
     </div>
 
     <script>
-        const PRICE_PER_GB = 0.40;
-        const ADMIN_ACCESS_KEY = 'doly2026';
-        const DEFAULT_WHATSAPP_NUMBER = '201022082681';
+        const PRICE_PER_GB = 0.4;
+        const DEFAULT_WHATSAPP_NUMBER = '201000000000';
+        const ADMIN_ACCESS_KEY = 'doli2026';
         const ICONS_BASE_PATH = './icons';
 
-        // قائمة كل ملفات الأيقونات المتاحة في مجلد icons
         const AVAILABLE_ICON_FILES = [
-            "007_first_light_ico_by_nc831_by_darknc831_dlzy457-pre.ico",
-            "0c3d19d60c40941a6705f3d06e366c3f.ico",
             "1.ico",
             "2.ico",
-            "2414.ico",
-            "242.ico",
+            "6.ico",
             "32.ico",
-            "463346.ico",
             "48f7fbb526c0bb6e8a9fc24914d89e74.ico",
             "49b93a973721c15325840bc625572b16.ico",
-            "6.ico",
             "78d4ca251e7fbf3ed003e5a73ac56fbc.ico",
-            "7edec699100e5750633ee3b37a1454c6 (1).ico",
             "82dd5a905e59accb6f62295917517991.ico",
-            "9973b9fb-f5e5-4f47-a3bd-56e23fa7d79f-original.ico",
+            "242.ico",
+            "2414.ico",
+            "463346.ico",
+            "0c3d19d60c40941a6705f3d06e366c3f.ico",
+            "7edec699100e5750633ee3b37a1454c6 (1).ico",
             "Alan wake Re.ico",
             "alan_wake_icon_v2_by_andonovmarko_da8ftgh.ico",
-            "aliens_fireteam_elite_2_by_pooterman_dmphadv-375w-2x.ico",
-            "alien_isolation_icon_by_ru_devlin_d8z2n4h-375w-2x.ico",
-            "Amnesia The Bunker ICO by NC831.ico",
-            "anno_1800_png_icon_s7_by_sidyseven_ddsj5le-375w-2x.ico",
             "apps.32049.14187131203661570.1cf6ca28-88b7-4c15-95c1-4be573d36e98(1)(1)(1).ico",
-            "ark_survival_evolved_by_alchemist10_d8w51jo-375w-2x.ico",
-            "Assassin's Creed Rogue.ico",
-            "assassin_s_creed_3___remastered_icon_by_kiramaru_kun_dd503tz-fullview.ico",
             "assassin_s_creed_brotherhood_game_icon_by_moka07fbi_di1p40q-375w-2x.ico",
             "assassin_s_creed_iv_black_flag_game_icon_by_moka07fbi_di3a300-375w-2x.ico",
             "assassin_s_creed_shadows_ico_by_nc831_by_darknc831_dmh2se4-pre.ico",
-            "assassin_s_creed_valhalla_icon_ico_by_momen221_ddw4ebl.ico",
             "assassin_s_creed___revelations_icon_by_andonovmarko_da3bpfq-375w-2x.ico",
             "assassin_s_creed___unity_icon_v2_by_andonovmarko_da3btn4-375w-2x.ico",
-            "assetto_corsa_competizione_icon_ico_by_hatemtiger_dfq944a.ico",
-            "atomfall_ico_by_nc831_by_darknc831_dji5md9-pre.ico",
-            "a_plague_tale_requiem_v3_by_saif96_df7ymmi-375w-2x.ico",
-            "batman_arkham_asylum_ico_by_nc831_by_darknc831_dkbat5v-pre.ico",
-            "batman_the_telltale_series_icon_by_andonovmarko_daf685g-375w-2x.ico",
+            "assassin_s_creed_valhalla_icon_ico_by_momen221_ddw4ebl.ico",
             "batman___arkham_knight_icon_v1_by_andonovmarko_datf6ep-375w-2x.ico",
-            "battlefield_3_by_da_gamecovers_dhp6juq-375w-2x.ico",
             "battlefield_4_2_by_icomaniac97_dj7r5p3-375w-2x.ico",
-            "battlefield_v_dock_icon_by_outlawninja_dccixn0-375w-2x.ico",
-            "beast_of_reincarnation_by_nc831_reworked__by_darknc831_dnfc8s5-pre.ico",
-            "bloodborne_icon__by_kellinquinno_dl9qkr0.ico",
-            "blur_icon_by_thatoe_d4gswo0-375w-2x (1).ico",
-            "borderlands_4_icon_by_hatemtiger_dkn42d2-375w-2x.ico",
-            "broken_arrow_vanguard_icon__by_hatemtiger_dk0xzdl-fullview.ico",
-            "bus-simulator-16--449843.8.ico",
-            "Call of Duty WWI.ico",
-            "call_of_duty_1___icon_by_vincendre_d9h5066.ico",
-            "call_of_duty_4.ico",
-            "call_of_duty_black_ops_cold_war_icon_by_hatemtiger_dgdps1z-375w-2x.ico",
-            "call_of_duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico",
             "call_of_duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico",
             "call_of_duty_modern_warfare_4_2026_icon_by_mohamedsalah69_dn6ow5i-pre.ico",
-            "call_of_duty__vanguard_by_darkdreammare_djtv54s-pre.ico",
-            "citiesskylines_2_icon_by_eldiablo_by_deviant5762_dgeg9wh-375w-2x.ico",
-            "cities__skylines___icon_by_blagoicons_d8m1bdf.ico",
-            "city_car_driving_game_icon_512x512__by_m_1618_dblh14c-375w-2x.ico",
             "clair_obscur_expedition_33_ico_by_nc831_by_darknc831_djkpcyr-pre.ico",
             "clive_barker_s_hellraiser_revival_ico_by_nc831_by_darknc831_dmzdvfv-pre.ico",
-            "co6ngs.ico",
             "code_vein_ii_by_darkdreammare_djwvs8n-pre.ico",
             "CoD_Modern_Warfare_2_Remastered_256px.ico",
-            "contraband_police_icon_by_hatemtiger_dfrsynu-375w-2x.ico",
-            "Crysis Remastered.ico",
             "d04a398d06983d4ddc998c531e778836.ico",
             "d82wg14-e82319ca-0cc8-4b5f-8eeb-ea3f4dc7e8ec.ico",
             "da68gj7-78833f04-aaaa-4b36-b0dc-eac111f271f1.ico",
-            "Darksiders Genesis ICO by NC831.ico",
             "darmgu7-c1f0d38b-e8dc-4f5b-b202-4db185c32073.ico",
             "daviono-3a01d425-32c9-4daf-92f8-27eb362dd2a4.ico",
             "db7fs8r-45387609-fa43-437d-bd60-fc79245820c3.ico",
             "dcfqu7l-f94be216-dd73-469d-b0cb-1289f43ccd71.ico",
             "dcfsur5-e33d325f-5442-4902-bcfa-d41860fa2d3a.ico",
-            "dd84thf-bc17ce79-b989-4716-94dd-ad3835ea303c.ico",
             "ddpdozb-0fdbcf9c-d722-49fb-b85f-496bb89eee57.ico",
             "ddqi6zb-13c318e7-ac3f-4012-90a2-986f0f4d0760.ico",
             "ddv554i-b658fb8d-794b-431d-a223-cf0d542955c5.ico",
             "ddwhdn3-cd97bcf4-7321-43f6-b374-c08a1a335f27.ico",
-            "Dead Space 3.ico",
             "Dead.ico",
-            "dead_island_2_icon_by_hatemtiger_dg2okj4.ico",
-            "dead_rising_deluxe_remaster_ico_by_nc831_by_darknc831_dkgcvd3-pre.ico",
             "dead_space_2023_v2_icon_ico_by_hatemtiger_dfk92fq.ico",
-            "dead_space_remake_ico_by_nc831_by_darknc831_dliwzbm-pre.ico",
-            "deathloop_icon_by_xalexbossx_df3gv5s-375w-2x.ico",
-            "death_stranding_icon_ico_by_momen221_ddu8gbu.ico",
             "def9jrh-fa02f239-8500-4cf1-8602-50fc13d5c6f5.ico",
             "dego3q0-d487d03b-0317-426e-9ae0-47527022f5ea.ico",
             "DesignBust_cyberpunk_2077_folder_icon256.ico",
             "DesignBust_medal_of_honor_folder_icon_2002256.ico",
-            "detroit_become_human___icon_by_blagoicons_ddf85v7.ico",
-            "devil_may_cry_4_special_edition_icon_v2_by_andonovmarko_d8mva6f-375w-2x.ico",
             "dfd4gho-21614095-b861-49ef-9b79-6979fc9ac364.ico",
             "dfdwaq4-65b4a0f6-f098-4f4b-8bef-a739bbcd8d9c.ico",
             "dfg0p9z-4780b537-583b-4cfb-adb4-a85a2f156c41.ico",
@@ -618,18 +528,16 @@
             "dfnaq28-c38b622a-3461-4dff-a7d4-12277ee0f34a.ico",
             "dfq3mty-2844ac94-5960-4464-94a4-976536f084bd.ico",
             "dfqimx2-5bd0985e-e58e-42fd-8be9-c3124fe4dc7f.ico",
-            "dfqmhh1-f2276f5e-f94d-4240-b97f-344a0117a681.ico",
             "dfr8dhz-7570e546-fbdc-47e9-9966-24c002823d0e.ico",
             "dfrocd9-64794fd2-3fcc-49bc-8424-f7ce493b28dc.ico",
             "dfru6iq-70f3620b-3018-47f5-8d14-e456e1cf9260.ico",
             "dfsk9mu-70b7daf0-0683-46c0-a02c-81e027a0b598.ico",
-            "dg19gt7-b77b8afa-2643-4510-88fd-bda9c4168504.ico",
             "dg2z9r1-0c175926-3720-487f-9b80-7b1abf00964a.ico",
             "dg3bsou-aa135ff9-3ca4-48a7-940a-ee0ddc4e0814.ico",
             "dg5dj8l-5700a56d-2e72-47fb-9e0b-0f3f52c9c157.ico",
             "dgbs3hp-09ac1b19-78ea-467b-ae09-3212808fff6a.ico",
-            "dgcvesm-fa43953b-c661-4489-9d0c-1cc015c63e56.ico",
             "dgcvg9b-197227b6-2c77-465c-a5f5-9fd0ebc85078.ico",
+            "dgcvesm-fa43953b-c661-4489-9d0c-1cc015c63e56.ico",
             "dge9afg-b615a56f-3658-434e-aaac-cea65faaabf5.ico",
             "dgh3np5-9d60d0f0-516a-4a02-99f0-f07ec83ecc4b.ico",
             "dglme5u-93f7e18d-b278-4133-a577-b67d776636ed.ico",
@@ -849,10 +757,7 @@
             "wwe_2k22_by_msx2p_df71n5j-375w-2x.ico",
             "wwe_2k26_icon_folder_by_ahmed2052002_dlglg78-pre.ico",
             "wyh.ico"
-        ];
-
-        // ربط مباشر للحالات الخاصة والصور اللي تم التعرف عليها
-        const GAME_ICONS = {
+        ];const GAME_ICONS = {
             "alan wake": "./icons/alan_wake_icon_v2_by_andonovmarko_da8ftgh.ico",
             "alan wake remastered": "./icons/Alan wake Re.ico",
             "alan wake 2": "./icons/dgcvesm-fa43953b-c661-4489-9d0c-1cc015c63e56.ico",
@@ -923,6 +828,9 @@
             "grounded": "./icons/grounded_pc_game_icon_by_jikooxie_de8f6we.ico",
             "batman - arkham knight": "./icons/batman___arkham_knight_icon_v1_by_andonovmarko_datf6ep-375w-2x.ico",
             "batman - arkham city": "./icons/ddqi6zb-13c318e7-ac3f-4012-90a2-986f0f4d0760.ico",
+            "fifa 14": "./icons/fifa_14_icon_by_moka07fbi_dhuzidl-375w-2x (1).ico",
+            "fifa 17": "./icons/fifa_17_icon___marco_reus_by_mocmn_dalp5nl-375w-2x.ico",
+            "fifa 19": "./icons/fifa_19___icon_by_blagoicons_dce2z9b.ico",
             "fifa 23": "./icons/1.ico",
             "high on life 2": "./icons/2.ico",
             "007 first light": "./icons/6.ico",
@@ -1008,6 +916,36 @@
             "sifu": "./icons/favicon (58).ico"
         };
 
+        const SERIES_FALLBACK_ICONS = [
+            { match: /\b(fifa|ea\s*sports\s*fc|fc\s*2\d)\b/i, icon: "./icons/1.ico" },
+            { match: /\b(pes|pro\s*evolution\s*soccer|football\s*life)\b/i, icon: "./icons/efootball_pes_2020_icon_by_kiramaru_kun_ddg3fms-375w-2x.ico" },
+            { match: /\b(assassin|assassins)\b/i, icon: "./icons/assassin_s_creed_iv_black_flag_game_icon_by_moka07fbi_di3a300-375w-2x.ico" },
+            { match: /\b(call\s*of\s*duty|cod)\b/i, icon: "./icons/call_of_duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico" },
+            { match: /\b(resident\s*evil)\b/i, icon: "./icons/resident_evil_2_remake_icon_v2_by_andonovmarko_dcitfum-375w-2x.ico" },
+            { match: /\b(need\s*for\s*speed|nfs)\b/i, icon: "./icons/need_for_speed___heat_icon_by_andonovmarko_de08sh4-375w-2x.ico" },
+            { match: /\b(far\s*cry)\b/i, icon: "./icons/farcry3_icon_by_sidyseven-d51vmd7.ico" },
+            { match: /\b(battlefield)\b/i, icon: "./icons/battlefield_4_2_by_icomaniac97_dj7r5p3-375w-2x.ico" },
+            { match: /\b(tomb\s*raider)\b/i, icon: "./icons/tomb_raider_goty_edition_icon_v2_by_hatemtiger_dfsumtq.ico" },
+            { match: /\b(dead\s*space)\b/i, icon: "./icons/dead_space_2023_v2_icon_ico_by_hatemtiger_dfk92fq.ico" },
+            { match: /\b(dark\s*souls)\b/i, icon: "./icons/dfj4296-8ecb96b6-39f3-4285-9c27-f2a863c12a80.ico" },
+            { match: /\b(stronghold)\b/i, icon: "./icons/stronghold_crusader_definitive_edition_icon__by_hatemtiger_dk5ca1p-375w-2x.ico" },
+            { match: /\b(total\s*war)\b/i, icon: "./icons/total_war_attila_by_da_gamecovers_dfu7sn6.ico" },
+            { match: /\b(wolfenstein)\b/i, icon: "./icons/wolfenstein_the_new_order_desktop_icon_by_jolu42_dhj8oir-375w-2x.ico" },
+            { match: /\b(lego)\b/i, icon: "./icons/lego_horizon_adventures_icon__by_hatemtiger_dik8tm2-375w-2x.ico" },
+            { match: /\b(wwe)\b/i, icon: "./icons/wwe_2k26_icon_folder_by_ahmed2052002_dlglg78-pre.ico" },
+            { match: /\b(gta|grand\s*theft\s*auto)\b/i, icon: "./icons/gta_v_icon_v2_by_andonovmarko_d8jgb6a-375w-2x.ico" },
+            { match: /\b(forza)\b/i, icon: "./icons/forza_horizon_5_v2_icon_ico_by_hatemtiger_dfdkwm4-375w-2x.ico" },
+            { match: /\b(alan\s*wake)\b/i, icon: "./icons/alan_wake_icon_v2_by_andonovmarko_da8ftgh.ico" },
+            { match: /\b(spider[-\s]*man)\b/i, icon: "./icons/marvel_s_spider_man_remastered_icon_ico_by_hatemtiger_dfih8sb-375w-2x.ico" },
+            { match: /\b(doom)\b/i, icon: "./icons/48f7fbb526c0bb6e8a9fc24914d89e74.ico" },
+            { match: /\b(sniper)\b/i, icon: "./icons/Sniper Elite 5 [512].ico" },
+            { match: /\b(watch\s*dogs)\b/i, icon: "./icons/daviono-3a01d425-32c9-4daf-92f8-27eb362dd2a4.ico" },
+            { match: /\b(mafia)\b/i, icon: "./icons/Mafia Definitive Edition.ico" },
+            { match: /\b(halo)\b/i, icon: "./icons/folder2.ico" },
+            { match: /\b(gears)\b/i, icon: "./icons/folde2r.ico" },
+            { match: /\b(star\s*wars)\b/i, icon: "./icons/ST.ico" }
+        ];
+
         function cleanGameDisplayName(rawName) {
             return String(rawName || '')
                 .replace(/[\[\]\(\)\{\}]/g, ' ')
@@ -1078,45 +1016,55 @@
             const targetCompact = targetNorm.replace(/\s+/g, '');
             const targetTokens = targetNorm.split(' ').filter(Boolean);
 
-            if (!targetNorm || targetTokens.length === 0) {
-                ICON_MATCH_CACHE[rawKey] = '';
-                return '';
-            }
+            if (targetNorm && targetTokens.length > 0) {
+                let bestMatch = null;
+                let bestScore = 0;
 
-            let bestMatch = null;
-            let bestScore = 0;
+                for (const entry of NORMALIZED_ICON_INDEX) {
+                    let score = 0;
 
-            for (const entry of NORMALIZED_ICON_INDEX) {
-                let score = 0;
-
-                if (entry.norm === targetNorm || entry.compact === targetCompact) {
-                    score = 1000;
-                } else if (
-                    (entry.norm.length >= 4 && targetNorm.includes(entry.norm)) ||
-                    (targetNorm.length >= 4 && entry.norm.includes(targetNorm))
-                ) {
-                    score = 700 + Math.min(entry.norm.length, targetNorm.length);
-                } else {
-                    const overlap = targetTokens.filter(t => entry.tokens.includes(t));
-                    if (overlap.length > 0 && overlap.length === Math.min(targetTokens.length, entry.tokens.length)) {
-                        const targetNums = targetTokens.filter(t => /^\d+$/.test(t));
-                        const entryNums = entry.tokens.filter(t => /^\d+$/.test(t));
-                        const numsMatch = targetNums.length === entryNums.length && targetNums.every(n => entryNums.includes(n));
-                        if (numsMatch || (targetNums.length === 0 && entryNums.length === 0)) {
-                            score = overlap.length * 100;
+                    if (entry.norm === targetNorm || entry.compact === targetCompact) {
+                        score = 1000;
+                    } else if (
+                        (entry.norm.length >= 4 && targetNorm.includes(entry.norm)) ||
+                        (targetNorm.length >= 4 && entry.norm.includes(targetNorm))
+                    ) {
+                        score = 700 + Math.min(entry.norm.length, targetNorm.length);
+                    } else {
+                        const overlap = targetTokens.filter(t => entry.tokens.includes(t));
+                        if (overlap.length > 0 && overlap.length === Math.min(targetTokens.length, entry.tokens.length)) {
+                            const targetNums = targetTokens.filter(t => /^\d+$/.test(t));
+                            const entryNums = entry.tokens.filter(t => /^\d+$/.test(t));
+                            const numsMatch = targetNums.length === entryNums.length && targetNums.every(n => entryNums.includes(n));
+                            if (numsMatch || (targetNums.length === 0 && entryNums.length === 0)) {
+                                score = overlap.length * 100;
+                            } else {
+                                score = overlap.length * 50;
+                            }
                         }
+                    }
+
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestMatch = entry.path;
                     }
                 }
 
-                if (score > bestScore) {
-                    bestScore = score;
-                    bestMatch = entry.path;
+                if (bestScore >= 50 && bestMatch) {
+                    ICON_MATCH_CACHE[rawKey] = bestMatch;
+                    return bestMatch;
                 }
             }
 
-            const finalPath = bestScore >= 100 && bestMatch ? bestMatch : '';
-            ICON_MATCH_CACHE[rawKey] = finalPath;
-            return finalPath;
+            for (const rule of SERIES_FALLBACK_ICONS) {
+                if (rule.match.test(rawKey)) {
+                    ICON_MATCH_CACHE[rawKey] = rule.icon;
+                    return rule.icon;
+                }
+            }
+
+            ICON_MATCH_CACHE[rawKey] = '';
+            return '';
         }
 
         function calcPresetNetDriveGB(nominalGB) {
@@ -1218,7 +1166,6 @@
             };
         }
 
-        // قائمة الهاردات المعروضة للبيع فارغة مبدئياً حسب الطلب
         const DEFAULT_STORE_DRIVES = [];
 
         const RAW_EF_ENTRIES = [
@@ -1958,16 +1905,16 @@
                     state.isAdminUnlocked = sessionStorage.getItem('gs_admin_session') === ADMIN_ACCESS_KEY;
                 }
 
-                const savedGames = localStorage.getItem('gs_games_catalog_v16');
-                const savedDrives = localStorage.getItem('gs_store_drives_v16');
-                const savedSelected = localStorage.getItem('gs_selected_ids_v16');
-                const savedMode = localStorage.getItem('gs_drive_mode_v16');
-                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v16');
-                const savedOwnPreset = localStorage.getItem('gs_own_preset_v16');
-                const savedOwnCustom = localStorage.getItem('gs_own_custom_v16');
-                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v16');
-                const savedWa = localStorage.getItem('gs_whatsapp_number_v16');
-                const savedStoreName = localStorage.getItem('gs_store_name_v16');
+                const savedGames = localStorage.getItem('gs_games_catalog_v18');
+                const savedDrives = localStorage.getItem('gs_store_drives_v18');
+                const savedSelected = localStorage.getItem('gs_selected_ids_v18');
+                const savedMode = localStorage.getItem('gs_drive_mode_v18');
+                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v18');
+                const savedOwnPreset = localStorage.getItem('gs_own_preset_v18');
+                const savedOwnCustom = localStorage.getItem('gs_own_custom_v18');
+                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v18');
+                const savedWa = localStorage.getItem('gs_whatsapp_number_v18');
+                const savedStoreName = localStorage.getItem('gs_store_name_v18');
 
                 state.games = savedGames ? JSON.parse(savedGames) : [...DEFAULT_GAMES];
                 state.storeDrives = savedDrives ? JSON.parse(savedDrives) : [...DEFAULT_STORE_DRIVES];
@@ -2016,24 +1963,24 @@
 
         function saveState() {
             try {
-                localStorage.setItem('gs_games_catalog_v16', JSON.stringify(state.games));
-                localStorage.setItem('gs_store_drives_v16', JSON.stringify(state.storeDrives));
-                localStorage.setItem('gs_selected_ids_v16', JSON.stringify([...state.selectedIds]));
-                localStorage.setItem('gs_drive_mode_v16', state.driveMode);
-                localStorage.setItem('gs_own_input_mode_v16', state.ownInputMode);
-                localStorage.setItem('gs_own_preset_v16', state.ownPresetCapacity.toString());
+                localStorage.setItem('gs_games_catalog_v18', JSON.stringify(state.games));
+                localStorage.setItem('gs_store_drives_v18', JSON.stringify(state.storeDrives));
+                localStorage.setItem('gs_selected_ids_v18', JSON.stringify([...state.selectedIds]));
+                localStorage.setItem('gs_drive_mode_v18', state.driveMode);
+                localStorage.setItem('gs_own_input_mode_v18', state.ownInputMode);
+                localStorage.setItem('gs_own_preset_v18', state.ownPresetCapacity.toString());
                 if (state.ownCustomCapacity) {
-                    localStorage.setItem('gs_own_custom_v16', state.ownCustomCapacity.toString());
+                    localStorage.setItem('gs_own_custom_v18', state.ownCustomCapacity.toString());
                 } else {
-                    localStorage.removeItem('gs_own_custom_v16');
+                    localStorage.removeItem('gs_own_custom_v18');
                 }
                 if (state.selectedStoreDriveId) {
-                    localStorage.setItem('gs_selected_store_drive_v16', state.selectedStoreDriveId);
+                    localStorage.setItem('gs_selected_store_drive_v18', state.selectedStoreDriveId);
                 } else {
-                    localStorage.removeItem('gs_selected_store_drive_v16');
+                    localStorage.removeItem('gs_selected_store_drive_v18');
                 }
-                localStorage.setItem('gs_whatsapp_number_v16', state.whatsappNumber);
-                localStorage.setItem('gs_store_name_v16', state.storeName);
+                localStorage.setItem('gs_whatsapp_number_v18', state.whatsappNumber);
+                localStorage.setItem('gs_store_name_v18', state.storeName);
             } catch (e) {
                 console.error("Error saving state:", e);
             }
@@ -2530,7 +2477,6 @@
                             </div>
                         `}
 
-                        <!-- شارة المساحة فقط على الأيقونة -->
                         <span class="absolute top-2.5 inset-x-0 mx-auto w-fit bg-slate-950/90 border border-slate-700/80 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-cyan-300 shadow" dir="ltr">
                             ${game.size} GB
                         </span>
