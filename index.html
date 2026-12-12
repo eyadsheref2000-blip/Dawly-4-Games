@@ -88,12 +88,12 @@
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0 bg-slate-900/90 border border-slate-800 px-2.5 sm:px-3.5 py-1.5 rounded-xl">
                 <div class="text-right leading-tight">
-                    <div class="text-[10px] text-slate-400 font-bold">المستخدم</div>
+                    <div class="text-[10px] text-slate-400 font-bold">المُطبّق</div>
                     <div id="sticky-used-gb" class="font-black text-xs sm:text-sm text-cyan-400">0 GB</div>
                 </div>
                 <span class="text-slate-600 text-xs">/</span>
                 <div class="text-right leading-tight">
-                    <div class="text-[10px] text-slate-400 font-bold">الإجمالي</div>
+                    <div class="text-[10px] text-slate-400 font-bold">المساحة</div>
                     <div id="sticky-total-gb" class="font-black text-xs sm:text-sm text-white">465 GB</div>
                 </div>
                 <div class="hidden sm:block h-6 w-px bg-slate-800"></div>
@@ -120,7 +120,7 @@
                     <h1 id="store-title-display" class="text-lg sm:text-xl font-black tracking-tight text-white flex items-center gap-2">
                         دولي ستور <span class="text-emerald-400 text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">PC</span>
                     </h1>
-                    <p class="text-xs text-slate-400 font-semibold">احسب مساحة الهارد بدقة واختر ألعابك بدون تجاوز السعة</p>
+                    <p class="text-xs text-slate-400 font-semibold">ألعابك من عندنا</p>
                 </div>
             </div>
 
@@ -149,7 +149,7 @@
                             </button>
                             <button id="mode-buy-btn" onclick="switchDriveMode('buy')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-cart-plus"></i>
-                                <span>شراء هارد من المتجر</span>
+                                <span>هارد من المتجر</span>
                             </button>
                         </div>
 
@@ -181,16 +181,21 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm font-bold">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-slate-400">المساحة المستخدمة:</span>
-                            <span id="stat-used-gb" class="text-cyan-400 font-extrabold">0 GB</span>
-                            <span class="text-slate-500">/</span>
-                            <span id="stat-total-gb" class="text-slate-200 font-extrabold">465 GB</span>
+                    <!-- مستطيل المساحة والمُطبّق -->
+                    <div id="space-applied-box" class="bg-slate-950/90 border border-slate-700/90 rounded-2xl px-3.5 py-2 flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm font-bold shadow-inner">
+                        <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-xl">
+                            <i class="fa-solid fa-hard-drive text-slate-400 text-xs"></i>
+                            <span class="text-slate-400">المساحة:</span>
+                            <span id="stat-total-gb" class="text-white font-black">465 GB</span>
                         </div>
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex items-center gap-1.5 bg-cyan-950/50 border border-cyan-500/30 px-2.5 py-1 rounded-xl">
+                            <i class="fa-solid fa-check-double text-cyan-400 text-xs"></i>
+                            <span class="text-cyan-200/80">المُطبّق:</span>
+                            <span id="stat-used-gb" class="text-cyan-400 font-black">0 GB</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 px-1">
                             <span class="text-slate-400">المتبقي:</span>
-                            <span id="stat-remaining-gb" class="text-emerald-400 font-extrabold">465 GB</span>
+                            <span id="stat-remaining-gb" class="text-emerald-400 font-black">465 GB</span>
                         </div>
                     </div>
                 </div>
@@ -280,7 +285,7 @@
                 </div>
                 <div class="h-7 w-px bg-slate-800"></div>
                 <div>
-                    <span class="text-[11px] text-slate-400 block font-bold">المساحة</span>
+                    <span class="text-[11px] text-slate-400 block font-bold">المُطبّق / المساحة</span>
                     <span id="float-size" class="text-sm sm:text-base font-black text-cyan-400">0 / 465 GB</span>
                 </div>
                 <div class="hidden sm:block h-7 w-px bg-slate-800"></div>
@@ -320,39 +325,24 @@
             </button>
         </div>
 
-        <div class="p-4 bg-slate-950/40 border-b border-slate-800 space-y-2">
-            <div class="flex justify-between text-xs font-bold">
-                <span class="text-slate-400">نوع الهارد: <span id="drawer-drive-cost-badge" class="text-cyan-400"></span></span>
+        <div class="p-4 bg-slate-950/40 border-b border-slate-800 space-y-2.5">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-bold">
+                <span class="text-slate-400">المساحة: <strong id="drawer-cap" class="text-white">465 GB</strong></span>
+                <span class="text-cyan-300">المُطبّق: <strong id="drawer-used" class="text-cyan-400">0 GB</strong></span>
                 <span id="drawer-rem" class="text-emerald-400">متبقي 465 GB</span>
             </div>
             <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                 <div id="drawer-progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
             </div>
             <div class="flex justify-between text-[11px] text-slate-400 font-semibold">
-                <span>المستخدم: <strong id="drawer-used" class="text-white">0 GB</strong></span>
-                <span>السعة: <strong id="drawer-cap" class="text-white">465 GB</strong></span>
+                <span>الهارد: <strong id="drawer-drive-type-text" class="text-slate-200">هارد العميل</strong></span>
+                <span>عدد الألعاب: <strong id="drawer-games-count" class="text-emerald-400">0</strong></span>
             </div>
         </div>
 
         <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
 
         <div class="p-4 sm:p-5 bg-slate-950 border-t border-slate-800 space-y-3">
-            <div class="space-y-1.5 text-xs">
-                <div class="flex items-center justify-between text-slate-400">
-                    <span>نظام التسعير المطبق:</span>
-                    <span id="drawer-package-badge" class="font-extrabold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-lg">40 قرش / جيجا</span>
-                </div>
-                <div id="drawer-drive-subtotal-row" class="hidden items-center justify-between text-slate-300">
-                    <span>سعر الهارد المختار:</span>
-                    <span id="drawer-drive-subtotal" class="font-extrabold text-cyan-400">0 ج.م</span>
-                </div>
-            </div>
-
-            <div class="flex items-center justify-between pt-1 border-t border-slate-800/80">
-                <span class="text-sm font-bold text-slate-300">الإجمالي التقديري:</span>
-                <span id="drawer-total-price" class="text-xl font-black text-emerald-400">0 ج.م</span>
-            </div>
-
             <div class="grid grid-cols-2 gap-2.5">
                 <button onclick="copyOrderToClipboard()" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
                     <i class="fa-regular fa-copy"></i>
@@ -385,7 +375,7 @@
 
             <div class="flex border-b border-slate-800 bg-slate-950/60 px-4 pt-2 gap-2 overflow-x-auto no-scrollbar">
                 <button onclick="switchAdminTab('settings')" data-admintab="settings" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-slate-900 text-emerald-400 border-t border-x border-slate-800 whitespace-nowrap">إعدادات المتجر</button>
-                <button onclick="switchAdminTab('drives')" data-admintab="drives" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap">هاردات للبيع</button>
+                <button onclick="switchAdminTab('drives')" data-admintab="drives" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap">هاردات المتجر</button>
                 <button onclick="switchAdminTab('import')" data-admintab="import" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-slate-400 hover:text-white whitespace-nowrap">استيراد وتحديث الألعاب</button>
             </div>
 
@@ -399,13 +389,6 @@
                         <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم واتساب استلام الطلبات (بالكود الدولي بدون +)</label>
                         <input id="admin-whatsapp-input" type="text" placeholder="201012345678" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-400">
                     </div>
-                    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 space-y-1">
-                        <div class="font-extrabold text-emerald-400 mb-1">نظام التسعير والباقات المعتمد:</div>
-                        <div>• السعر الأساسي: <strong class="text-white">40 قرش لكل 1 GB</strong> (0.40 ج.م / جيجا) مع تقريب لأقرب 5 جنيه.</div>
-                        <div>• باقة 250 جيجا = <strong class="text-emerald-400">100 ج</strong> | باقة 500 جيجا = <strong class="text-emerald-400">200 ج</strong> | باقة 1 تيرا = <strong class="text-emerald-400">350 ج</strong></div>
-                        <div>• باقة 2 تيرا = <strong class="text-emerald-400">600 ج</strong> | باقة 3 تيرا = <strong class="text-emerald-400">750 ج</strong></div>
-                        <div>• أسعار ثابتة لبعض الألعاب: <strong class="text-amber-300">GTA V (150 ج)</strong> • <strong class="text-amber-300">FC 27 (50 ج)</strong></div>
-                    </div>
                     <button onclick="saveStoreSettings()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm transition">
                         حفظ الإعدادات
                     </button>
@@ -413,7 +396,7 @@
 
                 <div id="admin-tab-drives" class="admin-tab-content hidden space-y-4">
                     <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
-                        <h3 class="text-xs font-black text-cyan-400">إضافة هارد جديد للبيع</h3>
+                        <h3 class="text-xs font-black text-cyan-400">إضافة هارد جديد للقائمة</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-400 mb-1">اسم وموديل الهارد</label>
@@ -423,13 +406,9 @@
                                 <label class="block text-[11px] font-bold text-slate-400 mb-1">الحالة / الضمان</label>
                                 <input id="new-drive-condition" type="text" placeholder="مثال: جديد / استيراد فرز أول" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
                             </div>
-                            <div>
+                            <div class="sm:col-span-2">
                                 <label class="block text-[11px] font-bold text-slate-400 mb-1">المساحة الصافية الفعلية (GB)</label>
                                 <input id="new-drive-usable" type="number" placeholder="مثال: 931" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-400 mb-1">سعر الهارد (ج.م)</label>
-                                <input id="new-drive-price" type="number" placeholder="مثال: 1150" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
                             </div>
                         </div>
                         <button onclick="addNewStoreDrive()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
@@ -459,7 +438,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-slate-300 mb-1.5">الصق بيانات الألعاب هنا (CSV أو JSON):</label>
-                        <textarea id="import-data-textarea" rows="6" placeholder="Name,Size,Price,Category,Note,Icon&#10;GTA VI,208,,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 font-mono outline-none focus:border-emerald-400"></textarea>
+                        <textarea id="import-data-textarea" rows="6" placeholder="Name,Size,Category,Note,Icon&#10;GTA VI,208,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 font-mono outline-none focus:border-emerald-400"></textarea>
                     </div>
 
                     <div class="flex flex-wrap gap-2.5">
@@ -473,7 +452,6 @@
 
     <script>
         const DEFAULT_WHATSAPP_NUMBER = '201100516608';
-        const PRICE_PER_GB = 0.40;
         const ADMIN_ACCESS_KEY = 'dolly2026';
         const ICONS_BASE_PATH = './icons';
 
@@ -1660,96 +1638,6 @@
             return Math.round(gb * 0.93132 * 10) / 10;
         }
 
-        function roundUpTo5(num) {
-            return Math.ceil(Number(num || 0) / 5) * 5;
-        }
-
-        function getFixedGamePrice(gameName) {
-            const lower = String(gameName || '').toLowerCase();
-            if (/\bgta\s*(v|5)\b/i.test(lower) || /\bgrand\s+theft\s+auto\s*(v|5)\b/i.test(lower)) {
-                return 150;
-            }
-            if (/\bfc\s*27\b/i.test(lower)) {
-                return 50;
-            }
-            return null;
-        }
-
-        function calcIndividualGamePrice(sizeGB, gameName = '') {
-            const fixed = getFixedGamePrice(gameName);
-            if (fixed !== null) return fixed;
-            return Math.max(5, roundUpTo5(Number(sizeGB || 0) * PRICE_PER_GB));
-        }
-
-        function calculateOrderTotal(selectedGamesList) {
-            if (!selectedGamesList || selectedGamesList.length === 0) {
-                return {
-                    totalGB: 0,
-                    totalPrice: 0,
-                    packageLabel: 'لا توجد ألعاب مختارة',
-                    hasFixedItems: false
-                };
-            }
-
-            let totalGB = 0;
-            let fixedPriceSum = 0;
-            let regularGB = 0;
-            let hasFixedItems = false;
-
-            selectedGamesList.forEach(g => {
-                const sz = Number(g.size) || 0;
-                totalGB += sz;
-                const fixed = getFixedGamePrice(g.name);
-                if (fixed !== null) {
-                    fixedPriceSum += fixed;
-                    hasFixedItems = true;
-                } else {
-                    regularGB += sz;
-                }
-            });
-
-            totalGB = Math.round(totalGB * 10) / 10;
-            regularGB = Math.round(regularGB * 10) / 10;
-
-            let regularPrice = 0;
-            let packageLabel = 'حساب عادي (40 قرش/جيجا)';
-
-            if (regularGB > 0) {
-                const rawRegular = roundUpTo5(regularGB * PRICE_PER_GB);
-                if (regularGB >= 3000) {
-                    regularPrice = Math.min(rawRegular, 750);
-                    packageLabel = 'باقة 3 تيرا (750 ج)';
-                } else if (regularGB >= 2000) {
-                    regularPrice = Math.min(rawRegular, 600);
-                    packageLabel = 'باقة 2 تيرا (600 ج)';
-                } else if (regularGB >= 1000) {
-                    regularPrice = Math.min(rawRegular, 350);
-                    packageLabel = 'باقة 1 تيرا (350 ج)';
-                } else if (regularGB >= 500) {
-                    regularPrice = Math.min(rawRegular, 200);
-                    packageLabel = 'باقة 500 جيجا (200 ج)';
-                } else if (regularGB >= 250) {
-                    regularPrice = Math.min(rawRegular, 100);
-                    packageLabel = 'باقة 250 جيجا (100 ج)';
-                } else {
-                    regularPrice = rawRegular;
-                    packageLabel = '40 قرش / جيجا';
-                }
-            }
-
-            const totalPrice = fixedPriceSum + regularPrice;
-            if (hasFixedItems) {
-                packageLabel = regularGB > 0 ? `${packageLabel} + ألعاب بسعر ثابت` : 'أسعار ثابتة';
-            }
-
-            return {
-                totalGB,
-                totalPrice,
-                packageLabel,
-                hasFixedItems
-            };
-        }
-
         const DEFAULT_STORE_DRIVES = [];
 
         const RAW_EF_ENTRIES = [
@@ -2368,7 +2256,6 @@
                     id: idx + 1,
                     name: cleanName,
                     size,
-                    price: calcIndividualGamePrice(size, cleanName),
                     category: inferCategory(cleanName.toLowerCase()),
                     note,
                     image: resolveGameIcon(cleanName, '')
@@ -2489,16 +2376,16 @@
                     state.isAdminUnlocked = sessionStorage.getItem('gs_admin_session') === ADMIN_ACCESS_KEY;
                 }
 
-                const savedGames = localStorage.getItem('gs_games_catalog_v18');
-                const savedDrives = localStorage.getItem('gs_store_drives_v18');
-                const savedSelected = localStorage.getItem('gs_selected_ids_v18');
-                const savedMode = localStorage.getItem('gs_drive_mode_v18');
-                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v18');
-                const savedOwnPreset = localStorage.getItem('gs_own_preset_v18');
-                const savedOwnCustom = localStorage.getItem('gs_own_custom_v18');
-                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v18');
-                const savedWa = localStorage.getItem('gs_whatsapp_number_v18');
-                const savedStoreName = localStorage.getItem('gs_store_name_v18');
+                const savedGames = localStorage.getItem('gs_games_catalog_v19');
+                const savedDrives = localStorage.getItem('gs_store_drives_v19');
+                const savedSelected = localStorage.getItem('gs_selected_ids_v19');
+                const savedMode = localStorage.getItem('gs_drive_mode_v19');
+                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v19');
+                const savedOwnPreset = localStorage.getItem('gs_own_preset_v19');
+                const savedOwnCustom = localStorage.getItem('gs_own_custom_v19');
+                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v19');
+                const savedWa = localStorage.getItem('gs_whatsapp_number_v19');
+                const savedStoreName = localStorage.getItem('gs_store_name_v19');
 
                 state.games = savedGames ? JSON.parse(savedGames) : [...DEFAULT_GAMES];
                 state.storeDrives = savedDrives ? JSON.parse(savedDrives) : [...DEFAULT_STORE_DRIVES];
@@ -2547,24 +2434,24 @@
 
         function saveState() {
             try {
-                localStorage.setItem('gs_games_catalog_v18', JSON.stringify(state.games));
-                localStorage.setItem('gs_store_drives_v18', JSON.stringify(state.storeDrives));
-                localStorage.setItem('gs_selected_ids_v18', JSON.stringify([...state.selectedIds]));
-                localStorage.setItem('gs_drive_mode_v18', state.driveMode);
-                localStorage.setItem('gs_own_input_mode_v18', state.ownInputMode);
-                localStorage.setItem('gs_own_preset_v18', state.ownPresetCapacity.toString());
+                localStorage.setItem('gs_games_catalog_v19', JSON.stringify(state.games));
+                localStorage.setItem('gs_store_drives_v19', JSON.stringify(state.storeDrives));
+                localStorage.setItem('gs_selected_ids_v19', JSON.stringify([...state.selectedIds]));
+                localStorage.setItem('gs_drive_mode_v19', state.driveMode);
+                localStorage.setItem('gs_own_input_mode_v19', state.ownInputMode);
+                localStorage.setItem('gs_own_preset_v19', state.ownPresetCapacity.toString());
                 if (state.ownCustomCapacity) {
-                    localStorage.setItem('gs_own_custom_v18', state.ownCustomCapacity.toString());
+                    localStorage.setItem('gs_own_custom_v19', state.ownCustomCapacity.toString());
                 } else {
-                    localStorage.removeItem('gs_own_custom_v18');
+                    localStorage.removeItem('gs_own_custom_v19');
                 }
                 if (state.selectedStoreDriveId) {
-                    localStorage.setItem('gs_selected_store_drive_v18', state.selectedStoreDriveId);
+                    localStorage.setItem('gs_selected_store_drive_v19', state.selectedStoreDriveId);
                 } else {
-                    localStorage.removeItem('gs_selected_store_drive_v18');
+                    localStorage.removeItem('gs_selected_store_drive_v19');
                 }
-                localStorage.setItem('gs_whatsapp_number_v18', state.whatsappNumber);
-                localStorage.setItem('gs_store_name_v18', state.storeName);
+                localStorage.setItem('gs_whatsapp_number_v19', state.whatsappNumber);
+                localStorage.setItem('gs_store_name_v19', state.storeName);
             } catch (e) {
                 console.error("Error saving state:", e);
             }
@@ -2573,7 +2460,7 @@
         function updateStoreTitleDisplay() {
             const titleEl = document.getElementById('store-title-display');
             if (titleEl) {
-                titleEl.innerHTML = `${state.storeName} <span class="text-emerald-400 text-xs font-bold mr-1">PC</span>`;
+                titleEl.innerHTML = `${state.storeName} <span class="text-emerald-400 text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">PC</span>`;
             }
         }
 
@@ -2617,60 +2504,56 @@
                 const drive = state.storeDrives.find(d => d.id === state.selectedStoreDriveId) || state.storeDrives[0];
                 const usable = Number(drive.usableGB) || 465;
                 return {
-                    isPurchased: true,
+                    isStoreDrive: true,
                     isEmptyStoreDrives: false,
                     isCustomSize: false,
                     driveObj: drive,
                     name: drive.name,
                     condition: drive.condition,
                     nominalGB: usable,
-                    capacityGB: usable,
-                    drivePrice: Number(drive.price) || 0
+                    capacityGB: usable
                 };
             }
 
             if (state.driveMode === 'buy' && state.storeDrives.length === 0) {
                 const fallbackNet = calcPresetNetDriveGB(state.ownPresetCapacity || 500);
                 return {
-                    isPurchased: false,
+                    isStoreDrive: false,
                     isEmptyStoreDrives: true,
                     isCustomSize: false,
                     driveObj: null,
                     name: 'لا توجد هاردات مضافة حالياً',
                     condition: '',
                     nominalGB: state.ownPresetCapacity || 500,
-                    capacityGB: fallbackNet,
-                    drivePrice: 0
+                    capacityGB: fallbackNet
                 };
             }
 
             if (state.ownInputMode === 'custom' && state.ownCustomCapacity > 0) {
                 const exactNet = Number(state.ownCustomCapacity);
                 return {
-                    isPurchased: false,
+                    isStoreDrive: false,
                     isEmptyStoreDrives: false,
                     isCustomSize: true,
                     driveObj: null,
                     name: `مساحة مخصصة (${exactNet} GB صافي)`,
                     condition: '',
                     nominalGB: exactNet,
-                    capacityGB: exactNet,
-                    drivePrice: 0
+                    capacityGB: exactNet
                 };
             }
 
             const nominal = Number(state.ownPresetCapacity) || 500;
             const netGB = calcPresetNetDriveGB(nominal);
             return {
-                isPurchased: false,
+                isStoreDrive: false,
                 isEmptyStoreDrives: false,
                 isCustomSize: false,
                 driveObj: null,
                 name: `هاردك الشخصي (صافي ${netGB} GB)`,
                 condition: '',
                 nominalGB: nominal,
-                capacityGB: netGB,
-                drivePrice: 0
+                capacityGB: netGB
             };
         }
 
@@ -2723,7 +2606,7 @@
 
             const active = state.storeDrives.find(d => d.id === state.selectedStoreDriveId) || state.storeDrives[0];
             if (badge && active) {
-                badge.textContent = `المساحة الصافية: ${active.usableGB} GB • السعر: ${active.price} ج.م`;
+                badge.textContent = `المساحة الصافية: ${active.usableGB} GB${active.condition ? ` • ${active.condition}` : ''}`;
             }
         }
 
@@ -2744,9 +2627,8 @@
             state.games.forEach(game => {
                 if (state.selectedIds.has(game.id)) {
                     const sz = Number(game.size) || 0;
-                    const pr = calcIndividualGamePrice(sz, game.name);
                     usedGB += sz;
-                    selectedGamesList.push({ ...game, price: pr });
+                    selectedGamesList.push(game);
                 }
             });
 
@@ -2754,16 +2636,9 @@
             usedGB = Math.round(usedGB * 10) / 10;
             const remainingGB = Math.round((driveInfo.capacityGB - usedGB) * 10) / 10;
 
-            const pricing = calculateOrderTotal(selectedGamesList);
-            const grandTotal = pricing.totalPrice + driveInfo.drivePrice;
-
             return {
                 usedGB,
                 remainingGB,
-                gamesPrice: pricing.totalPrice,
-                packageLabel: pricing.packageLabel,
-                drivePrice: driveInfo.drivePrice,
-                grandTotal,
                 driveInfo,
                 count,
                 selectedGamesList
@@ -2826,7 +2701,7 @@
             const ownNetBadge = document.getElementById('own-net-capacity-badge');
             const customWrapper = document.getElementById('custom-gb-wrapper');
 
-            if (!driveInfo.isPurchased) {
+            if (!driveInfo.isStoreDrive) {
                 if (driveInfo.isCustomSize) {
                     ownNetBadge.classList.add('hidden');
                     customWrapper.className = 'flex items-center bg-slate-950 border border-cyan-500/70 ring-1 ring-cyan-500/30 rounded-xl px-3 py-1.5 transition';
@@ -2849,21 +2724,21 @@
             const stickyRemEl = document.getElementById('sticky-remaining-gb');
             if (remainingGB < 0) {
                 remEl.textContent = `تجاوزت بـ ${Math.abs(remainingGB)} GB!`;
-                remEl.className = 'font-extrabold text-rose-400';
+                remEl.className = 'font-black text-rose-400';
                 if (stickyRemEl) {
                     stickyRemEl.textContent = `زيادة ${Math.abs(remainingGB)} GB`;
                     stickyRemEl.className = 'font-black text-xs sm:text-sm text-rose-400';
                 }
             } else {
                 remEl.textContent = `${remainingGB} GB`;
-                remEl.className = 'font-extrabold text-emerald-400';
+                remEl.className = 'font-black text-emerald-400';
                 if (stickyRemEl) {
                     stickyRemEl.textContent = `${remainingGB} GB`;
                     stickyRemEl.className = 'font-black text-xs sm:text-sm text-emerald-400';
                 }
             }
 
-            document.getElementById('header-badge-count').textContent = count + (driveInfo.isPurchased ? 1 : 0);
+            document.getElementById('header-badge-count').textContent = count;
             document.getElementById('count-selected-tab').textContent = count;
 
             const bar = document.getElementById('capacity-progress-bar');
@@ -3066,10 +2941,6 @@
                                 <span class="text-[11px] font-extrabold text-white/85 line-clamp-1">${gameCategory}</span>
                             </div>
                         `}
-
-                        <span class="absolute top-2.5 inset-x-0 mx-auto w-fit bg-slate-950/90 border border-slate-700/80 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-cyan-300 shadow" dir="ltr">
-                            ${game.size} GB
-                        </span>
                     </div>
 
                     <div class="w-full space-y-1 px-1">
@@ -3097,12 +2968,12 @@
         }
 
         function updateCartUI() {
-            const { usedGB, remainingGB, packageLabel, drivePrice, grandTotal, driveInfo, count, selectedGamesList } = getTotals();
+            const { usedGB, remainingGB, driveInfo, count, selectedGamesList } = getTotals();
             const cap = driveInfo.capacityGB;
             const percentage = cap > 0 ? Math.min(100, Math.round((usedGB / cap) * 100)) : 100;
 
             const floatBar = document.getElementById('floating-checkout-bar');
-            if (count > 0 || driveInfo.isPurchased) {
+            if (count > 0 || driveInfo.isStoreDrive) {
                 floatBar.classList.remove('translate-y-full');
             } else {
                 floatBar.classList.add('translate-y-full');
@@ -3112,7 +2983,7 @@
             document.getElementById('float-size').textContent = `${usedGB} / ${cap} GB`;
             document.getElementById('float-remaining').textContent = remainingGB >= 0 ? `${remainingGB} GB` : `زيادة ${Math.abs(remainingGB)} GB`;
 
-            document.getElementById('drawer-drive-label').textContent = driveInfo.isPurchased 
+            document.getElementById('drawer-drive-label').textContent = driveInfo.isStoreDrive 
                 ? `هارد: ${driveInfo.name}` 
                 : driveInfo.isEmptyStoreDrives
                     ? 'لا توجد هاردات مضافة حالياً'
@@ -3120,33 +2991,13 @@
                         ? `مساحة مخصصة (${cap} GB صافي)`
                         : `هاردك الشخصي (${driveInfo.nominalGB} GB • صافي ${cap} GB)`;
             
-            const driveCostBadge = document.getElementById('drawer-drive-cost-badge');
-            if (driveInfo.isPurchased) {
-                driveCostBadge.textContent = `${drivePrice} ج.م`;
-                driveCostBadge.className = 'font-extrabold text-cyan-400';
-            } else {
-                driveCostBadge.textContent = 'هارد العميل';
-                driveCostBadge.className = 'font-bold text-slate-400';
-            }
+            document.getElementById('drawer-drive-type-text').textContent = driveInfo.isStoreDrive ? driveInfo.name : 'هارد العميل';
+            document.getElementById('drawer-games-count').textContent = `${count} لعبة`;
 
             document.getElementById('drawer-used').textContent = `${usedGB} GB`;
             document.getElementById('drawer-cap').textContent = `${cap} GB`;
             document.getElementById('drawer-rem').textContent = remainingGB >= 0 ? `متبقي ${remainingGB} GB` : `زيادة ${Math.abs(remainingGB)} GB`;
             document.getElementById('drawer-progress').style.width = `${percentage}%`;
-
-            document.getElementById('drawer-package-badge').textContent = packageLabel;
-
-            const driveSubRow = document.getElementById('drawer-drive-subtotal-row');
-            if (driveInfo.isPurchased) {
-                driveSubRow.classList.remove('hidden');
-                driveSubRow.classList.add('flex');
-                document.getElementById('drawer-drive-subtotal').textContent = `${drivePrice} ج.م`;
-            } else {
-                driveSubRow.classList.add('hidden');
-                driveSubRow.classList.remove('flex');
-            }
-
-            document.getElementById('drawer-total-price').textContent = `${grandTotal} ج.م`;
 
             const container = document.getElementById('cart-items-container');
             if (selectedGamesList.length === 0) {
@@ -3160,7 +3011,6 @@
             }
 
             container.innerHTML = selectedGamesList.map((game, index) => {
-                const isFixed = getFixedGamePrice(game.name) !== null;
                 return `
                 <div class="flex items-center justify-between gap-3 bg-slate-950/90 border border-slate-800 p-3 rounded-xl">
                     <div class="flex items-center gap-2.5 min-w-0">
@@ -3169,9 +3019,7 @@
                             <h4 class="text-xs sm:text-sm font-bold text-white truncate">${game.name}</h4>
                             <div class="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
                                 <span class="text-cyan-400 font-bold" dir="ltr">${game.size} GB</span>
-                                <span>•</span>
-                                <span class="text-emerald-400 font-bold">${game.price} ج.م${isFixed ? ' (سعر ثابت)' : ''}</span>
-                                ${game.note ? `<span class="text-amber-300">• ${game.note}</span>` : ''}
+                                ${game.note ? `<span>•</span><span class="text-amber-300">${game.note}</span>` : ''}
                             </div>
                         </div>
                     </div>
@@ -3210,20 +3058,16 @@
         }
 
         function formatOrderMessage() {
-            const { usedGB, gamesPrice, packageLabel, drivePrice, grandTotal, driveInfo, count, selectedGamesList } = getTotals();
+            const { usedGB, remainingGB, driveInfo, count, selectedGamesList } = getTotals();
             let msg = `🎮 *طلب جديد — ${state.storeName}*\n`;
             msg += `━━━━━━━━━━━━━━━━━━\n`;
             
-            if (driveInfo.isPurchased) {
-                msg += `💽 *نوع الطلب:* شراء هارد + ألعاب\n`;
-                msg += `🛒 *الهارد المطلوب:* ${driveInfo.name}\n`;
-                msg += `💵 *سعر الهارد:* ${drivePrice} ج.م (مساحة صافية ${driveInfo.capacityGB} GB)\n`;
+            if (driveInfo.isStoreDrive) {
+                msg += `💽 *الهارد:* ${driveInfo.name} (صافي ${driveInfo.capacityGB} GB)\n`;
             } else if (driveInfo.isCustomSize) {
-                msg += `💽 *نوع الطلب:* تعبئة ألعاب على هارد العميل\n`;
-                msg += `💾 *المساحة المطلوبة:* ${driveInfo.capacityGB} GB صافي\n`;
+                msg += `💽 *المساحة المطلوبة:* ${driveInfo.capacityGB} GB صافي\n`;
             } else {
-                msg += `💽 *نوع الطلب:* تعبئة ألعاب على هارد العميل\n`;
-                msg += `💾 *مساحة هارد العميل:* ${driveInfo.nominalGB} GB (صافي ${driveInfo.capacityGB} GB)\n`;
+                msg += `💽 *مساحة هارد العميل:* ${driveInfo.nominalGB} GB (صافي ${driveInfo.capacityGB} GB)\n`;
             }
             
             msg += `━━━━━━━━━━━━━━━━━━\n`;
@@ -3233,24 +3077,17 @@
             } else {
                 selectedGamesList.forEach((g, idx) => {
                     const noteTxt = g.note ? ` [${g.note}]` : '';
-                    msg += `${idx + 1}. ${g.name}${noteTxt} (${g.size} GB) - ${g.price} ج.م\n`;
+                    msg += `${idx + 1}. ${g.name}${noteTxt} (${g.size} GB)\n`;
                 });
             }
             msg += `━━━━━━━━━━━━━━━━━━\n`;
-            msg += `📊 *إجمالي المساحة:* ${usedGB} GB من ${driveInfo.capacityGB} GB\n`;
-            if (count > 0) {
-                msg += `🕹️ *تكلفة الألعاب:* ${gamesPrice} ج.م (${packageLabel})\n`;
-            }
-            if (driveInfo.isPurchased) {
-                msg += `💽 *تكلفة الهارد:* ${drivePrice} ج.م\n`;
-            }
-            msg += `💰 *الإجمالي المستحق:* ${grandTotal} ج.م\n`;
+            msg += `📊 *المساحة:* ${driveInfo.capacityGB} GB | *المُطبّق:* ${usedGB} GB | *المتبقي:* ${remainingGB} GB\n`;
             return msg;
         }
 
         function validateBeforeSend() {
             const { count, driveInfo } = getTotals();
-            if (count === 0 && !driveInfo.isPurchased) {
+            if (count === 0 && !driveInfo.isStoreDrive) {
                 showToast('اختر لعبة واحدة على الأقل قبل إرسال الطلب!', 'warning');
                 return false;
             }
@@ -3358,8 +3195,7 @@
                     <div>
                         <div class="text-xs font-extrabold text-white">${drive.name}</div>
                         <div class="text-[11px] text-slate-400 mt-0.5">
-                            المساحة الصافية: <span class="text-cyan-400 font-bold">${drive.usableGB} GB</span> • 
-                            السعر: <span class="text-emerald-400 font-bold">${drive.price} ج.م</span>
+                            المساحة الصافية: <span class="text-cyan-400 font-bold">${drive.usableGB} GB</span>
                             ${drive.condition ? `• (${drive.condition})` : ''}
                         </div>
                     </div>
@@ -3374,10 +3210,9 @@
             const name = document.getElementById('new-drive-name').value.trim();
             const condition = document.getElementById('new-drive-condition').value.trim();
             const usableGB = parseFloat(document.getElementById('new-drive-usable').value);
-            const price = parseFloat(document.getElementById('new-drive-price').value);
 
-            if (!name || isNaN(usableGB) || usableGB <= 0 || isNaN(price) || price < 0) {
-                showToast('يرجى إدخال اسم الهارد والمساحة الصافية والسعر بشكل صحيح', 'warning');
+            if (!name || isNaN(usableGB) || usableGB <= 0) {
+                showToast('يرجى إدخال اسم الهارد والمساحة الصافية بشكل صحيح', 'warning');
                 return;
             }
 
@@ -3385,8 +3220,7 @@
                 id: 'hdd-' + Date.now(),
                 name,
                 condition: condition || 'جاهز للتعبئة',
-                usableGB,
-                price
+                usableGB
             };
 
             state.storeDrives.push(newDrive);
@@ -3397,13 +3231,12 @@
             document.getElementById('new-drive-name').value = '';
             document.getElementById('new-drive-condition').value = '';
             document.getElementById('new-drive-usable').value = '';
-            document.getElementById('new-drive-price').value = '';
 
             saveState();
             renderStoreDrivesDropdown();
             renderAdminDrivesList();
             updateCapacityUI();
-            showToast('تمت إضافة الهارد لقائمة البيع بنجاح!', 'success');
+            showToast('تمت إضافة الهارد للقائمة بنجاح!', 'success');
         }
 
         function deleteStoreDrive(driveId) {
@@ -3448,7 +3281,6 @@
                             id: Date.now() + i,
                             name: nm,
                             size: sz,
-                            price: calcIndividualGamePrice(sz, nm),
                             category: String(item.category || item.Category || inferCategory(nm.toLowerCase())),
                             note: String(item.note || item.Note || ''),
                             image: resolveGameIcon(nm, item.image || item.Image || '')
@@ -3467,10 +3299,9 @@
                                 id: Date.now() + i,
                                 name: nm,
                                 size: sz,
-                                price: calcIndividualGamePrice(sz, nm),
-                                category: parts[3] || inferCategory(nm.toLowerCase()),
-                                note: parts[4] || '',
-                                image: resolveGameIcon(nm, parts[5] || '')
+                                category: parts[2] || inferCategory(nm.toLowerCase()),
+                                note: parts[3] || '',
+                                image: resolveGameIcon(nm, parts[4] || '')
                             });
                         }
                     });
@@ -3509,7 +3340,7 @@
         }
 
         function downloadSampleCSV() {
-            const sample = "Name,Size,Price,Category,Note,Icon\nGTA VI,208,,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico\nBattlefield 1,81.7,,شوتر وحروب,Online files EA,./icons/Battlefield 1.ico";
+            const sample = "Name,Size,Category,Note,Icon\nGTA VI,208,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico\nBattlefield 1,81.7,شوتر وحروب,Online files EA,./icons/Battlefield 1.ico";
             document.getElementById('import-data-textarea').value = sample;
             showToast('تم وضع نموذج CSV للتجربة', 'info');
         }
