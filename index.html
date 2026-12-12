@@ -88,7 +88,7 @@
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0 bg-slate-900/90 border border-slate-800 px-2.5 sm:px-3.5 py-1.5 rounded-xl">
                 <div class="text-right leading-tight">
-                    <div class="text-[10px] text-slate-400 font-bold">المُطبّق</div>
+                    <div class="text-[10px] text-slate-400 font-bold">المستخدم</div>
                     <div id="sticky-used-gb" class="font-black text-xs sm:text-sm text-cyan-400">0 GB</div>
                 </div>
                 <span class="text-slate-600 text-xs">/</span>
@@ -181,7 +181,7 @@
                         </div>
                     </div>
 
-                    <!-- مستطيل المساحة والمُطبّق -->
+                    <!--مستطيل المساحة ,المستخدم -->
                     <div id="space-applied-box" class="bg-slate-950/90 border border-slate-700/90 rounded-2xl px-3.5 py-2 flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm font-bold shadow-inner">
                         <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-xl">
                             <i class="fa-solid fa-hard-drive text-slate-400 text-xs"></i>
@@ -190,7 +190,7 @@
                         </div>
                         <div class="flex items-center gap-1.5 bg-cyan-950/50 border border-cyan-500/30 px-2.5 py-1 rounded-xl">
                             <i class="fa-solid fa-check-double text-cyan-400 text-xs"></i>
-                            <span class="text-cyan-200/80">المُطبّق:</span>
+                            <span class="text-cyan-200/80">المستخدم:</span>
                             <span id="stat-used-gb" class="text-cyan-400 font-black">0 GB</span>
                         </div>
                         <div class="flex items-center gap-1.5 px-1">
@@ -285,7 +285,7 @@
                 </div>
                 <div class="h-7 w-px bg-slate-800"></div>
                 <div>
-                    <span class="text-[11px] text-slate-400 block font-bold">المُطبّق / المساحة</span>
+                    <span class="text-[11px] text-slate-400 block font-bold">المستخدم / المساحة</span>
                     <span id="float-size" class="text-sm sm:text-base font-black text-cyan-400">0 / 465 GB</span>
                 </div>
                 <div class="hidden sm:block h-7 w-px bg-slate-800"></div>
@@ -328,7 +328,7 @@
         <div class="p-4 bg-slate-950/40 border-b border-slate-800 space-y-2.5">
             <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-bold">
                 <span class="text-slate-400">المساحة: <strong id="drawer-cap" class="text-white">465 GB</strong></span>
-                <span class="text-cyan-300">المُطبّق: <strong id="drawer-used" class="text-cyan-400">0 GB</strong></span>
+                <span class="text-cyan-300">المستخدم: <strong id="drawer-used" class="text-cyan-400">0 GB</strong></span>
                 <span id="drawer-rem" class="text-emerald-400">متبقي 465 GB</span>
             </div>
             <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -3081,7 +3081,7 @@
                 });
             }
             msg += `━━━━━━━━━━━━━━━━━━\n`;
-            msg += `📊 *المساحة:* ${driveInfo.capacityGB} GB | *المُطبّق:* ${usedGB} GB | *المتبقي:* ${remainingGB} GB\n`;
+            msg += `📊 *المساحة:* ${driveInfo.capacityGB} GB | *المستخدم:* ${usedGB} GB | *المتبقي:* ${remainingGB} GB\n`;
             return msg;
         }
 
