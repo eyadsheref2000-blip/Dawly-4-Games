@@ -87,6 +87,11 @@
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0 text-xs">
+                <div class="hidden lg:flex items-center gap-1 bg-slate-900 border border-slate-800 px-2.5 py-1.5 rounded-xl">
+                    <span id="sticky-used-gb" class="font-black text-cyan-400">0 GB</span>
+                    <span class="text-slate-500">/</span>
+                    <span id="sticky-total-gb" class="font-bold text-slate-300">465 GB</span>
+                </div>
                 <div class="hidden sm:flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl">
                     <span class="text-slate-400 font-bold">متبقي:</span>
                     <span id="sticky-remaining-gb" class="font-black text-emerald-400">465 GB</span>
@@ -985,9 +990,6 @@
             "erica": "./icons/erica.ico",
             "euro truck simulator 2": "./icons/euro truck simulator.ico",
             "expedition 33": "./icons/Expedition 33.ico",
-            "f.e.a.r. 2": "./icons/f_e_a_r_2_project_origin_icon_by_dudekpro_d7etl91-375w-2x.ico",
-            "f.e.a.r. 3": "./icons/f_e_a_r_3_by_lexiloo826_dktsrrd-pre.ico",
-            "f.e.a.r. platinum collection": "./icons/f_e_a_r_2005_game_icon_by_jolu42_dby1wu1-375w-2x.ico",
             "f1 2021": "./icons/f1_2021_by_pooterman_deqrc5n-375w-2x.ico",
             "fallout 4": "./icons/fallout 4.ico",
             "far cry - new dawn": "./icons/farcrynewdawn.ico",
@@ -2634,21 +2636,27 @@
             document.getElementById('stat-used-gb').textContent = `${usedGB} GB`;
             document.getElementById('stat-total-gb').textContent = `${cap} GB`;
 
-            document.getElementById('sticky-used-gb').textContent = `${usedGB} GB`;
-            document.getElementById('sticky-total-gb').textContent = `${cap} GB`;
-            
+            const stickyUsedEl = document.getElementById('sticky-used-gb');
+            const stickyTotalEl = document.getElementById('sticky-total-gb');
+            if (stickyUsedEl) stickyUsedEl.textContent = `${usedGB} GB`;
+            if (stickyTotalEl) stickyTotalEl.textContent = `${cap} GB`;
+
             const remEl = document.getElementById('stat-remaining-gb');
             const stickyRemEl = document.getElementById('sticky-remaining-gb');
             if (remainingGB < 0) {
                 remEl.textContent = `تجاوزت بـ ${Math.abs(remainingGB)} GB!`;
                 remEl.className = 'font-extrabold text-rose-400';
-                stickyRemEl.textContent = `زيادة ${Math.abs(remainingGB)} GB`;
-                stickyRemEl.className = 'font-black text-xs sm:text-sm text-rose-400';
+                if (stickyRemEl) {
+                    stickyRemEl.textContent = `زيادة ${Math.abs(remainingGB)} GB`;
+                    stickyRemEl.className = 'font-black text-xs sm:text-sm text-rose-400';
+                }
             } else {
                 remEl.textContent = `${remainingGB} GB`;
                 remEl.className = 'font-extrabold text-emerald-400';
-                stickyRemEl.textContent = `${remainingGB} GB`;
-                stickyRemEl.className = 'font-black text-xs sm:text-sm text-emerald-400';
+                if (stickyRemEl) {
+                    stickyRemEl.textContent = `${remainingGB} GB`;
+                    stickyRemEl.className = 'font-black text-xs sm:text-sm text-emerald-400';
+                }
             }
 
             document.getElementById('header-badge-count').textContent = count + (driveInfo.isPurchased ? 1 : 0);
