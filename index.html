@@ -248,12 +248,12 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <button type="button" onclick="scrollCategoryStrip(-260)" title="السابق"
+                <button type="button" onclick="scrollCategoryStrip(260)" title="تحريك لليمين"
                     class="w-8 h-8 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition cursor-pointer">
                     <i class="fa-solid fa-chevron-right text-xs"></i>
                 </button>
                 <div id="category-pills-container" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-                <button type="button" onclick="scrollCategoryStrip(260)" title="المزيد من الأقسام"
+                <button type="button" onclick="scrollCategoryStrip(-260)" title="تحريك لليسار"
                     class="w-8 h-8 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-emerald-400 hover:text-emerald-300 flex items-center justify-center shrink-0 transition cursor-pointer">
                     <i class="fa-solid fa-chevron-left text-xs"></i>
                 </button>
@@ -1281,9 +1281,11 @@
             "call of duty - black ops cold war": "./icons/call_of_duty_black_ops_cold_war_icon_by_hatemtiger_dgdps1z-375w-2x.ico",
             "call of duty - black ops ii": "./icons/call of duty black ops 2.ico",
             "call of duty - black ops 3": "./icons/call of duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico",
+            "call of duty black ops 3": "./icons/call of duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico",
             "call of duty - black ops 6": "./icons/call of duty black ops 6.ico",
             "call of duty - infinite warfare": "./icons/call of duty infinite warfare.ico",
             "call of duty - modern warfare 2": "./icons/call of duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico",
+            "call of duty modern warfare 2": "./icons/call of duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico",
             "call of duty - modern warfare 2 cr": "./icons/CoD_Modern_Warfare_2_Remastered_256px.ico",
             "call of duty - modern warfare ii": "./icons/call of duty modern warfare II.ico",
             "call of duty - modern warfare iii 2023": "./icons/modern_warfare_3__2023__icon_by_hatemtiger_dgex647-375w-2x.ico",
@@ -1292,6 +1294,7 @@
             "call of duty - wwii": "./icons/Call of Duty WWI.ico",
             "call of duty 1": "./icons/call_of_duty_1___icon_by_vincendre_d9h5066.ico",
             "call of duty 4 modern warfare": "./icons/call of duty_4.ico",
+            "call of duty 4 - modern warfare": "./icons/call of duty_4.ico",
             "call of duty world at war": "./icons/Call of Duty World at War.ico",
             "call to arms - goh - ostfront": "./icons/Call to Arms - GoH - Ostfront.ico",
             "carx street": "./icons/CarX Street.ico",
@@ -1922,7 +1925,7 @@
             "Horizon - Zero Dawn Remastered  [99GB]",
             "Human - Fall Flat - [5GB]",
             "JUMP FORCE - [14.7GB]",
-            "League of Legends (40GB)",
+            "League of Legends (40GB) | Online Files",
             "Lies of P - [59.6GB]",
             "Mafia 3 - Definitive Edition (46GB)",
             "Mafia II (5.8GB)",
@@ -2016,7 +2019,7 @@
             "Tomb Raider - Definitive Edition [16.2GB]",
             "UNRAVEL 1  [3GB]",
             "UNRAVEL 2 [5GB]",
-            "Valorant (33GB)",
+            "Valorant (33GB) | Online Files",
             "Watch Dogs 1 [16.5GB]",
             "Watch Dogs 2 [47.4 GB]",
             "Watch Dogs Legion - [54.8GB]",
@@ -2451,8 +2454,6 @@
             'ألعاب أونلاين'
         ];
 
-        const ONLINE_CATEGORY_MATCHER = /^(call of duty warzone|grand theft auto v|battlefield 1|valorant|league of legends)$/i;
-
         let state = {
             games: [],
             storeDrives: [],
@@ -2540,16 +2541,16 @@
                     state.isAdminUnlocked = sessionStorage.getItem('gs_admin_session') === ADMIN_ACCESS_KEY;
                 }
 
-                const savedGames = localStorage.getItem('gs_games_catalog_v23');
-                const savedDrives = localStorage.getItem('gs_store_drives_v23');
-                const savedSelected = localStorage.getItem('gs_selected_ids_v23');
-                const savedMode = localStorage.getItem('gs_drive_mode_v23');
-                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v23');
-                const savedOwnPreset = localStorage.getItem('gs_own_preset_v23');
-                const savedOwnCustom = localStorage.getItem('gs_own_custom_v23');
-                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v23');
-                const savedWa = localStorage.getItem('gs_whatsapp_number_v23');
-                const savedStoreName = localStorage.getItem('gs_store_name_v23');
+                const savedGames = localStorage.getItem('gs_games_catalog_v24');
+                const savedDrives = localStorage.getItem('gs_store_drives_v24');
+                const savedSelected = localStorage.getItem('gs_selected_ids_v24');
+                const savedMode = localStorage.getItem('gs_drive_mode_v24');
+                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v24');
+                const savedOwnPreset = localStorage.getItem('gs_own_preset_v24');
+                const savedOwnCustom = localStorage.getItem('gs_own_custom_v24');
+                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v24');
+                const savedWa = localStorage.getItem('gs_whatsapp_number_v24');
+                const savedStoreName = localStorage.getItem('gs_store_name_v24');
 
                 if (savedGames) {
                     const parsedSaved = JSON.parse(savedGames);
@@ -2606,24 +2607,24 @@
 
         function saveState() {
             try {
-                localStorage.setItem('gs_games_catalog_v23', JSON.stringify(state.games));
-                localStorage.setItem('gs_store_drives_v23', JSON.stringify(state.storeDrives));
-                localStorage.setItem('gs_selected_ids_v23', JSON.stringify([...state.selectedIds]));
-                localStorage.setItem('gs_drive_mode_v23', state.driveMode);
-                localStorage.setItem('gs_own_input_mode_v23', state.ownInputMode);
-                localStorage.setItem('gs_own_preset_v23', state.ownPresetCapacity.toString());
+                localStorage.setItem('gs_games_catalog_v24', JSON.stringify(state.games));
+                localStorage.setItem('gs_store_drives_v24', JSON.stringify(state.storeDrives));
+                localStorage.setItem('gs_selected_ids_v24', JSON.stringify([...state.selectedIds]));
+                localStorage.setItem('gs_drive_mode_v24', state.driveMode);
+                localStorage.setItem('gs_own_input_mode_v24', state.ownInputMode);
+                localStorage.setItem('gs_own_preset_v24', state.ownPresetCapacity.toString());
                 if (state.ownCustomCapacity) {
-                    localStorage.setItem('gs_own_custom_v23', state.ownCustomCapacity.toString());
+                    localStorage.setItem('gs_own_custom_v24', state.ownCustomCapacity.toString());
                 } else {
-                    localStorage.removeItem('gs_own_custom_v23');
+                    localStorage.removeItem('gs_own_custom_v24');
                 }
                 if (state.selectedStoreDriveId) {
-                    localStorage.setItem('gs_selected_store_drive_v23', state.selectedStoreDriveId);
+                    localStorage.setItem('gs_selected_store_drive_v24', state.selectedStoreDriveId);
                 } else {
-                    localStorage.removeItem('gs_selected_store_drive_v23');
+                    localStorage.removeItem('gs_selected_store_drive_v24');
                 }
-                localStorage.setItem('gs_whatsapp_number_v23', state.whatsappNumber);
-                localStorage.setItem('gs_store_name_v23', state.storeName);
+                localStorage.setItem('gs_whatsapp_number_v24', state.whatsappNumber);
+                localStorage.setItem('gs_store_name_v24', state.storeName);
             } catch (e) {
                 console.error("Error saving state:", e);
             }
@@ -2956,7 +2957,7 @@
         function gameMatchesCategory(game, categoryName) {
             if (categoryName === 'الكل') return true;
             if (categoryName === 'ألعاب أونلاين') {
-                return ONLINE_CATEGORY_MATCHER.test(game.name.trim());
+                return /online files/i.test(game.note || '');
             }
             return (game.category || 'أكشن ومغامرات').trim() === categoryName;
         }
@@ -3132,7 +3133,7 @@
                                 <span class="text-[11px] font-extrabold text-white/85 line-clamp-1">${gameCategory}</span>
                             </div>
                         ` : `
-                            <div class="w-full h-full flex flex-col items-center justify-center p-4">
+                            <div class="w-full h-full flex-col items-center justify-center p-4 flex">
                                 <i class="fa-solid ${theme.icon} text-3xl ${theme.accent} mb-1.5"></i>
                                 <span class="text-[11px] font-extrabold text-white/85 line-clamp-1">${gameCategory}</span>
                             </div>
