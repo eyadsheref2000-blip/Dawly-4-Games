@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Dawly 4 Games </title>
+    <title> دولي ستور </title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -415,7 +415,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم واتساب استلام الطلبات (بالكود الدولي بدون +)</label>
-                        <input id="admin-whatsapp-input" type="text" placeholder="201012345678" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-400">
+                        <input id="admin-whatsapp-input" type="text" placeholder="201022082681" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-400">
                     </div>
                     <button onclick="saveStoreSettings()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm transition">
                         حفظ الإعدادات
@@ -479,7 +479,7 @@
     </div>
 
     <script>
-        const DEFAULT_WHATSAPP_NUMBER = '201100516608';
+        const DEFAULT_WHATSAPP_NUMBER = '201022082681';
         const ADMIN_ACCESS_KEY = 'dolly2026';
         const ICONS_BASE_PATH = './icons';
 
@@ -1280,11 +1280,11 @@
             "bus simulator 16": "./icons/bus-simulator-16--449843.8.ico",
             "call of duty - black ops cold war": "./icons/call_of_duty_black_ops_cold_war_icon_by_hatemtiger_dgdps1z-375w-2x.ico",
             "call of duty - black ops ii": "./icons/call of duty black ops 2.ico",
-            "call of duty - black ops 3": "./icons/call_of_duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico",
+            "call of duty - black ops 3": "./icons/call of duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico",
             "call of duty black ops 3": "./icons/call of duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico",
             "call of duty - black ops 6": "./icons/call of duty black ops 6.ico",
             "call of duty - infinite warfare": "./icons/call of duty infinite warfare.ico",
-            "call of duty - modern warfare 2": "./icons/call_of_duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico",
+            "call of duty - modern warfare 2": "./icons/call of duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico",
             "call of duty modern warfare 2": "./icons/call of duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico",
             "call of duty - modern warfare 2 cr": "./icons/CoD_Modern_Warfare_2_Remastered_256px.ico",
             "call of duty - modern warfare ii": "./icons/call of duty modern warfare II.ico",
@@ -1293,7 +1293,7 @@
             "call of duty - mw remastered": "./icons/call of duty modern warfare remastered.ico",
             "call of duty - wwii": "./icons/Call of Duty WWI.ico",
             "call of duty 1": "./icons/call_of_duty_1___icon_by_vincendre_d9h5066.ico",
-            "call of duty 4 modern warfare": "./icons/call_of_duty_4.ico",
+            "call of duty 4 modern warfare": "./icons/call of duty_4.ico",
             "call of duty 4 - modern warfare": "./icons/call of duty_4.ico",
             "call of duty world at war": "./icons/Call of Duty World at War.ico",
             "call to arms - goh - ostfront": "./icons/Call to Arms - GoH - Ostfront.ico",
@@ -2335,6 +2335,9 @@
             if (/(call of duty warzone|valorant|league of legends)/.test(nameLower)) {
                 return 'ألعاب أونلاين';
             }
+            if (/(split fiction|it takes two|a way out|blur|crash team racing|overcooked|human - fall flat)/.test(nameLower)) {
+                return 'عائلي وثنائي';
+            }
             if (/(dark souls|elden ring|sekiro|bloodborne|lies of p|nioh|code vein|lords of the fallen|mortal shell|wuchang|black myth|khazan|stray blade|remnant|hell is us|hollow knight|returnal)/.test(nameLower)) {
                 return 'ألعاب سولز';
             }
@@ -2359,8 +2362,8 @@
             if (/(gta|grand theft auto|red dead|cyberpunk|assassin|far cry|watch dogs|spider-man|spider man|horizon|witcher|hogwarts|days gone|mad max|just cause|saints row|avatar|fallout|starfield|baldurs gate|kingdom come|dragon dogma|no mans sky|ghost recon|wildlands|mafia|sleeping dogs|bully|infamous|prototype|oblivion|outer worlds|star wars outlaws|crimson desert|greedfall|immortals - fenyx|middle earth|middle-earth|shadow of war|shadow of mordor|biomutant|way of the hunter|maneater)/.test(nameLower)) {
                 return 'عالم مفتوح';
             }
-            if (/(lego|crash|stray|unravel|overcooked|human - fall flat|spongebob|disney|sonic|goat simulator|hello neighbor|zelda)/.test(nameLower)) {
-                return 'عائلي ومنصات';
+            if (/(lego|crash|stray|unravel|human - fall flat|spongebob|disney|sonic|goat simulator|hello neighbor|zelda)/.test(nameLower)) {
+                return 'عائلي وثنائي';
             }
             return 'أكشن ومغامرات';
         }
@@ -2450,7 +2453,7 @@
             'سيارات وسباقات',
             'قتال ومصارعة',
             'استراتيجية وبناء',
-            'عائلي ومنصات',
+            'عائلي وثنائي',
             'ألعاب أونلاين'
         ];
 
@@ -2541,16 +2544,16 @@
                     state.isAdminUnlocked = sessionStorage.getItem('gs_admin_session') === ADMIN_ACCESS_KEY;
                 }
 
-                const savedGames = localStorage.getItem('gs_games_catalog_v24');
-                const savedDrives = localStorage.getItem('gs_store_drives_v24');
-                const savedSelected = localStorage.getItem('gs_selected_ids_v24');
-                const savedMode = localStorage.getItem('gs_drive_mode_v24');
-                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v24');
-                const savedOwnPreset = localStorage.getItem('gs_own_preset_v24');
-                const savedOwnCustom = localStorage.getItem('gs_own_custom_v24');
-                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v24');
-                const savedWa = localStorage.getItem('gs_whatsapp_number_v24');
-                const savedStoreName = localStorage.getItem('gs_store_name_v24');
+                const savedGames = localStorage.getItem('gs_games_catalog_v25');
+                const savedDrives = localStorage.getItem('gs_store_drives_v25');
+                const savedSelected = localStorage.getItem('gs_selected_ids_v25');
+                const savedMode = localStorage.getItem('gs_drive_mode_v25');
+                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v25');
+                const savedOwnPreset = localStorage.getItem('gs_own_preset_v25');
+                const savedOwnCustom = localStorage.getItem('gs_own_custom_v25');
+                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v25');
+                const savedWa = localStorage.getItem('gs_whatsapp_number_v25');
+                const savedStoreName = localStorage.getItem('gs_store_name_v25');
 
                 if (savedGames) {
                     const parsedSaved = JSON.parse(savedGames);
@@ -2607,24 +2610,24 @@
 
         function saveState() {
             try {
-                localStorage.setItem('gs_games_catalog_v24', JSON.stringify(state.games));
-                localStorage.setItem('gs_store_drives_v24', JSON.stringify(state.storeDrives));
-                localStorage.setItem('gs_selected_ids_v24', JSON.stringify([...state.selectedIds]));
-                localStorage.setItem('gs_drive_mode_v24', state.driveMode);
-                localStorage.setItem('gs_own_input_mode_v24', state.ownInputMode);
-                localStorage.setItem('gs_own_preset_v24', state.ownPresetCapacity.toString());
+                localStorage.setItem('gs_games_catalog_v25', JSON.stringify(state.games));
+                localStorage.setItem('gs_store_drives_v25', JSON.stringify(state.storeDrives));
+                localStorage.setItem('gs_selected_ids_v25', JSON.stringify([...state.selectedIds]));
+                localStorage.setItem('gs_drive_mode_v25', state.driveMode);
+                localStorage.setItem('gs_own_input_mode_v25', state.ownInputMode);
+                localStorage.setItem('gs_own_preset_v25', state.ownPresetCapacity.toString());
                 if (state.ownCustomCapacity) {
-                    localStorage.setItem('gs_own_custom_v24', state.ownCustomCapacity.toString());
+                    localStorage.setItem('gs_own_custom_v25', state.ownCustomCapacity.toString());
                 } else {
-                    localStorage.removeItem('gs_own_custom_v24');
+                    localStorage.removeItem('gs_own_custom_v25');
                 }
                 if (state.selectedStoreDriveId) {
-                    localStorage.setItem('gs_selected_store_drive_v24', state.selectedStoreDriveId);
+                    localStorage.setItem('gs_selected_store_drive_v25', state.selectedStoreDriveId);
                 } else {
-                    localStorage.removeItem('gs_selected_store_drive_v24');
+                    localStorage.removeItem('gs_selected_store_drive_v25');
                 }
-                localStorage.setItem('gs_whatsapp_number_v24', state.whatsappNumber);
-                localStorage.setItem('gs_store_name_v24', state.storeName);
+                localStorage.setItem('gs_whatsapp_number_v25', state.whatsappNumber);
+                localStorage.setItem('gs_store_name_v25', state.storeName);
             } catch (e) {
                 console.error("Error saving state:", e);
             }
