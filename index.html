@@ -437,7 +437,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-slate-300 mb-1.5">الصق بيانات الألعاب هنا (CSV أو JSON):</label>
-                        <textarea id="import-data-textarea" rows="6" placeholder="Name,Size,Category,Note,Icon&#10;GTA VI,208,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 font-mono outline-none focus:border-emerald-400"></textarea>
+                        <textarea id="import-data-textarea" rows="6" placeholder="Name,Size,Category,Note,Icon&#10;Grand Theft Auto VI,208,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 font-mono outline-none focus:border-emerald-400"></textarea>
                     </div>
 
                     <div class="flex flex-wrap gap-2.5">
@@ -1177,6 +1177,9 @@
             "sniper ghost warrior contracts 2": "./icons/Sniper Ghost Warrior Contracts 2.ico",
             "split fiction": "./icons/Split Fiction.ico",
             "star wars jedi fallen order": "./icons/Star Wars Jedi Fallen Order.ico",
+            "battlefield 1 - crack": "./icons/Battlefield 1.ico",
+            "grand theft auto v - online files epic games": "./icons/gta_v_icon__by_andonovmarko_d8jgb6a-375w-2x.ico",
+            "grand theft auto vi": "./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico",
             "a plague tale - resonance legacy": "./icons/A Plague Tale - Resonance Legacy.ico",
             "a plague tale innocence": "./icons/a plague tale innonace.ico",
             "a quiet place - the road ahead": "./icons/A Quiet Place The Road Ahead.ico",
@@ -1371,7 +1374,6 @@
             "grand theft auto v natural vision evolved mode": "./icons/grand_theft_auto_v_natural vision mode icon_ico_by_hatemtiger_dfj9mvq.ico",
             "grounded": "./icons/grounded_pc_game_icon_by_jikooxie_de8f6we.ico",
             "grounded2": "./icons/Grounded_2_cover.ico",
-            "gta vi": "./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico",
             "halo campaign evolved": "./icons/halo campaigen evolved.ico",
             "halo infinite": "./icons/halo infinte.ico",
             "heavy rain": "./icons/Heavy Rain.ico",
@@ -1599,7 +1601,6 @@
             "total war attila": "./icons/total_war_attila_by_da_gamecovers_dfu7sn6.ico",
             "total war three kingdoms": "./icons/Total War Three Kingdoms.ico",
             "transformers - rise of the dark spark": "./icons/transformers_rise_of_the_dark_spark___icon_by_blagoicons_d9xop2c.ico",
-            "tropico 6": "./icons/Tropico 6.ico",
             "uncharted - legacy of thieves collection": "./icons/uncharted_legacy_of_thieves_collection_folder_icon_by_ans0sama_dfhe8wc-375w-2x.ico",
             "unravel 1": "./icons/unravel_icon_by_andonovmarko_db2s3m3-375w-2x.ico",
             "unravel 2": "./icons/unravel_2_icon_ico_by_hatemtiger_dfnoupm-375w-2x.ico",
@@ -1791,6 +1792,7 @@
             "Batman - The Telltale Series [12.5GB]",
             "Batman Arkham Origins Complete Edition  [17.4GB]",
             "Battlefield 1 [81.7GB] | Online files EA",
+            "Battlefield 1 - Crack (30.6GB)",
             "Battlefield 6 (50.6GB)",
             "Battlefield Bad Company 2 [6.3GB]",
             "Battlefield Hardline [50GB]",
@@ -1883,6 +1885,7 @@
             "Horizon - Zero Dawn Remastered  [99GB]",
             "Human - Fall Flat - [5GB]",
             "JUMP FORCE - [14.7GB]",
+            "League of Legends (40GB)",
             "Lies of P - [59.6GB]",
             "Mafia 3 - Definitive Edition (46GB)",
             "Mafia II (5.8GB)",
@@ -1976,6 +1979,7 @@
             "Tomb Raider - Definitive Edition [16.2GB]",
             "UNRAVEL 1  [3GB]",
             "UNRAVEL 2 [5GB]",
+            "Valorant (33GB)",
             "Watch Dogs 1 [16.5GB]",
             "Watch Dogs 2 [47.4 GB]",
             "Watch Dogs Legion - [54.8GB]",
@@ -2082,11 +2086,12 @@
             "Gotham Knights - [40.9GB]",
             "Grand Theft Auto IV [26GB]",
             "Grand Theft Auto San Andreas (4.5GB)",
+            "Grand Theft Auto V - Online Files Epic Games (120GB)",
             "Grand Theft Auto V Enhanced (91.5GB)",
             "Grand Theft Auto V Natural Vision Evolved Mode [142GB]",
             "Grand Theft Auto V [109GB]",
+            "Grand Theft Auto VI [208GB]",
             "GTA - The Trilogy - DE (31.1GB]",
-            "GTA VI [208GB]",
             "Halo Campaign Evolved [74.1GB]",
             "Halo Infinite - [35.2GB]",
             "Heavy Rain (34.4GB)",
@@ -2975,7 +2980,8 @@
 
         function filterAndRenderGames() {
             const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-            const normalizedSearch = searchQuery.replace(/[\s\-_\.]+/g, '');
+            const expandedQuery = searchQuery === 'gta' ? 'grand theft auto' : searchQuery;
+            const normalizedSearch = expandedQuery.replace(/[\s\-_\.]+/g, '');
             const sortBy = document.getElementById('sort-select').value;
             const clearBtn = document.getElementById('clear-search-btn');
             const stickyClearBtn = document.getElementById('sticky-clear-search-btn');
@@ -2995,11 +3001,13 @@
                 const gameCat = (game.category || 'أكشن ومغامرات').trim();
                 if (state.currentCategory !== 'الكل' && gameCat !== state.currentCategory) return false;
 
-                const normalizedName = game.name.toLowerCase().replace(/[\s\-_\.]+/g, '');
-                const matchesSearch = game.name.toLowerCase().includes(searchQuery) ||
+                const nameLower = game.name.toLowerCase();
+                const normalizedName = nameLower.replace(/[\s\-_\.]+/g, '');
+                const matchesSearch = nameLower.includes(expandedQuery) ||
+                                      nameLower.includes(searchQuery) ||
                                       normalizedName.includes(normalizedSearch) ||
-                                      gameCat.toLowerCase().includes(searchQuery) ||
-                                      (game.note && game.note.toLowerCase().includes(searchQuery));
+                                      gameCat.toLowerCase().includes(expandedQuery) ||
+                                      (game.note && game.note.toLowerCase().includes(expandedQuery));
                 if (!matchesSearch) return false;
 
                 if (state.currentSizeFilter === 'small') return game.size < 30;
@@ -3465,7 +3473,7 @@
         }
 
         function downloadSampleCSV() {
-            const sample = "Name,Size,Category,Note,Icon\nGTA VI,208,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico\nBattlefield 1,81.7,شوتر وحروب,Online files EA,./icons/Battlefield 1.ico";
+            const sample = "Name,Size,Category,Note,Icon\nGrand Theft Auto VI,208,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico\nBattlefield 1,81.7,شوتر وحروب,Online files EA,./icons/Battlefield 1.ico";
             document.getElementById('import-data-textarea').value = sample;
             showToast('تم وضع نموذج CSV للتجربة', 'info');
         }
