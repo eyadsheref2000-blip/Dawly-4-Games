@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Dawly 4 Games </title>
+    <title> دولي ستور </title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -61,6 +61,25 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: filter 0.25s ease, transform 0.25s ease;
+        }
+        .game-icon-circle.is-selected img {
+            filter: blur(3px) brightness(0.65);
+            transform: scale(1.06);
+        }
+        .selected-blur-badge {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 10px;
+            text-align: center;
+            background: rgba(6, 78, 59, 0.42);
+            backdrop-filter: blur(2px);
         }
     </style>
 </head>
@@ -228,7 +247,17 @@
                 </div>
             </div>
 
-            <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="scrollCategoryStrip(-260)" title="السابق"
+                    class="w-8 h-8 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition cursor-pointer">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <div id="category-pills-container" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                <button type="button" onclick="scrollCategoryStrip(260)" title="المزيد من الأقسام"
+                    class="w-8 h-8 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-emerald-400 hover:text-emerald-300 flex items-center justify-center shrink-0 transition cursor-pointer">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+            </div>
 
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-slate-800/70">
                 <span class="text-xs font-bold text-slate-500 shrink-0 ml-1">فلترة بالحجم:</span>
@@ -527,6 +556,9 @@
 
         const AVAILABLE_ICON_FILES = [
             ...CLEAN_ICONS_FILES,
+            "Call of Duty warzone.ico",
+            "League of Legends.ico",
+            "Valorant.ico",
             "007 first light_ico by_nc831_by_darknc831_dlzy457-pre.ico",
             "A Plague Tale - Resonance Legacy-375w-2x.ico",
             "A Plague Tale - Resonance Legacy.ico",
@@ -1086,6 +1118,9 @@
         ];
 
         const GAME_ICONS = {
+            "call of duty warzone": "./icons/Call of Duty warzone.ico",
+            "league of legends": "./icons/League of Legends.ico",
+            "valorant": "./icons/Valorant.ico",
             "star wars jedi - survivor": "./icons/Star Wars Jedi Survivor.ico",
             "star wars jedi survivor": "./icons/Star Wars Jedi Survivor.ico",
             "starfield": "./icons/Starfield.ico",
@@ -1245,7 +1280,7 @@
             "bus simulator 16": "./icons/bus-simulator-16--449843.8.ico",
             "call of duty - black ops cold war": "./icons/call_of_duty_black_ops_cold_war_icon_by_hatemtiger_dgdps1z-375w-2x.ico",
             "call of duty - black ops ii": "./icons/call of duty black ops 2.ico",
-            "call of duty - black ops 3": "./icons/call_of_duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico",
+            "call of duty - black ops 3": "./icons/call of duty_black_ops_iii___icon_by_ashish_kumar_by_ashish_kumar_d8rpk54-375w-2x.ico",
             "call of duty - black ops 6": "./icons/call of duty black ops 6.ico",
             "call of duty - infinite warfare": "./icons/call of duty infinite warfare.ico",
             "call of duty - modern warfare 2": "./icons/call of duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico",
@@ -1791,7 +1826,7 @@
             "Batman - TEW - TTS - Shadows [32.5GB]",
             "Batman - The Telltale Series [12.5GB]",
             "Batman Arkham Origins Complete Edition  [17.4GB]",
-            "Battlefield 1 [81.7GB] | Online files EA",
+            "Battlefield 1 [80GB] | Online Files",
             "Battlefield 1 - Crack (30.6GB)",
             "Battlefield 6 (50.6GB)",
             "Battlefield Bad Company 2 [6.3GB]",
@@ -1820,6 +1855,7 @@
             "Call Of Duty 1 Full Game [3GB]",
             "Call of Duty 4 Modern Warfare [6.45GB]",
             "Call of Duty Advanced Warfare [43.5GB]",
+            "Call of Duty Warzone [92GB] | Online Files",
             "Cities - Skylines  [17.4GB]",
             "Cities - Skylines II [82.5GB]",
             "Crash Bandicoot 4 [23.5GB]",
@@ -2087,7 +2123,7 @@
             "Gotham Knights - [40.9GB]",
             "Grand Theft Auto IV [26GB]",
             "Grand Theft Auto San Andreas (4.5GB)",
-            "Grand Theft Auto V - Online Files Epic Games (120GB)",
+            "Grand Theft Auto V (120GB) | Online Files Epic Games",
             "Grand Theft Auto V Enhanced (91.5GB)",
             "Grand Theft Auto V Natural Vision Evolved Mode [142GB]",
             "Grand Theft Auto V [109GB]",
@@ -2293,6 +2329,9 @@
         ];
 
         function inferCategory(nameLower) {
+            if (/(call of duty warzone|valorant|league of legends)/.test(nameLower)) {
+                return 'ألعاب أونلاين';
+            }
             if (/(dark souls|elden ring|sekiro|bloodborne|lies of p|nioh|code vein|lords of the fallen|mortal shell|wuchang|black myth|khazan|stray blade|remnant|hell is us|hollow knight|returnal)/.test(nameLower)) {
                 return 'ألعاب سولز';
             }
@@ -2408,8 +2447,11 @@
             'سيارات وسباقات',
             'قتال ومصارعة',
             'استراتيجية وبناء',
-            'عائلي ومنصات'
+            'عائلي ومنصات',
+            'ألعاب أونلاين'
         ];
+
+        const ONLINE_CATEGORY_MATCHER = /^(call of duty warzone|grand theft auto v|battlefield 1|valorant|league of legends)$/i;
 
         let state = {
             games: [],
@@ -2498,16 +2540,16 @@
                     state.isAdminUnlocked = sessionStorage.getItem('gs_admin_session') === ADMIN_ACCESS_KEY;
                 }
 
-                const savedGames = localStorage.getItem('gs_games_catalog_v20');
-                const savedDrives = localStorage.getItem('gs_store_drives_v20');
-                const savedSelected = localStorage.getItem('gs_selected_ids_v20');
-                const savedMode = localStorage.getItem('gs_drive_mode_v20');
-                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v20');
-                const savedOwnPreset = localStorage.getItem('gs_own_preset_v20');
-                const savedOwnCustom = localStorage.getItem('gs_own_custom_v20');
-                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v20');
-                const savedWa = localStorage.getItem('gs_whatsapp_number_v20');
-                const savedStoreName = localStorage.getItem('gs_store_name_v20');
+                const savedGames = localStorage.getItem('gs_games_catalog_v23');
+                const savedDrives = localStorage.getItem('gs_store_drives_v23');
+                const savedSelected = localStorage.getItem('gs_selected_ids_v23');
+                const savedMode = localStorage.getItem('gs_drive_mode_v23');
+                const savedOwnInputMode = localStorage.getItem('gs_own_input_mode_v23');
+                const savedOwnPreset = localStorage.getItem('gs_own_preset_v23');
+                const savedOwnCustom = localStorage.getItem('gs_own_custom_v23');
+                const savedStoreDriveId = localStorage.getItem('gs_selected_store_drive_v23');
+                const savedWa = localStorage.getItem('gs_whatsapp_number_v23');
+                const savedStoreName = localStorage.getItem('gs_store_name_v23');
 
                 if (savedGames) {
                     const parsedSaved = JSON.parse(savedGames);
@@ -2564,24 +2606,24 @@
 
         function saveState() {
             try {
-                localStorage.setItem('gs_games_catalog_v20', JSON.stringify(state.games));
-                localStorage.setItem('gs_store_drives_v20', JSON.stringify(state.storeDrives));
-                localStorage.setItem('gs_selected_ids_v20', JSON.stringify([...state.selectedIds]));
-                localStorage.setItem('gs_drive_mode_v20', state.driveMode);
-                localStorage.setItem('gs_own_input_mode_v20', state.ownInputMode);
-                localStorage.setItem('gs_own_preset_v20', state.ownPresetCapacity.toString());
+                localStorage.setItem('gs_games_catalog_v23', JSON.stringify(state.games));
+                localStorage.setItem('gs_store_drives_v23', JSON.stringify(state.storeDrives));
+                localStorage.setItem('gs_selected_ids_v23', JSON.stringify([...state.selectedIds]));
+                localStorage.setItem('gs_drive_mode_v23', state.driveMode);
+                localStorage.setItem('gs_own_input_mode_v23', state.ownInputMode);
+                localStorage.setItem('gs_own_preset_v23', state.ownPresetCapacity.toString());
                 if (state.ownCustomCapacity) {
-                    localStorage.setItem('gs_own_custom_v20', state.ownCustomCapacity.toString());
+                    localStorage.setItem('gs_own_custom_v23', state.ownCustomCapacity.toString());
                 } else {
-                    localStorage.removeItem('gs_own_custom_v20');
+                    localStorage.removeItem('gs_own_custom_v23');
                 }
                 if (state.selectedStoreDriveId) {
-                    localStorage.setItem('gs_selected_store_drive_v20', state.selectedStoreDriveId);
+                    localStorage.setItem('gs_selected_store_drive_v23', state.selectedStoreDriveId);
                 } else {
-                    localStorage.removeItem('gs_selected_store_drive_v20');
+                    localStorage.removeItem('gs_selected_store_drive_v23');
                 }
-                localStorage.setItem('gs_whatsapp_number_v20', state.whatsappNumber);
-                localStorage.setItem('gs_store_name_v20', state.storeName);
+                localStorage.setItem('gs_whatsapp_number_v23', state.whatsappNumber);
+                localStorage.setItem('gs_store_name_v23', state.storeName);
             } catch (e) {
                 console.error("Error saving state:", e);
             }
@@ -2905,14 +2947,34 @@
             filterAndRenderGames();
         }
 
+        function scrollCategoryStrip(offset) {
+            const container = document.getElementById('category-pills-container');
+            if (!container) return;
+            container.scrollBy({ left: offset, behavior: 'smooth' });
+        }
+
+        function gameMatchesCategory(game, categoryName) {
+            if (categoryName === 'الكل') return true;
+            if (categoryName === 'ألعاب أونلاين') {
+                return ONLINE_CATEGORY_MATCHER.test(game.name.trim());
+            }
+            return (game.category || 'أكشن ومغامرات').trim() === categoryName;
+        }
+
         function renderCategoryPills() {
             const container = document.getElementById('category-pills-container');
             if (!container) return;
 
-            const counts = { 'الكل': state.games.length };
+            const counts = {};
+            CATEGORY_ORDER.forEach(cat => {
+                counts[cat] = state.games.filter(g => gameMatchesCategory(g, cat)).length;
+            });
+
             state.games.forEach(g => {
                 const cat = (g.category || 'أكشن ومغامرات').trim();
-                counts[cat] = (counts[cat] || 0) + 1;
+                if (!CATEGORY_ORDER.includes(cat)) {
+                    counts[cat] = (counts[cat] || 0) + 1;
+                }
             });
 
             const existingCats = Object.keys(counts);
@@ -2998,9 +3060,9 @@
             const { remainingGB } = getTotals();
 
             let filtered = state.games.filter(game => {
-                const gameCat = (game.category || 'أكشن ومغامرات').trim();
-                if (state.currentCategory !== 'الكل' && gameCat !== state.currentCategory) return false;
+                if (!gameMatchesCategory(game, state.currentCategory)) return false;
 
+                const gameCat = (game.category || 'أكشن ومغامرات').trim();
                 const nameLower = game.name.toLowerCase();
                 const normalizedName = nameLower.replace(/[\s\-_\.]+/g, '');
                 const matchesSearch = nameLower.includes(expandedQuery) ||
@@ -3048,18 +3110,18 @@
                 const escapedName = game.name.replace(/"/g, '&quot;');
 
                 const circleBorder = isSelected
-                    ? 'border-[3px] border-emerald-400 ring-2 ring-emerald-500/35'
+                    ? 'is-selected border-[3px] border-emerald-400 ring-2 ring-emerald-500/40'
                     : cantFit
                         ? 'border-[3px] border-slate-800 opacity-75'
                         : 'border-[3px] border-slate-700/80 hover:border-emerald-500/70';
 
                 const sizeLine = `<span class="text-sm sm:text-base font-black tracking-wide leading-tight" dir="ltr">${game.size} GB</span>`;
                 const actionLine = isSelected
-                    ? `<span class="text-[11px] font-extrabold leading-tight">✓ مضافة للهارد</span>`
+                    ? `<span class="text-[11px] font-extrabold leading-tight">✓ تم إضافتها للهارد</span>`
                     : `<span class="text-[11px] font-extrabold leading-tight">+ إضافة إلى الهارد</span>`;
 
                 return `
-                <div class="flex flex-col items-center gap-2.5 text-center w-full max-w-[230px] py-2">
+                <div class="flex flex-col items-center gap-2 text-center w-full max-w-[230px] py-2">
                     <div onclick="${cantFit ? '' : `toggleGameSelection(${game.id})`}"
                         class="game-icon-circle bg-gradient-to-br ${theme.gradient} ${circleBorder} shadow-xl flex items-center justify-center ${cantFit ? 'cursor-not-allowed' : 'cursor-pointer'}">
                         ${hasIcon ? `
@@ -3075,14 +3137,20 @@
                                 <span class="text-[11px] font-extrabold text-white/85 line-clamp-1">${gameCategory}</span>
                             </div>
                         `}
+                        ${isSelected ? `
+                            <div class="selected-blur-badge">
+                                <span class="bg-emerald-500 text-slate-950 font-black text-[11px] px-2.5 py-1 rounded-full shadow-lg">
+                                    تم إضافتها للهارد
+                                </span>
+                            </div>
+                        ` : ''}
                     </div>
 
                     <div class="w-full space-y-1 px-1">
+                        ${game.note ? `<span class="inline-block text-[10px] font-black text-amber-950 bg-amber-400 border border-amber-300 px-2.5 py-0.5 rounded-md shadow-sm line-clamp-1">${game.note}</span>` : ''}
                         <h3 class="font-extrabold text-xs sm:text-sm text-white leading-snug line-clamp-2" title="${escapedName}">
                             ${game.name}
                         </h3>
-                        <div class="text-[11px] font-bold text-slate-400">${gameCategory}</div>
-                        ${game.note ? `<span class="inline-block text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-700/40 px-2 py-0.5 rounded-full line-clamp-1">${game.note}</span>` : ''}
                     </div>
 
                     <button onclick="toggleGameSelection(${game.id})"
@@ -3477,7 +3545,7 @@
         }
 
         function downloadSampleCSV() {
-            const sample = "Name,Size,Category,Note,Icon\nGTA VI,208,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico\nBattlefield 1,81.7,شوتر وحروب,Online files EA,./icons/Battlefield 1.ico";
+            const sample = "Name,Size,Category,Note,Icon\nGTA VI,208,عالم مفتوح,,./icons/grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico\nBattlefield 1,80,شوتر وحروب,Online Files,./icons/Battlefield 1.ico";
             document.getElementById('import-data-textarea').value = sample;
             showToast('تم وضع نموذج CSV للتجربة', 'info');
         }
