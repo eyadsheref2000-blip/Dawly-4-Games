@@ -159,7 +159,7 @@
                             <button onclick="setCapacity(500)" data-cap="500" class="cap-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 transition">500 GB</button>
                             <button onclick="setCapacity(1000)" data-cap="1000" class="cap-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">1 TB</button>
                             <button onclick="setCapacity(2000)" data-cap="2000" class="cap-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">2 TB</button>
-                            
+
                             <span id="own-net-capacity-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
                                 صافي: 465 GB
                             </span>
@@ -455,98 +455,34 @@
         const ICONS_BASE_PATH = './icons';
 
         const AVAILABLE_ICON_FILES = [
-            "A Plague Tale - Resonance Legacy.ico",
-            "A Plague Tale - Requiem.ico",
-            "A Way Out.ico",
-            "Alan Wake 2.ico",
-            "Amnesia - The Bunker.ico",
-            "Arma 3.ico",
-            "Assassin's Creed 3 - Remastered.ico",
-            "Assassins Creed Chronicles.ico",
-            "Back 4 Blood.ico",
-            "Batman - Arkham City.ico",
-            "Batman Arkham Origins Complete Edition.ico",
-            "Borderlands 2 - Remastered.ico",
-            "BioShock.ico",
-            "Battlefield Bad Company 2.ico",
-            "Age of Empires III - Definitive Edition.ico",
-            "Call of Duty - Ghosts.ico",
-            "Call of Duty - Modern Warfare 3.ico",
-            "Call of Duty - Modern Warfare 2019.ico",
-            "Call of Duty - Vanguard.ico",
-            "Call of Duty Advanced Warfare.ico",
-            "Call Of Duty 1 Full Game.ico",
-            "Call to Arms - GoH - Ostfront.ico",
-            "Call of Duty - Modern Warfare IIII.ico",
-            "Chivalry 2.ico",
-            "Chaos on Wheels.ico",
-            "CarX Street.ico",
-            "Code Vein 2.ico",
-            "Crash Bandicoot 4.ico",
-            "Crysis Remastered.ico",
-            "Cronos - The New Dawn.ico",
-            "Darksiders - Genesis.ico",
-            "Days Gone Broken Road DLC Remastered.ico",
-            "Disney Infinity - Gold Collection.ico",
-            "ELDEN RING NIGHTREIGN.ico",
-            "Expedition 33.ico",
-            "Far Cry Primal Apex Edition.ico",
-            "FIFA 23.ico",
-            "FINAL FANTASY XVI.ico",
-            "Ghost of Tsushima.ico",
-            "Grand Theft Auto V Enhanced.ico",
-            "GTA - The Trilogy - DE.ico",
-            "Hellblade - Senua's Sacrifice.ico",
-            "Hitman III.ico",
-            "Hogwarts Legacy.ico",
-            "Horizon - Zero Dawn Remastered.ico",
-            "Horizon - Forbidden West CE.ico",
-            "Immortals - Fenyx Rising.ico",
-            "It Takes Two.ico",
-            "Lies of P.ico",
-            "Little Nightmares.ico",
-            "Maneater.ico",
-            "Mortal Kombat 11.ico",
-            "NBA 2K23.ico",
-            "NFS Unbound.ico",
-            "Remnant 2.ico",
-            "Silent Hill 2.ico",
-            "Sniper - Ghost Warrior 3.ico",
-            "Sniper Ghost Warrior Contracts 2.ico",
-            "Split Fiction.ico",
-            "STAR WARS Jedi - Survivor.ico",
-            "Starfield.ico",
-            "Star Wars Jedi Fallen Order.ico",
-            "Street Fighter 6.ico",
-            "TEKKEN 7.ico",
-            "Stronghold Crusader 2 - The Jackal and The Khan.ico",
-            "The Elder Scrolls IV - Oblivion Remastered.ico",
-            "The Callisto Protocol.ico",
-            "Tom Clancy's Ghost Recon - Wildlands.ico",
-            "The Walking Dead - Destinies.ico",
-            "Watch Dogs Legion.ico",
-            "Watch Dogs 1.ico",
-            "Wolfenstein II.ico",
-            "Way of the Hunter.ico",
-            "WWE 2K23.ico",
-            "WWE 2K24.ico",
-            "WWE 2K25.ico",
-            "Mortal Kombat XL.ico",
             "007 first light_ico by_nc831_by_darknc831_dlzy457-pre.ico",
+            "A Plague Tale - Requiem.ico",
             "A Plague Tale - Resonance Legacy-375w-2x.ico",
+            "A Plague Tale - Resonance Legacy.ico",
+            "A Plague Tale Requiem.ico",
             "A Quiet Place The Road Ahead.ico",
+            "A Way Out.ico",
             "AEW Fight Forever.ico",
             "Age of Empires Definitive Edition.ico",
+            "Age of Empires II HD Edition.ico",
+            "Age of Empires III - Definitive Edition.ico",
             "Age of Empires IV.ico",
             "Age of Mythology Retold.ico",
+            "Alan Wake 2.ico",
             "Alan wake Re.ico",
             "Alien Rogue Incursion EE.ico",
             "Aliens Dark Descent.ico",
+            "Amnesia - The Bunker.ico",
             "Amnesia The Bunker ICO by NC831.ico",
+            "Amnesia The Bunker.ico",
+            "Arma 3.ico",
             "Assassin Creed Black Flag Resynced.ico",
+            "Assassin's Creed 3 - Remastered.ico",
             "Assassin's Creed Rogue.ico",
             "Assassin's Creed Syndicate .ico",
             "Assassin's Creed.ico",
+            "Assassins Creed 3 Remastered.ico",
+            "Assassins Creed Chronicles.ico",
             "Assassin’s Creed Mirage Master Assassin Edition.ico",
             "Assassin’s Creed Odyssey Ultimate Edition.ico",
             "Atomic Heart.ico",
@@ -554,34 +490,57 @@
             "Attack on Titan Wings of Freedom.ico",
             "Avatar Frontiers of Pandora.ico",
             "BLACKWOOD.ico",
+            "Back 4 Blood.ico",
             "Backrooms Realm of Shadows.ico",
             "Baldur's Gate 3.ico",
+            "Batman - Arkham City.ico",
             "Batman - TEW - TTS - Shadows .ico",
             "Batman Arkham City.ico",
+            "Batman Arkham Origins Complete Edition.ico",
+            "Batman Arkham Origins.ico",
             "Battlefield 1.ico",
             "Battlefield 6.ico",
+            "Battlefield Bad Company 2.ico",
+            "Battlefield IIII.ico",
             "Beyond Two Souls.ico",
             "BioShock Infinite.ico",
+            "BioShock.ico",
             "Black Myth Wukong.ico",
+            "Borderlands 2 - Remastered.ico",
             "Borderlands 2 Remastered.ico",
             "Borderlands 3.ico",
             "Brothers A Tale of Two Sons Remake.ico",
             "Bully.ico",
             "CODE VEIN .ico",
-            "Call of Duty - Modern Warfare 2019 .ico",
+            "Call Of Duty 1 Full Game.ico",
+            "Call of Duty - Ghosts.ico",
+            "Call of Duty - Modern Warfare 2019.ico",
+            "Call of Duty - Modern Warfare 3.ico",
+            "Call of Duty - Modern Warfare IIII.ico",
+            "Call of Duty - Vanguard.ico",
+            "Call of Duty Advanced Warfare.ico",
+            "Call of Duty Ghosts.ico",
+            "Call of Duty Modern Warfare 2019.ico",
+            "Call of Duty Modern Warfare 3.ico",
+            "Call of Duty Modern Warfare 4.ico",
+            "Call of Duty Vanguard.ico",
             "Call of Duty WWI.ico",
             "Call of Duty World at War.ico",
             "Call to Arms - GoH - Ostfront.ico",
+            "CarX Street.ico",
             "Chaos on Wheels.ico",
             "Chivalry 2.ico",
             "CityDriver.ico",
             "CoD_Modern_Warfare_2_Remastered_256px.ico",
+            "Code Vein 2.ico",
             "Company of Heroes 2 Master Collection.ico",
             "Company of Heroes 3.ico",
             "Control Chronos.ico",
             "Control Resonant.ico",
+            "Crash Bandicoot 4.ico",
             "Crime Boss Rockay City.ico",
             "Crimson Desert.ico",
+            "Cronos - The New Dawn.ico",
             "Cronos The New Dawn.ico",
             "Crusader Kings III.ico",
             "Crysis 2.ico",
@@ -589,10 +548,12 @@
             "Crysis Remastered.ico",
             "DEATH STRANDING 2.ico",
             "DRAGON BALL Sparking! ZERO.ico",
+            "Darksiders - Genesis.ico",
             "Darksiders 2 Deathinitive Edition.ico",
             "Darksiders Genesis.ico",
             "Darksiders III The Crucible.ico",
             "Darksiders.ico",
+            "Days Gone Broken Road DLC Remastered.ico",
             "Days Gone.ico",
             "Dead Rising 3 Apocalypse Edition.ico",
             "Dead Rising 4.ico",
@@ -613,22 +574,31 @@
             "Echoes of the End.ico",
             "Evil West.ico",
             "Expedition 33.ico",
+            "F.E.A.R. Platinum Collection.ico",
             "FEROCIOUS.ico",
             "FIFA 16.ico",
             "FIFA 20.ico",
             "FIFA 21.ico",
             "FIFA 22.ico",
+            "FIFA 23.ico",
+            "FINAL FANTASY XVI.ico",
             "Fallout 4.ico",
             "Fallout London.ico",
             "Fallout New Vegas.ico",
             "Far Cry 2.ico",
             "Far Cry 5 Gold Edition.ico",
             "Far Cry 6 Ultimate Edition.ico",
+            "Far Cry Primal Apex Edition.ico",
             "Farming Simulator 25.ico",
             "Fast and Furious Crossroads.ico",
+            "Final Fantasy XVI.ico",
+            "GTA - The Trilogy - DE.ico",
             "GTA The Trilogy DE.ico",
+            "GTA Trilogy Definitive Edition.ico",
             "Gears 5.ico",
             "Gears of War Reloaded.ico",
+            "Ghost Recon Wildlands.ico",
+            "Ghost of Tsushima.ico",
             "Ghostwire Tokyo.ico",
             "Goat Simulator 3.ico",
             "God of War 2018.ico",
@@ -638,12 +608,20 @@
             "Grounded_2_cover.ico",
             "Heavy Rain.ico",
             "Hell is Us.ico",
+            "Hellblade - Senua's Sacrifice.ico",
             "Hellblade II.ico",
             "Hellblade Senua's Sacrifice.ico",
+            "Hitman 3.ico",
+            "Hitman III.ico",
             "Hogwarts Legacy.ico",
             "Hollow Knight Silksong.ico",
             "Hollow Knight.ico",
             "Homefront The Revolution.ico",
+            "Horizon - Forbidden West CE.ico",
+            "Horizon - Zero Dawn Remastered.ico",
+            "Horizon Forbidden West.ico",
+            "Horizon Zero Dawn Remastered.ico",
+            "Immortals - Fenyx Rising.ico",
             "Immortals Fenyx Rising.ico",
             "Insurgency - Sandstorm.ico",
             "Invincible VS.ico",
@@ -659,18 +637,23 @@
             "LEGO Jurassic World 2015.ico",
             "LEGO Marvel Super Heroes 2 2017 .ico",
             "LEGO Marvel's Avengers 2016 .ico",
+            "LEGO Marvel's Avengers 2016.ico",
             "LEGO Movie 2 Videogame 2019 .ico",
+            "LEGO Movie 2 Videogame 2019.ico",
             "LEGO NINJAGO Movie - Video Game 2017 .ico",
             "LEGO Star Wars - The Force Awakens 2016 .ico",
             "LEGO Star Wars - The Skywalker Saga 2022 .ico",
             "LEGO The Incredibles 2018 .ico",
+            "LEGO The Incredibles 2018.ico",
             "Lego Horizon Adventures .ico",
+            "Lies of P.ico",
             "Life is Strange Double Exposure .ico",
             "Life is Strange Remastered.ico",
             "Life is Strange True Colors.ico",
             "Liminal Exit.ico",
             "Little Nightmares II [512].ico",
             "Little Nightmares III.ico",
+            "Little Nightmares.ico",
             "Lost Records Bloom & Rage.ico",
             "Lost Soul Aside.ico",
             "METAL GEAR SOLID DELTA.ico",
@@ -681,6 +664,7 @@
             "Mafia II.ico",
             "Mafia The Old Country.ico",
             "Maneater 001 512 x 512 ICO.ico",
+            "Maneater.ico",
             "Manor Lords.ico",
             "Marvel's Guardians of the Galaxy [512].ico",
             "Marvels Avengers The Definitive Edition.ico",
@@ -695,13 +679,18 @@
             "Middle Earth Shadow of War Definitive Edition.ico",
             "Modern Warfare 3.ico",
             "Mortal Kombat 1.ico",
+            "Mortal Kombat 11.ico",
+            "Mortal Kombat XL.ico",
             "MotoGP 24.ico",
             "Mount.Blade.Warband.v1.174.Inclu.ALL.DLC.ico",
+            "NBA 2K23.ico",
+            "NFS Unbound.ico",
             "NINJA GAIDEN 4.ico",
             "Need For Speed Rivals.ico",
             "Need for Speed Hot Pursuit Remastered.ico",
             "Nobody Wants to Die.ico",
             "ONE PIECE World Seeker.ico",
+            "Oblivion Remastered.ico",
             "One Piece Pirate Warriors 4.ico",
             "Overcooked! 2.ico",
             "Pacific Drive.ico",
@@ -719,6 +708,7 @@
             "Ready or Not.ico",
             "Red Alert 2.ico",
             "Red Dead Redemption 2.ico",
+            "Remnant 2.ico",
             "Resident Evil 4 Remake Gold Edition.ico",
             "Resident Evil 8 Village.ico",
             "Resident Evil Operation Raccoon City.ico",
@@ -731,43 +721,57 @@
             "SP Football Life 2026.ico",
             "SP Football Life 2027.ico",
             "STALKER Legends of the Zone Trilogy Enhanced Edition.ico",
+            "STAR WARS Jedi - Survivor.ico",
             "Samson.ico",
             "Sid Meier's Civilization 6.ico",
+            "Silent Hill 2.ico",
             "Silent Hill Homecoming New Edition.ico",
             "Silent Hill. Townfall [256].ico",
             "Sim Microsoft Flight 2020.ico",
             "Sleeping Dogs.ico",
+            "Sniper - Ghost Warrior 3.ico",
             "Sniper Elite 4.ico",
             "Sniper Elite 5 [512].ico",
             "Sniper Elite V2 Remastered 2019.ico",
             "Sniper Ghost Warrior - Contracts 2 002 512 x 512 ICO.ico",
             "Sniper Ghost Warrior 3.ico",
+            "Sniper Ghost Warrior Contracts 2.ico",
             "Sniper Ghost Warrior Contracts 2019.ico",
             "Splinter Cell Blacklist.ico",
+            "Split Fiction.ico",
             "Stalker Anomaly.ico",
             "Stalker Call of Pripyat.ico",
             "Stalker Clear Sky.ico",
             "Stalker Shadow of Chernoby.ico",
+            "Star Wars Jedi Fallen Order.ico",
+            "Star Wars Jedi Survivor.ico",
             "Starfield.ico",
             "Stray [256].ico",
             "Street Fighter 6.ico",
+            "Stronghold Crusader 2 - The Jackal and The Khan.ico",
             "Stronghold Crusader Definitive Edition.ico",
             "Stronghold Warlords.ico",
+            "TEKKEN 7.ico",
             "THE HOUSE OF THE DEAD 2 Remake.ico",
             "TMNT Out of the Shadows.ico",
             "Taxi Life A City Driving Simulator.ico",
+            "Tekken 7.ico",
             "Terminator.ico",
             "The Amazing Spider Man 2.ico",
             "The Callisto Protocol.ico",
             "The Crew 2.ico",
             "The Crew.ico",
-            "The Elder Scrolls IV - Oblivion Remastered .ico",
+            "The Elder Scrolls IV - Oblivion Remastered.ico",
+            "The Elder Scrolls IV Oblivion Remastered.ico",
             "The Evil Within.ico",
             "The Legend of Zelda Breath of the Wild.ico",
             "The Park.ico",
             "The Precinct.ico",
+            "The Walking Dead - Destinies.ico",
             "The Walking Dead Definitive Series.ico",
+            "The Walking Dead Destnies.ico",
             "The Witcher 3 Wild Hunt Remastered.ico",
+            "Tom Clancy's Ghost Recon - Wildlands.ico",
             "Total Overdose.ico",
             "Total War Rome 2.ico",
             "Total War Three Kingdoms.ico",
@@ -775,11 +779,19 @@
             "Until Dawn.ico",
             "Vampire The Masquerade Bloodlines 2.ico",
             "Vampyr.ico",
+            "WWE 2K23.ico",
+            "WWE 2K24.ico",
+            "WWE 2K25.ico",
             "WWE2K17_x64_0.ico",
+            "Watch Dogs 1.ico",
+            "Watch Dogs Legion.ico",
+            "Watch Dogs.ico",
             "Way of the Hunter.ico",
+            "Wolfenstein II The New Colossus.ico",
             "Wolfenstein II.ico",
             "Wolfenstein The Old Blood.ico",
             "Wuchang Fallen Feathers.ico",
+            "Yakuza Kiwami 2 2025.ico",
             "Zombie Army 4 Dead War.ico",
             "a plague tale innonace.ico",
             "a plague tale requiem.ico",
@@ -889,6 +901,7 @@
             "f_e_a_r_3_by_lexiloo826_dktsrrd-pre.ico",
             "fallout 4.ico",
             "far_cry_4___icon_by_blagoicons_d9sqgbo.ico",
+            "far_cry_primal_icon_ico_by_hatemtiger_dfcm5x2-375w-2x.ico",
             "farcry3_icon_by_sidyseven-d51vmd7.ico",
             "farcrynewdawn.ico",
             "fifa 18.ico",
@@ -916,7 +929,6 @@
             "grand_theft_auto_vi_icon_by_andonovmarko_djrgjqu-375w-2x.ico",
             "greedfall_the_dying_world_icon_by_hatemtiger_dlo0ldc-375w-2x.ico",
             "grounded_pc_game_icon_by_jikooxie_de8f6we.ico",
-            "gta the trilogy.ico",
             "gta_iv_a_by_dj_fahr_d4e0z70-375w-2x.ico",
             "gta_v_icon__by_andonovmarko_d8jgb6a-375w-2x.ico",
             "halo campaigen evolved.ico",
@@ -1052,7 +1064,7 @@
             "transformers_rise_of_the_dark_spark___icon_by_blagoicons_d9xop2c.ico",
             "uncharted_legacy_of_thieves_collection_folder_icon_by_ans0sama_dfhe8wc-375w-2x.ico",
             "unravel_2_icon_ico_by_hatemtiger_dfnoupm-375w-2x.ico",
-            " unravel_icon_by_andonovmarko_db2s3m3-375w-2x.ico",
+            "unravel_icon_by_andonovmarko_db2s3m3-375w-2x.ico",
             "watch dogs 1.ico",
             "watch dogs 2.ico",
             "watch dogs legion.ico",
@@ -1199,6 +1211,7 @@
             "battlefield 6": "./icons/Battlefield 6.ico",
             "battlefield hardline": "./icons/battlefield hardline.ico",
             "battlefield iii": "./icons/battlefield_3_by_da_gamecovers_dhp6juq-375w-2x.ico",
+            "battlefield iiii": "./icons/Battlefield IIII.ico",
             "battlefield iv": "./icons/battlefield_4_2_by_icomaniac97_dj7r5p3-375w-2x.ico",
             "battlefield v": "./icons/battlefield_v_dock_icon_by_outlawninja_dccixn0-375w-2x.ico",
             "beast of reincarnation": "./icons/beast_of_reincarnation_by_nc831_reworked__by_darknc831_dnfc8s5-pre.ico",
@@ -1221,7 +1234,6 @@
             "call of duty - infinite warfare": "./icons/call of duty infinite warfare.ico",
             "call of duty - modern warfare 2": "./icons/call_of_duty_modern_warfare_2___icon_by_blagoicons_d9sm9r5.ico",
             "call of duty - modern warfare 2 cr": "./icons/CoD_Modern_Warfare_2_Remastered_256px.ico",
-            "call of duty - modern warfare 3": "./icons/Modern Warfare 3.ico",
             "call of duty - modern warfare ii": "./icons/call of duty modern warfare II.ico",
             "call of duty - modern warfare iii 2023": "./icons/modern_warfare_3__2023__icon_by_hatemtiger_dgex647-375w-2x.ico",
             "call of duty - modern warfare iv": "./icons/call_of_duty_modern_warfare_4_2026_icon_by_mohamedsalah69_dn6ow5i-pre.ico",
@@ -1235,7 +1247,6 @@
             "citydriver": "./icons/CityDriver.ico",
             "clive barker hellraiser": "./icons/clive_barker_s_hellraiser_revival_ico_by_nc831_by_darknc831_dmzdvfv-pre.ico",
             "code vein": "./icons/CODE VEIN .ico",
-            "code vein 2": "./icons/code_vein 2_by_darkdreammare_djwvs8n-pre.ico",
             "commandos - origins": "./icons/commandos origins.ico",
             "company of heroes 2 master collection": "./icons/Company of Heroes 2 Master Collection.ico",
             "company of heroes 3": "./icons/Company of Heroes 3.ico",
@@ -1297,6 +1308,7 @@
             "euro truck simulator 2": "./icons/euro truck simulator.ico",
             "evil west": "./icons/Evil West.ico",
             "f1 2021": "./icons/f1_2021_by_pooterman_deqrc5n-375w-2x.ico",
+            "f.e.a.r. platinum collection": "./icons/F.E.A.R. Platinum Collection.ico",
             "fallout - london": "./icons/Fallout London.ico",
             "fallout - new vegas": "./icons/Fallout New Vegas.ico",
             "fallout 4": "./icons/Fallout 4.ico",
@@ -1592,6 +1604,7 @@
             "wwe 2k20": "./icons/wwe_2k20_icon_by_xalexbossx_dehre1g-375w-2x.ico",
             "wwe 2k22": "./icons/wwe_2k22_by_msx2p_df71n5j-375w-2x.ico",
             "wwe 2k26": "./icons/wwe_2k26_icon_folder_by_ahmed2052002_dlglg78-pre.ico",
+            "yakuza kiwami 2 2025": "./icons/Yakuza Kiwami 2 2025.ico",
             "zombie army 4 dead war": "./icons/Zombie Army 4 Dead War.ico"
         };
 
@@ -2476,9 +2489,17 @@
                 const savedWa = localStorage.getItem('gs_whatsapp_number_v20');
                 const savedStoreName = localStorage.getItem('gs_store_name_v20');
 
-                state.games = savedGames ? JSON.parse(savedGames) : [...DEFAULT_GAMES];
+                if (savedGames) {
+                    const parsedSaved = JSON.parse(savedGames);
+                    state.games = parsedSaved.map(g => ({
+                        ...g,
+                        image: resolveGameIcon(g.name, g.image || '')
+                    }));
+                } else {
+                    state.games = [...DEFAULT_GAMES];
+                }
                 state.storeDrives = savedDrives ? JSON.parse(savedDrives) : [...DEFAULT_STORE_DRIVES];
-                
+
                 if (savedSelected) {
                     state.selectedIds = new Set(JSON.parse(savedSelected));
                 }
@@ -2556,7 +2577,7 @@
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            
+
             const styles = {
                 error: 'bg-rose-950/95 border-rose-500 text-rose-100',
                 success: 'bg-emerald-950/95 border-emerald-500 text-emerald-100',
@@ -2883,10 +2904,10 @@
             container.innerHTML = orderedCats.map(cat => {
                 const isActive = state.currentCategory === cat;
                 return `
-                    <button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" 
+                    <button onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
                         class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition whitespace-nowrap flex items-center gap-1.5 ${
-                            isActive 
-                            ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20' 
+                            isActive
+                            ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20'
                             : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'
                         }">
                         <span>${cat}</span>
@@ -2943,7 +2964,7 @@
             const sortBy = document.getElementById('sort-select').value;
             const clearBtn = document.getElementById('clear-search-btn');
             const stickyClearBtn = document.getElementById('sticky-clear-search-btn');
-            
+
             if (searchQuery.length > 0) {
                 clearBtn.classList.remove('hidden');
                 stickyClearBtn.classList.remove('hidden');
@@ -2960,7 +2981,7 @@
                 if (state.currentCategory !== 'الكل' && gameCat !== state.currentCategory) return false;
 
                 const normalizedName = game.name.toLowerCase().replace(/[\s\-_\.]+/g, '');
-                const matchesSearch = game.name.toLowerCase().includes(searchQuery) || 
+                const matchesSearch = game.name.toLowerCase().includes(searchQuery) ||
                                       normalizedName.includes(normalizedSearch) ||
                                       gameCat.toLowerCase().includes(searchQuery) ||
                                       (game.note && game.note.toLowerCase().includes(searchQuery));
@@ -2993,7 +3014,7 @@
             }
 
             emptyState.classList.add('hidden');
-            
+
             grid.innerHTML = gamesList.map((game, idx) => {
                 const isSelected = state.selectedIds.has(game.id);
                 const cantFit = !isSelected && game.size > remainingGB;
@@ -3072,14 +3093,14 @@
             document.getElementById('float-size').textContent = `${usedGB} / ${cap} GB`;
             document.getElementById('float-remaining').textContent = remainingGB >= 0 ? `${remainingGB} GB` : `زيادة ${Math.abs(remainingGB)} GB`;
 
-            document.getElementById('drawer-drive-label').textContent = driveInfo.isStoreDrive 
-                ? `هارد: ${driveInfo.name}` 
+            document.getElementById('drawer-drive-label').textContent = driveInfo.isStoreDrive
+                ? `هارد: ${driveInfo.name}`
                 : driveInfo.isEmptyStoreDrives
                     ? 'لا توجد هاردات مضافة حالياً'
-                    : driveInfo.isCustomSize 
+                    : driveInfo.isCustomSize
                         ? `مساحة مخصصة (${cap} GB صافي)`
                         : `هاردك الشخصي (${driveInfo.nominalGB} GB • صافي ${cap} GB)`;
-            
+
             document.getElementById('drawer-drive-type-text').textContent = driveInfo.isStoreDrive ? driveInfo.name : 'هارد العميل';
             document.getElementById('drawer-games-count').textContent = `${count} لعبة`;
 
@@ -3150,7 +3171,7 @@
             const { usedGB, remainingGB, driveInfo, count, selectedGamesList } = getTotals();
             let msg = `🎮 *طلب جديد — ${state.storeName}*\n`;
             msg += `━━━━━━━━━━━━━━━━━━\n`;
-            
+
             if (driveInfo.isStoreDrive) {
                 msg += `💽 *الهارد:* ${driveInfo.name} (صافي ${driveInfo.capacityGB} GB)\n`;
             } else if (driveInfo.isCustomSize) {
@@ -3158,7 +3179,7 @@
             } else {
                 msg += `💽 *مساحة هارد العميل:* ${driveInfo.nominalGB} GB (صافي ${driveInfo.capacityGB} GB)\n`;
             }
-            
+
             msg += `━━━━━━━━━━━━━━━━━━\n`;
             msg += `📦 *الألعاب المختارة (${count} لعبة):*\n`;
             if (selectedGamesList.length === 0) {
